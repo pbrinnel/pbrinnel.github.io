@@ -1,5 +1,5 @@
 {
- "version": "20261128.2028+369b8eb",
+ "version": "20261128.2225+8522c2d-dirty",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -8,13 +8,13 @@
   },
   {
    "path": "builder/dist/builder.js",
-   "size": 680097,
-   "sha256": "7f38542f4f60b192e37fa5ca89f2d42ee1bb4342686a11b0eb005074630277b0"
+   "size": 680098,
+   "sha256": "3f72c9b28fb057278b1413bdad7c74cb29dc868898ea8bd9774e7a57098676cf"
   },
   {
    "path": "core/dist/core.js",
-   "size": 388670,
-   "sha256": "8bc0837696c525e5d3b74a68c8a57ff267f82035b915a0e95777d8d61e901517"
+   "size": 389216,
+   "sha256": "afe9feea88173748bf7d1578071574052eb4ec1e83a0348f9236ff43316867b1"
   },
   {
    "path": "data/design/evolution_enemy_levels.json",
@@ -228,8 +228,8 @@
   },
   {
    "path": "game/shared/dsui/atlas.js",
-   "size": 1495,
-   "sha256": "4881916d3b16e28df842a8b1ae3e81bf5ab60e81cf08155b1090f6eed4baa818"
+   "size": 1553,
+   "sha256": "7335b1176be8846fc46508fcbb6fa81d02c2b991dec370f8c3152d9390fda766"
   },
   {
    "path": "game/shared/dsui/button.js",
@@ -318,8 +318,8 @@
   },
   {
    "path": "game/shared/movefx.js",
-   "size": 19690,
-   "sha256": "91a8984936098c8e6c141dbe5be0bd892217dfaeebcfff6387ec374bba54ede0"
+   "size": 19806,
+   "sha256": "7ac719ac3ec8dfe52fe494a31a6bc9e54db12612841a9b3ac0f441712536bd7e"
   },
   {
    "path": "game/shared/msgurl.js",
@@ -400,6 +400,11 @@
    "path": "game/shared/sound/synth.js",
    "size": 8356,
    "sha256": "3f6d8d084e6156d6831e043330f1594db10afa78bc47f41d8f53613fb244966d"
+  },
+  {
+   "path": "game/shared/statarrows.js",
+   "size": 2416,
+   "sha256": "caddf6e632d8ba6902773547bf612fb14e3344196d2af17420e88306ce12bdd4"
   },
   {
    "path": "game/shared/tipover.js",
@@ -733,8 +738,8 @@
   },
   {
    "path": "game/skirmish/docks.js",
-   "size": 14712,
-   "sha256": "94e4fac8f03ebea20d49ddf41aecc5d99bac12f081cc4627f5d5092ac1bb9aac"
+   "size": 15282,
+   "sha256": "eea9974df20e7ff68870cf908cffbd1e8100e2809f60e32aec6bfa41b0e22ff9"
   },
   {
    "path": "game/skirmish/effectdir.js",
@@ -758,8 +763,8 @@
   },
   {
    "path": "game/skirmish/game.js",
-   "size": 55955,
-   "sha256": "9174847874af33bde5d3e04f622373b28349492d25aa3cd81652e68c8bfb1eb8"
+   "size": 56008,
+   "sha256": "158a44cd431f1168feae0c03507bdca1e23794b7643b9a6c213e74d9cdb1db20"
   },
   {
    "path": "game/skirmish/gimmickfx.js",
@@ -878,8 +883,8 @@
   },
   {
    "path": "game/skirmish/stagefx.js",
-   "size": 1410,
-   "sha256": "beb81b5e523217b0b183464e9f3515cec096ff26b9c472f9d48c7cb36e040b2b"
+   "size": 1971,
+   "sha256": "70fe7ed101352c1a055aaedb48697f679acd3a70a75cf4cf0ccd04ebb956f78a"
   },
   {
    "path": "game/skirmish/status.js",
@@ -953,13 +958,13 @@
   },
   {
    "path": "start.js",
-   "size": 8611,
-   "sha256": "ddd2c375e8859135a65d317e68eeb8ced43a51f3aeb3413b22ce2975bb47291e"
+   "size": 8709,
+   "sha256": "4da32b14dd07bd04f69fea1c195bb8ae9b5b6a7f121fe3da39677a301c1bb716"
   },
   {
    "path": "sw.js",
-   "size": 928,
-   "sha256": "4d1137152a5c32117fb2ff01264aec80ea9239b5e7f8c1ed5a429530bc7efa60"
+   "size": 1360,
+   "sha256": "e567a4acb78d60ac84b6d07ac20162ed0a0bdfd3fa9e4187f4f5b4ab063449ec"
   },
   {
    "path": "vendor/three/LICENSE.txt",

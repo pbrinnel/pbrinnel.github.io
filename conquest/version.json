@@ -1,7 +1,7 @@
 {
- "version": "20261128.2028+369b8eb",
- "commit": "369b8eb",
- "dirty": false,
- "built": "2026-11-28T20:28:20Z",
- "files": 208
+ "version": "20261128.2225+8522c2d-dirty",
+ "commit": "8522c2d",
+ "dirty": true,
+ "built": "2026-11-28T22:25:13Z",
+ "files": 209
 }
