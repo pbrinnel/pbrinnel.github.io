@@ -3,7 +3,7 @@
 <script>if(/(^|\.)paulbrinnel\.com$/.test(location.hostname)){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-2ZPJKVJDMD';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-2ZPJKVJDMD',{page_title:'Conquest (single-player)'})}</script>
 <meta name="robots" content="noindex, nofollow">
 
-<script src="../shared/debuglog.js"></script><script src="../shared/errorbox.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../shared/debuglog.js"></script><script src="../shared/errorbox.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script type="module" src="../shared/fitscale.js"></script>
 <title>Pokemon Conquest League Challenge</title>
 <style>
   [hidden]{display:none!important}
@@ -12,7 +12,7 @@
   body{background:#2a3c78 url(../../_out/viewer/uiart/bg_usual_lo.png) 0 0/512px auto;image-rendering:pixelated}
   /* world backdrop layer (backdrops.js): a ROM event backdrop, whole-number scale, behind #app */
   #bg{position:fixed;inset:0;z-index:0;background:center/auto no-repeat;image-rendering:pixelated;pointer-events:none}
-  #app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;box-sizing:border-box}
+  #app{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-sizing:border-box}
   /* DS window: blue frame palette of the Tip (labs/skirmish/tip.js PANELS.blue) */
   .win{background:#1c2c66;border:3px solid #e8eef8;outline:3px solid #4a6ab8;border-radius:6px;padding:10px 12px;box-shadow:0 4px 14px #0008}
   .win.cream{background:#f4ecd0;border-color:#6a5a3a;outline-color:#c9b27a;color:#2a2010}
@@ -30,6 +30,11 @@
   .grid{display:grid;grid-template-columns:auto auto;gap:1px 14px;justify-content:center}
   .grid>span:nth-child(odd){opacity:.75}
   canvas.t{image-rendering:pixelated;display:block}
+  /* MB5: invisible hit area of at least --hit (44 screen px in layout px, 0px with a mouse; labs/shared/fitscale.js) around DS buttons, chips and info marks; the art is untouched */
+  .dsbtn,.dsHero,.chip,i.info,.node{position:relative}
+  .dsbtn::after,.dsHero::after,.chip::after,i.info::after,.node::after{content:'';position:absolute;left:50%;top:50%;width:100%;height:100%;min-width:var(--hit,0px);min-height:var(--hit,0px);transform:translate(-50%,-50%)}
+  /* MB3: taps never double-tap-zoom, no grey tap flash, no long-press image menu / selection on the drawn (canvas) text and art */
+  html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   i.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e8eef8;color:#1c2c66;font:bold 12px/1 serif;cursor:help;font-style:italic;border:1px solid #4a6ab8}
   button,input,select,textarea{font:inherit;color:#fff;background:#10204e;border:2px solid #4a6ab8;border-radius:4px;padding:4px 8px}
   button{cursor:pointer;max-width:100%;box-sizing:border-box}@media (hover:hover) and (pointer:fine){button:hover{border-color:#ffd24a}}button{touch-action:manipulation}
@@ -44,7 +49,7 @@
   .nodes{min-width:300px}.node{display:flex;align-items:center;gap:8px;padding:4px 6px;border-radius:4px;margin-top:3px;border:2px solid transparent}
   .node.done{opacity:.5}.node.cur{border-color:#ffd24a;background:#2a3c78}.glyph{width:22px;height:22px;border-radius:50%;background:#e8eef8;display:flex;align-items:center;justify-content:center}
   .nodeinfo{min-width:300px;max-width:420px;display:flex;flex-direction:column;gap:6px}
-  .list{width:min(430px,92vw);max-height:60vh;overflow:auto}.ln{display:flex;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #4a6ab8}.top{align-items:flex-start}.qty{min-width:26px;padding:0 6px}.qn{min-width:22px;text-align:center}
+  .list{width:min(430px,92vw);max-height:60vh;max-height:60dvh;overflow:auto}.ln{display:flex;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #4a6ab8}.top{align-items:flex-start}.qty{min-width:26px;padding:0 6px}.qn{min-width:22px;text-align:center}
   .line.fit{flex:1 1 0;flex-wrap:nowrap;justify-content:flex-start;min-width:0;overflow:visible}.shrow{flex-wrap:nowrap;min-height:0}.shrow>.dsbtn{flex:none}
   button:disabled{opacity:.4;cursor:default}.dsbtn:disabled{opacity:.75}
   .optbody{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.scene{display:flex;gap:14px;align-items:center;width:min(760px,92vw);box-sizing:border-box}

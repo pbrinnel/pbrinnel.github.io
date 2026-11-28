@@ -4,7 +4,7 @@
 .menubar{display:flex;gap:4px;flex-wrap:wrap}.menubar.v{flex-direction:column;flex-wrap:nowrap;align-self:flex-start}
 .dsbtn:focus-visible{outline:2px solid #ffd24a}
 /* progression rail */
-.prog{display:flex;flex-direction:column;gap:5px;align-self:flex-start;max-height:calc(100vh - 80px);overflow:auto;padding:4px}
+.prog{display:flex;flex-direction:column;gap:5px;align-self:flex-start;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;padding:4px}
 .sbox{position:relative;display:flex;align-items:center;gap:8px;padding:4px 8px;border:2px solid #4a6ab8;border-radius:5px;background:#1c2c66;min-width:150px}
 .sbox.done{opacity:.75}.sbox.cur{border-color:#ffd24a;background:#2a3c78;box-shadow:0 0 10px #ffd24a66}
 .sbox.future{background:#3a456c;border-color:#5a6690;filter:saturate(.3)}
@@ -27,7 +27,7 @@
 .va,.vb,.vc{display:flex;flex-direction:column;gap:8px}.cols{display:flex;gap:10px;align-items:flex-start}.center{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .vc .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.vc .hero.full{align-items:flex-end;flex-direction:row-reverse}
 body.embed #app{padding:6px}
-.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fwrap{display:flex;flex-direction:column;gap:4px}.flabel{font-weight:700}.fwrap iframe{width:100%;height:calc(100vh - 90px);border:2px solid #4a6ab8;border-radius:4px;background:#101a3a}
+.frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.fwrap{display:flex;flex-direction:column;gap:4px}.flabel{font-weight:700}.fwrap iframe{width:100%;height:calc(100vh - 90px);height:calc(100dvh - 90px);border:2px solid #4a6ab8;border-radius:4px;background:#101a3a}
 /* hero action button: idle motion from CSS layers over the same cell frames (domButton.js dsHeroButton) */
 .dsHero{position:relative;display:block}.dsHero .hbob{animation:hbob 1.6s ease-in-out infinite}
 .dsHero .hglow{opacity:0;animation:hpulse 1.6s ease-in-out infinite}.dsHero .hpress{opacity:0}

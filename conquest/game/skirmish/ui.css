@@ -9,7 +9,7 @@ button.primary kbd { background:rgba(0,0,0,.18); border-color:rgba(0,0,0,.3); co
   padding:6px 14px; white-space:nowrap; max-width:calc(100vw - var(--lw) - var(--rw) - 20px); }
 #t-banner { font-size:15px; } #t-banner b { font-weight:700; }
 .narrowonly { display:none; }
-#left { top:10px; left:10px; width:calc(var(--lw) - 20px); max-height:calc(100vh - 44px); overflow:auto; }
+#left { top:10px; left:10px; width:calc(var(--lw) - 20px); max-height:calc(100vh - 44px);max-height:calc(100dvh - 44px); overflow:auto; }
 #right { top:10px; right:10px; width:calc(var(--rw) - 20px); bottom:34px; display:flex; flex-direction:column; gap:8px; overflow:hidden; }
 #logwrap { flex:1; min-height:24px; display:flex; flex-direction:column; border-top:1px solid var(--line); padding-top:8px; }
 #logwrap.collapsed { flex:none; } #logwrap.collapsed #log { display:none; }
@@ -97,7 +97,7 @@ button.primary kbd { background:rgba(0,0,0,.18); border-color:rgba(0,0,0,.3); co
 
 /* modals & summary */
 #confirm { z-index:7; }
-#end { background:none; align-items:flex-end; padding-bottom:8px; pointer-events:none; } #endcard { width:min(720px, 96vw); max-height:45vh; overflow:auto; text-align:left; padding:8px 14px; pointer-events:auto; }
+#end { background:none; align-items:flex-end; padding-bottom:8px; pointer-events:none; } #endcard { width:min(720px, 96vw); max-height:45vh;max-height:45dvh; overflow:auto; text-align:left; padding:8px 14px; pointer-events:auto; }
 #endtitle { font-size:34px; font-weight:800; margin:0; text-align:center; } #endsub { text-align:center; margin:2px 0 12px; }
 .sumgrid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
 .sumside { border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:rgba(12,14,19,.55); }
@@ -135,9 +135,9 @@ table.units tr.dead td { opacity:.55; } table.units tr.mvp td { background:rgba(
 
 /* UI-2: the board fills the window; the web panels that remain (buttons until UI-3, lab chips, optional log / roster) float in the corners */
 #top { top:76px; left:50%; padding:4px 10px; max-width:none; }
-#left { top:auto; bottom:calc(10px + var(--ldock, 0px)); left:auto; right:10px; width:250px; max-height:calc(60vh - var(--ldock, 0px)); }
+#left { top:auto; bottom:calc(10px + var(--ldock, 0px)); left:auto; right:10px; width:250px; max-height:calc(60vh - var(--ldock, 0px));max-height:calc(60dvh - var(--ldock, 0px)); }
 button[title^="Show / hide the rings"] { bottom:calc(30px + var(--ldock, 0px)) !important; }   /* above the lower dock's button row (lowerdock.js sets --ldock) */
-#right { top:150px; right:10px; left:auto; bottom:auto; width:250px; max-height:40vh; flex-direction:column; align-items:stretch; padding:8px 10px; }
+#right { top:150px; right:10px; left:auto; bottom:auto; width:250px; max-height:40vh;max-height:40dvh; flex-direction:column; align-items:stretch; padding:8px 10px; }
 #logwrap { position:static; width:auto; height:auto; flex:1; background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:8px 0 0; }
 #logwrap.collapsed { display:none; }
 #left { display:none !important; }   /* brief 8: the web panel is gone; its hidden form controls stay as the Settings window backing store */
