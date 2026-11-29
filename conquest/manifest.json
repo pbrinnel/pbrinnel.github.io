@@ -1,5 +1,5 @@
 {
- "version": "20261129.0332+2ce4bd4",
+ "version": "20261129.0358+480ff68",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -8,13 +8,13 @@
   },
   {
    "path": "builder/dist/builder.js",
-   "size": 683549,
-   "sha256": "a6978b070e596b211c7dc725ca90bbe0f66b5405a295b583b79eaabfc90e36df"
+   "size": 686733,
+   "sha256": "495c5a817a0e6468f03f99282995d4d967984ea3d9f76afd01534fb34b662d39"
   },
   {
    "path": "core/dist/core.js",
-   "size": 389361,
-   "sha256": "4f85d4c3592b1224b91778007688a0d7fff1984ef1399432eea5f6644a701b11"
+   "size": 389510,
+   "sha256": "498bd1424459a9183a86baafd39712bf11d17df13e6a6cc47ed73ce04e1e210d"
   },
   {
    "path": "data/design/evolution_enemy_levels.json",
@@ -363,8 +363,8 @@
   },
   {
    "path": "game/shared/sound/boot.js",
-   "size": 3930,
-   "sha256": "77c855dd194eb7cdfb6611bb2ca1c2c5ad46a65b76635d0d6527466e5c812501"
+   "size": 3942,
+   "sha256": "f3c92005fb20841f2fe086153e6264504a53aff00057952c516fbe35602759c9"
   },
   {
    "path": "game/shared/sound/cues.js",
@@ -958,13 +958,13 @@
   },
   {
    "path": "start.js",
-   "size": 10195,
-   "sha256": "c149a4ebacbfddac6f637a2ed121918f12741b81224b46e5e6ee0cc3cb7d95d4"
+   "size": 10954,
+   "sha256": "07224b9d9def590eb1a8f46d3d8210d95c62a24d9a6189efe2620d6e5f3b2458"
   },
   {
    "path": "sw.js",
-   "size": 1360,
-   "sha256": "e567a4acb78d60ac84b6d07ac20162ed0a0bdfd3fa9e4187f4f5b4ab063449ec"
+   "size": 1549,
+   "sha256": "27c76d0779c25578db4551efb2906a6d51042c52a5959d09bc79d48ed389a426"
   },
   {
    "path": "vendor/three/LICENSE.txt",
