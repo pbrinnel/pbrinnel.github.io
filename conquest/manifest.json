@@ -1,5 +1,5 @@
 {
- "version": "20261128.2225+8522c2d-dirty",
+ "version": "20261129.0332+2ce4bd4",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -8,13 +8,13 @@
   },
   {
    "path": "builder/dist/builder.js",
-   "size": 680098,
-   "sha256": "3f72c9b28fb057278b1413bdad7c74cb29dc868898ea8bd9774e7a57098676cf"
+   "size": 683549,
+   "sha256": "a6978b070e596b211c7dc725ca90bbe0f66b5405a295b583b79eaabfc90e36df"
   },
   {
    "path": "core/dist/core.js",
-   "size": 389216,
-   "sha256": "afe9feea88173748bf7d1578071574052eb4ec1e83a0348f9236ff43316867b1"
+   "size": 389361,
+   "sha256": "4f85d4c3592b1224b91778007688a0d7fff1984ef1399432eea5f6644a701b11"
   },
   {
    "path": "data/design/evolution_enemy_levels.json",
@@ -958,8 +958,8 @@
   },
   {
    "path": "start.js",
-   "size": 8709,
-   "sha256": "4da32b14dd07bd04f69fea1c195bb8ae9b5b6a7f121fe3da39677a301c1bb716"
+   "size": 10195,
+   "sha256": "c149a4ebacbfddac6f637a2ed121918f12741b81224b46e5e6ee0cc3cb7d95d4"
   },
   {
    "path": "sw.js",

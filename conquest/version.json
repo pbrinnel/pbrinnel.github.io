@@ -1,7 +1,7 @@
 {
- "version": "20261128.2225+8522c2d-dirty",
- "commit": "8522c2d",
- "dirty": true,
- "built": "2026-11-28T22:25:13Z",
+ "version": "20261129.0332+2ce4bd4",
+ "commit": "2ce4bd4",
+ "dirty": false,
+ "built": "2026-11-29T03:32:24Z",
  "files": 209
 }
