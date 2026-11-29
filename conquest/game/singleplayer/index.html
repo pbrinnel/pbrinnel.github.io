@@ -22,7 +22,7 @@
   .card[data-ds-click]{cursor:pointer;transition:transform .08s}
   .card[data-ds-click]:focus-visible{transform:translateY(-3px);outline-color:#ffd24a}@media (hover:hover) and (pointer:fine){.card[data-ds-click]:hover{transform:translateY(-3px);outline-color:#ffd24a}}
   .ds-static{cursor:default}
-  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;width:100%}.statgrid>.line{justify-content:flex-start}.armygrid{max-width:min(940px,96vw)}
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;width:100%}.statgrid>.line{justify-content:flex-start}/* TILE GRID RULE (docs/MOBILE.md 'Tile grids'): cards are sized by cardWidthFor(3) (3 across); the Team grid may hold 3 columns from 1200 px wide, 2 below (1024x600 keeps the old 940 cap) */.armygrid{max-width:min(1500px,100%)}@media (max-width:1199px){.armygrid{max-width:min(940px,96vw)}}
   .line{display:flex;align-items:center;gap:6px;min-height:20px;flex-wrap:wrap;justify-content:center;max-width:100%;min-width:0}
   .card>*,.optbody,.optbody>*{min-width:0;max-width:100%;box-sizing:border-box}.optbody{width:100%}
   .pick{opacity:.65}.pick.cur{opacity:1;background:#2a3c78;border-color:#ffd24a}.pick .ck{font-size:16px;width:18px;text-align:center}.pick.cur .ck{color:#7fe08f}
@@ -50,6 +50,7 @@
   .node.done{opacity:.5}.node.cur{border-color:#ffd24a;background:#2a3c78}.glyph{width:22px;height:22px;border-radius:50%;background:#e8eef8;display:flex;align-items:center;justify-content:center}
   .nodeinfo{min-width:300px;max-width:420px;display:flex;flex-direction:column;gap:6px}
   .list{width:min(430px,92vw);max-height:60vh;max-height:60dvh;overflow:auto}.ln{display:flex;align-items:center;gap:8px;padding:2px 0;border-bottom:1px solid #4a6ab8}.top{align-items:flex-start}.qty{min-width:26px;padding:0 6px}.qn{min-width:22px;text-align:center}
+  .list.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;align-content:start}.list.cols2>:not(.ln){grid-column:1/-1}
   .line.fit{flex:1 1 0;flex-wrap:nowrap;justify-content:flex-start;min-width:0;overflow:visible}.shrow{flex-wrap:nowrap;min-height:0}.shrow>.dsbtn{flex:none}
   button:disabled{opacity:.4;cursor:default}.dsbtn:disabled{opacity:.75}
   .optbody{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}.scene{display:flex;gap:14px;align-items:center;width:min(760px,92vw);box-sizing:border-box}
