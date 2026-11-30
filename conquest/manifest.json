@@ -1,5 +1,5 @@
 {
- "version": "20261130.0519+ed7c1a0",
+ "version": "20261130.1435+aa093f7",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -13,8 +13,8 @@
   },
   {
    "path": "core/dist/core.js",
-   "size": 395985,
-   "sha256": "8e0db193b5510c69ac85f951f43164eac9173d7835abbe7ea58e76582f314d9a"
+   "size": 399621,
+   "sha256": "b5c3629178752353f7dc3ea42c0c6d65c0cc9daa2da832c6f8364a87d54ef2a3"
   },
   {
    "path": "data/design/dock_layout.json",
@@ -308,13 +308,13 @@
   },
   {
    "path": "game/shared/errorbox.js",
-   "size": 12063,
-   "sha256": "d59959762573027cbbee65cd9628666b4b91c2c89b097e3f07ebcd46241de56b"
+   "size": 12205,
+   "sha256": "82077dc5a9d63fc36410d9c4bc71972b437a0605da5cbfa454bc270d9f009234"
   },
   {
    "path": "game/shared/fitscale.js",
-   "size": 2565,
-   "sha256": "00dad975c1512af0b7f072c8bd84c8e3156f0bf337d081d61d6542cc487e14ad"
+   "size": 2591,
+   "sha256": "ab231fec6b655818ec8db4d0e4275f2c824d00f3dfb9acd86b2309e8735eccc1"
   },
   {
    "path": "game/shared/gauge.js",
@@ -568,8 +568,8 @@
   },
   {
    "path": "game/singleplayer/index.html",
-   "size": 9219,
-   "sha256": "97eb4afd49ea4f758c07cbc4a7e645ff37f0f9132677038f3738a2da36732645"
+   "size": 10179,
+   "sha256": "ff7c618f8643e0f906c374f2535b8a4d38d60b5d64edd09127056fbed047254e"
   },
   {
    "path": "game/singleplayer/leaderfog.js",
@@ -628,8 +628,8 @@
   },
   {
    "path": "game/singleplayer/moninfo.js",
-   "size": 8959,
-   "sha256": "5fa7e2fca7d9eaa3afabe734ea875da1b418590f24f95cef5e07ad1f830d2f07"
+   "size": 9168,
+   "sha256": "c1b641df1ca8783eed594e078f9bc7f8c9af721713124a5c7c0e94c5d1334284"
   },
   {
    "path": "game/singleplayer/motion.js",
