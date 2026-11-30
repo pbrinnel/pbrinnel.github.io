@@ -1,5 +1,5 @@
 {
- "version": "20261130.1435+aa093f7",
+ "version": "20261130.1614+21648c4",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -13,8 +13,8 @@
   },
   {
    "path": "core/dist/core.js",
-   "size": 399621,
-   "sha256": "b5c3629178752353f7dc3ea42c0c6d65c0cc9daa2da832c6f8364a87d54ef2a3"
+   "size": 400029,
+   "sha256": "b20ecf5b9ced57b0a95964f15ac1c660690e8839866435535151515359948fe6"
   },
   {
    "path": "data/design/dock_layout.json",
@@ -309,7 +309,7 @@
   {
    "path": "game/shared/errorbox.js",
    "size": 12205,
-   "sha256": "82077dc5a9d63fc36410d9c4bc71972b437a0605da5cbfa454bc270d9f009234"
+   "sha256": "4e219657fd0fa0a9cf8d7286297c830ff9d17d07eac4d348e4a71f2b6658e160"
   },
   {
    "path": "game/shared/fitscale.js",
@@ -403,13 +403,18 @@
   },
   {
    "path": "game/shared/sound/engine.js",
-   "size": 13468,
-   "sha256": "e1cea39a2dd80d27ad8201fe2ba0b44464d5fb7bcb647802d73d60d9ad310c01"
+   "size": 13651,
+   "sha256": "c0425edd66401b96aef1b36ecaf4068d1228fa2e2c8198063e666b75713e096e"
   },
   {
    "path": "game/shared/sound/layers.js",
    "size": 4324,
    "sha256": "e9da8cde48f1861f79b7e3ad6abd7ec1197a4601a62fcca500cc1c3ea0475380"
+  },
+  {
+   "path": "game/shared/sound/mute.js",
+   "size": 840,
+   "sha256": "63debb76dd7f74a97c7e4e6e30624932f4f7cbe36f4a762671e4e4b8c4fb18be"
   },
   {
    "path": "game/shared/sound/sdat.js",
@@ -478,18 +483,18 @@
   },
   {
    "path": "game/singleplayer/areafigure.js",
-   "size": 995,
-   "sha256": "40cc975d3b0be4598cc3003614e5e7dcf0fa12c8d3fd226e9f3e8be7c0a1b7ab"
+   "size": 1029,
+   "sha256": "6a14c70655ceec0bdb914fe4a1f678d57840ff89146bacb935410789bc91169c"
   },
   {
    "path": "game/singleplayer/arealayout.js",
-   "size": 7949,
-   "sha256": "f4e2822a1457c157f25d443aa8bc0622b9e89ce60f4c719580d305b4f2fc1c0f"
+   "size": 6542,
+   "sha256": "20028db23f2920ebfada627b0430eb54b6c1614d4254ad4d8ca9fa1c1b7f9ee3"
   },
   {
    "path": "game/singleplayer/areamap.js",
-   "size": 17757,
-   "sha256": "82662d2738efd6fa5d8d1937696008820a2e353f4c6400a1cb5e2dcc55201598"
+   "size": 18822,
+   "sha256": "694f9d389de0618438e5831c2b7584e356d009b1139cfc76c2f98fa0193012c4"
   },
   {
    "path": "game/singleplayer/arearoads.js",
@@ -508,8 +513,8 @@
   },
   {
    "path": "game/singleplayer/battle.js",
-   "size": 4048,
-   "sha256": "a7d1282702138b2aec9288b1975d1d5112860dcce106c5095701087609e1bf8d"
+   "size": 4106,
+   "sha256": "1351a8fefc963221e4adec7f6f586b93a50c100a3778bf14bd106936274d7add"
   },
   {
    "path": "game/singleplayer/cleared.js",
@@ -615,6 +620,11 @@
    "path": "game/singleplayer/map.js",
    "size": 6394,
    "sha256": "c7d79b3ebd0a562f7cd1928d3cfc8995fe495285889303c2784878ff906cf5ac"
+  },
+  {
+   "path": "game/singleplayer/mapcam.js",
+   "size": 7112,
+   "sha256": "0cb6fe5f344293c5f8a139e1f45f726abc15c2c3de714700c4a14fe43d4467d0"
   },
   {
    "path": "game/singleplayer/mapui.css",
@@ -753,8 +763,8 @@
   },
   {
    "path": "game/singleplayer/world.js",
-   "size": 14457,
-   "sha256": "f69c3acc5c80cf3a794e2fdf6b43a2f913f9b4197462f5c9b08d0a42fb9112f1"
+   "size": 15222,
+   "sha256": "d374bf777337fd4ca7a29bf5183fb379f9fbf7c4745bd57bc3e48d4b88dc2adc"
   },
   {
    "path": "game/singleplayer/worldgate.js",
@@ -873,8 +883,8 @@
   },
   {
    "path": "game/skirmish/game.js",
-   "size": 56008,
-   "sha256": "158a44cd431f1168feae0c03507bdca1e23794b7643b9a6c213e74d9cdb1db20"
+   "size": 56052,
+   "sha256": "474bc1a587b3d0f103c392756853069b8cd10334243e12213a0146cc97c20dc4"
   },
   {
    "path": "game/skirmish/gimmickfx.js",
@@ -998,8 +1008,8 @@
   },
   {
    "path": "game/skirmish/status.js",
-   "size": 1206,
-   "sha256": "e8bc54f7e95803c9ec8b97c7773b1558b59b7212f1b853f2194fa0fb40f073c2"
+   "size": 1247,
+   "sha256": "42486d8823bf01d0e1691bd0a8e42a7a842261100fba708a1001401863548478"
   },
   {
    "path": "game/skirmish/tip.js",
@@ -1048,8 +1058,8 @@
   },
   {
    "path": "index.html",
-   "size": 5859,
-   "sha256": "8b3ef2286b58f7f54178c7c503f875b57baf8ccf3a27f8a94e50f9ac351befae"
+   "size": 5854,
+   "sha256": "c14e06c75cefdee1d167eae6a343678f1ef4397e0da5774089295cc2fa4f53ed"
   },
   {
    "path": "shell.css",
@@ -1063,8 +1073,8 @@
   },
   {
    "path": "start.html",
-   "size": 4877,
-   "sha256": "c9d4a373cae47f3193762b272b8b31dfc0198b914575457474f8262a55de1642"
+   "size": 4884,
+   "sha256": "a6c02821bb689febc8438de220fe3c0aa16ce0cc6c929a1c3abdfd821331676b"
   },
   {
    "path": "start.js",
