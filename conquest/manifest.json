@@ -1,5 +1,5 @@
 {
- "version": "20261130.1614+21648c4",
+ "version": "20261130.1630+8e5c9ca",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -309,7 +309,7 @@
   {
    "path": "game/shared/errorbox.js",
    "size": 12205,
-   "sha256": "4e219657fd0fa0a9cf8d7286297c830ff9d17d07eac4d348e4a71f2b6658e160"
+   "sha256": "7d496c18fc395ae1c5dc11bee3a984e78c552ffdecebe07495703d2e2b00cb5e"
   },
   {
    "path": "game/shared/fitscale.js",
@@ -1058,13 +1058,13 @@
   },
   {
    "path": "index.html",
-   "size": 5854,
-   "sha256": "c14e06c75cefdee1d167eae6a343678f1ef4397e0da5774089295cc2fa4f53ed"
+   "size": 5780,
+   "sha256": "f0057cb493fa0a62ae07f1fb9bbeb4ac12664732aadef5670fcd9947f55e856e"
   },
   {
    "path": "shell.css",
-   "size": 3788,
-   "sha256": "25ae024957ac5f4093868f7dfe8a36ea034f2fe44135111433b0c60199babbf7"
+   "size": 3353,
+   "sha256": "bdde6defd2bbadcc7719bc07830794e0b99af8cbaa30ceabfb30c79544c3ba61"
   },
   {
    "path": "shell.js",
@@ -1073,8 +1073,8 @@
   },
   {
    "path": "start.html",
-   "size": 4884,
-   "sha256": "a6c02821bb689febc8438de220fe3c0aa16ce0cc6c929a1c3abdfd821331676b"
+   "size": 4715,
+   "sha256": "d4200e150c1d73d90bcf3a7ae5ce73a3866b59d95d7e20610e43c9973d12d446"
   },
   {
    "path": "start.js",
