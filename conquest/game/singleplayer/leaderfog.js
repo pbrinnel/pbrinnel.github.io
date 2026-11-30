@@ -1,0 +1,1 @@
+const stopRevealed=(stop,cleared)=>stop<=cleared,typeShown=(gymTypes,stop,cleared)=>stopRevealed(stop,cleared)?gymTypes[stop]??null:null,stopLabel=(n,revealed,name)=>revealed?`${n}. ${name}`:`${n}. ???`;export{stopLabel,stopRevealed,typeShown};

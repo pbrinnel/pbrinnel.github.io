@@ -1,0 +1,1 @@
+const isDevHost=()=>/^(localhost|127\.0\.0\.1|\[::1\])$/.test(globalThis.location&&globalThis.location.hostname||""),buildHint=()=>isDevHost()?"Build the data with your own ROM first (launchers/build.command).":"Open the start page and rebuild from your ROM.";export{buildHint,isDevHost};

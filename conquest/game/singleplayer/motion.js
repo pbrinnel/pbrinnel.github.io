@@ -1,0 +1,1 @@
+import{reduceMotion}from"../shared/settingsdef.js";import{FADE_MS}from"./anim.js";const reduced=()=>{try{return reduceMotion()}catch{return!1}};function crossfadeIn(S,root){S.crossfade&&(S.crossfade=!1,!(reduced()||!root?.animate)&&root.animate([{opacity:0},{opacity:1}],{duration:FADE_MS,easing:"ease-out"}))}export{crossfadeIn,reduced};
