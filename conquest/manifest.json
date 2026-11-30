@@ -1,5 +1,5 @@
 {
- "version": "20261130.1630+8e5c9ca",
+ "version": "20261130.1941+7c7cd79",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -38,8 +38,8 @@
   },
   {
    "path": "data/design/items.json",
-   "size": 1988,
-   "sha256": "de45947501d440fb4c5516b583205652c94083194780f9d18ba1c4d9b3d3500a"
+   "size": 2451,
+   "sha256": "8d52f7c367577465049ff1c57d8628e0d9d28031a3d0442a9d8db2c16cd9b88f"
   },
   {
    "path": "data/design/leaders.json",
@@ -208,8 +208,8 @@
   },
   {
    "path": "game/dex/dex.js",
-   "size": 23655,
-   "sha256": "ff900d2e9170393aa78ee1c9e197b3c4105dc34342251c15506920f6be4f5b51"
+   "size": 24145,
+   "sha256": "3cd329676c80790eda511dfd0ff86e78beb82232aba021b32b9c88209cd56d50"
   },
   {
    "path": "game/evolab/reveal.js",
@@ -309,7 +309,7 @@
   {
    "path": "game/shared/errorbox.js",
    "size": 12205,
-   "sha256": "7d496c18fc395ae1c5dc11bee3a984e78c552ffdecebe07495703d2e2b00cb5e"
+   "sha256": "df848f9a9aa02633cb705e146d6edf15c6d741aa1c214c47a2d8d759ba50813e"
   },
   {
    "path": "game/shared/fitscale.js",
@@ -343,8 +343,8 @@
   },
   {
    "path": "game/shared/movefx.js",
-   "size": 20053,
-   "sha256": "4123f71c9802d485e990d2b8a76618057191b9be737991597d7623f4b9b1a924"
+   "size": 20494,
+   "sha256": "15d37a33f2283eb3e629d74a9b9f2d689163febcb0393b58f6f44d1e7e61036f"
   },
   {
    "path": "game/shared/msgurl.js",
@@ -373,8 +373,8 @@
   },
   {
    "path": "game/shared/settingsdef.js",
-   "size": 14833,
-   "sha256": "4429315888e829a37242ebb511e6b804bf551be4582be295769dae6a33882b10"
+   "size": 14315,
+   "sha256": "7f9208ea850ff23e75817327d4539fdbab61312aed16a769070b7579e189950c"
   },
   {
    "path": "game/shared/settingspanel.js",
@@ -458,8 +458,8 @@
   },
   {
    "path": "game/shared/typescale.js",
-   "size": 1768,
-   "sha256": "4a594ce67f38a240c897bbe1953c04b766db20698d4dac5c3669b9e3db323447"
+   "size": 1815,
+   "sha256": "c908a75ad9dd98c93275a2e81377dd1e88b5b3842f35090e954f691f5434b0b7"
   },
   {
    "path": "game/shared/uiprofile.js",
@@ -573,8 +573,8 @@
   },
   {
    "path": "game/singleplayer/index.html",
-   "size": 10179,
-   "sha256": "ff7c618f8643e0f906c374f2535b8a4d38d60b5d64edd09127056fbed047254e"
+   "size": 10373,
+   "sha256": "980b17b73ff99e541de52b81f2ac313d034fcaa681fa6abf1b13a8f0534fa8c3"
   },
   {
    "path": "game/singleplayer/leaderfog.js",
@@ -818,8 +818,8 @@
   },
   {
    "path": "game/skirmish/cellfx.js",
-   "size": 5437,
-   "sha256": "60abede6158ed3af4e347f4fb2178a843494365fd65852ec818428d1e0673d95"
+   "size": 5466,
+   "sha256": "3c9a321c67f12908e4c31890024b28cbf90768022a6dd91defcd8e0f335537c0"
   },
   {
    "path": "game/skirmish/cmdpanel.js",
@@ -983,8 +983,8 @@
   },
   {
    "path": "game/skirmish/settings.js",
-   "size": 12512,
-   "sha256": "e79e03b81c78ceaded6d3d75bd60bb38919e737ae68cced4f991acd1b9f69b5b"
+   "size": 12601,
+   "sha256": "1bbc85a37bb149541df13136283688c95cd292d13d41ff47220fd4c4ebd6198f"
   },
   {
    "path": "game/skirmish/skillcard.js",

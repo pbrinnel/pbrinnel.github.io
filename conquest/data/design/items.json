@@ -36,5 +36,20 @@
    "move": "thunder-wave"
   }
  ],
- "rules": []
+ "rules": [
+  {
+   "key": "rom:44",
+   "enabled": false,
+   "shop": "off",
+   "reward": false,
+   "desc": "Held ailment guard (ROM item 44). Levels has no such model, so it did nothing: switched off (DQ-C4, U20; design choice, not ROM)."
+  },
+  {
+   "key": "rom:54",
+   "enabled": false,
+   "shop": "off",
+   "reward": false,
+   "desc": "Held ailment guard (ROM item 54). Levels has no such model, so it did nothing: switched off (DQ-C4, U20; design choice, not ROM)."
+  }
+ ]
 }

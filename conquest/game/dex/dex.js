@@ -14,6 +14,8 @@ import{loadGameFont}from"../shared/dsui/text.js";import{roleSpec}from"../shared/
 .dx .sec{margin-top:6px;display:flex;flex-direction:column;gap:4px}
 .dx .mrow{display:grid;grid-template-columns:var(--c);gap:6px;align-items:center;padding:2px 4px;border-bottom:1px solid #2a3c78;min-height:26px}
 .dx .mrow>*{min-width:0}.dx .mrow.head{border-bottom:2px solid #4a6ab8}
+/* MOBILE PROFILE (labs/shared/uiprofile.js; the class exists only there): list and move rows are whole-row tap targets of at least --hit (48 screen px); the lists scroll, so the height costs nothing */
+html.ui-mobile .dx .row,html.ui-mobile .dx .mrow:not(.head){min-height:var(--hit,48px)}html.ui-mobile .dx .bar,html.ui-mobile .dx .filters{gap:12px}html.ui-mobile .dx input,html.ui-mobile .dx select{min-height:var(--hit,48px)}html.ui-mobile .dx input[type=range]{height:var(--hit,48px)}
 .dx .link{background:none;border:0;padding:0;margin:0;color:inherit;cursor:pointer;text-align:left;border-radius:3px;touch-action:manipulation}.dx .link:focus-visible{outline:2px solid #ffd24a}
 @media (hover:hover) and (pointer:fine){.dx .link:hover{background:#2a3c78}}
 .dx i.info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e8eef8;border:1px solid #4a6ab8;cursor:pointer;padding:0;touch-action:manipulation}
