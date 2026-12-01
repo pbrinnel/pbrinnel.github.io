@@ -1,5 +1,5 @@
 {
- "version": "20261130.2159+351e255",
+ "version": "20261201.1331+7812c58",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -233,8 +233,8 @@
   },
   {
    "path": "game/shared/debuglog.js",
-   "size": 3821,
-   "sha256": "3668adcf0d07d231ed86ccb7826823b6495136c7726fd10ece5bbf468a5ac774"
+   "size": 3866,
+   "sha256": "75e6353b654787f828ba6eeae2f0adc152f1a9c09a7aff386c6754830ee3f4ae"
   },
   {
    "path": "game/shared/debugmode.js",
@@ -308,8 +308,8 @@
   },
   {
    "path": "game/shared/errorbox.js",
-   "size": 11832,
-   "sha256": "5e62da400a65d52a6cb3cb557add734a90c4b4fb0635dd73aaccddbc8635d776"
+   "size": 11873,
+   "sha256": "86172022d2cb8869693fc8a2d4f6013f37757fdb1bfef08bdca0053c9c00fc90"
   },
   {
    "path": "game/shared/fitscale.js",
@@ -493,8 +493,8 @@
   },
   {
    "path": "game/singleplayer/areamap.js",
-   "size": 18822,
-   "sha256": "694f9d389de0618438e5831c2b7584e356d009b1139cfc76c2f98fa0193012c4"
+   "size": 18833,
+   "sha256": "f0ee7f214faf30f66f58bb2b5d83bcd80803d426db58fc1d87e7211705beaf64"
   },
   {
    "path": "game/singleplayer/arearoads.js",
@@ -648,8 +648,8 @@
   },
   {
    "path": "game/singleplayer/mapcam.js",
-   "size": 7112,
-   "sha256": "0cb6fe5f344293c5f8a139e1f45f726abc15c2c3de714700c4a14fe43d4467d0"
+   "size": 7495,
+   "sha256": "fca52e0117f6e57ae3aac1931b3291303fcb3372e2fd383cb5b054fb4766be1a"
   },
   {
    "path": "game/singleplayer/mapui.css",
@@ -748,8 +748,8 @@
   },
   {
    "path": "game/singleplayer/title.js",
-   "size": 5073,
-   "sha256": "d9afbd717a42504517cfff249fbe3068fa3803eee74a654427cf2145e6f0c28c"
+   "size": 5081,
+   "sha256": "23133690054a59d637ddc38f01d8b97396ae1812fb852fd2ad7fa554195ab1c3"
   },
   {
    "path": "game/singleplayer/tm.js",
@@ -788,8 +788,8 @@
   },
   {
    "path": "game/singleplayer/world.js",
-   "size": 15426,
-   "sha256": "5b92022fd8b42e0c5180386373c80f2a07d5adcf62a3c9ba1219a8a4bb97ef40"
+   "size": 15581,
+   "sha256": "838365113765275fd5cd8897028531c6783673cfabad65ddd44398623cf48db1"
   },
   {
    "path": "game/singleplayer/worldgate.js",
