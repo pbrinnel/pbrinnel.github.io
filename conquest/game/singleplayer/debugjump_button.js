@@ -1,0 +1,1 @@
+import{dsButton,buttonWidth}from"../shared/dsui/domButton.js";import{S}from"./main.js";const debugSetupButton=c=>()=>dsButton("Open",async()=>{if(!S.run?.levels)return;document.querySelector(".overlay")?.remove();const m=await import("./debugjump.js");c.open("Debug run setup",m.debugJumpPanel)},{k:c.k,w:buttonWidth("Open")});export{debugSetupButton};

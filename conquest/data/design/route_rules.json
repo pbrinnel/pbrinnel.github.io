@@ -1,5 +1,5 @@
 {
- "_header": "ROUTE RULES (design choice, not ROM; docs/route_rules.md). The tunable rules that build the route map of a single-player run: per stage the fixed / weighted / optional node slots, the extra non-battle Route, rival meetings, Warrior camps, and the tutor / relearner rules (docs/DESIGN_TUTORS.md: the extra Route of a stage becomes a tutor or the relearner). Read by core parseRouteRules -> RunData.routeRules; the defaults reproduce the previous hard-coded generator exactly (same seed, same map). Edited in labs/routes (export diff) and applied by tools/design_apply_routes.py. No ROM data.",
+ "_header": "ROUTE RULES (design choice, not ROM; docs/route_rules.md). The tunable rules that build the route map of a single-player run: per stage the fixed / weighted / optional node slots, the extra non-battle Route, rival meetings, Warrior camps, run events (item gift / stone find weights, the legendary offer and its fixed species list as dex numbers: PROPOSED, the user approves the list), and the tutor / relearner rules (docs/DESIGN_TUTORS.md: the extra Route of a stage becomes a tutor or the relearner). Read by core parseRouteRules -> RunData.routeRules; the defaults reproduce the previous hard-coded generator exactly (same seed, same map). Edited in labs/routes (export diff) and applied by tools/design_apply_routes.py. No ROM data.",
  "rules": {
   "version": 1,
   "flip": {"enabled":true},
@@ -21,6 +21,7 @@
   "rivals": [{"stage":0,"node":0}, {"stage":1}, {"stage":2}, {"stage":4}, {"stage":6}, {"stage":7}],
   "camp": {"share":0.75,"min":3,"max":5,"offer":3},
   "gameCorner": {"share":0.2,"min":0,"max":2},
+  "events": {"weights":{"plain":2,"gift":1,"stone":1},"legend":{"chance":33,"firstStage":4,"species":[639,144,379,383,483,150,643,644,384]}},
   "tutor": {"enabled":true,"min":1,"max":2,"chance":27,"fromKinds":["event","shop","wild"],"firstStage":1,"lastStage":7},
   "relearner": {"enabled":true,"count":1,"stages":[6,7],"replaces":"extra"},
   "branching": {"enabled":true,"firstStage":1,"lastStage":7,"lanes":{"min":2,"max":3},"laneRanks":2,"hole":0.15,"diag":0.5,"maxCrossings":0,"pool":{"wild":3,"shop":2,"event":3,"rest":1}}
