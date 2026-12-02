@@ -46,9 +46,11 @@
   .overlay{position:fixed;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;z-index:60}
   /* a panel taller than the window (Settings > Display / Controls at 1280x720) scrolls inside the overlay instead of being cut off at both ends: margin:auto centres it when it fits and keeps the top reachable when it does not */
   /* Settings: anchored to the TOP so the tab buttons never move when the tab changes (the panel used to be centred and jumped with each tab's height); the panel scrolls inside the window, tab bar sticky at its top, Close sticky at its bottom */
-  .overlay.anchor-top{align-items:flex-start;overflow:hidden;padding-top:max(10px,env(safe-area-inset-top))}.overlay.anchor-top>.win{margin:0 auto;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4a6ab8 #10204e;box-sizing:border-box}
-  .overlay.anchor-top .tabbar{position:sticky;top:-10px;z-index:2;background:#1c2c66;padding:6px 0;margin-top:-6px}
-  .overlay.anchor-top>.win>:last-child{position:sticky;bottom:-10px;z-index:2;box-shadow:0 0 0 8px #1c2c66;align-self:center}
+  .overlay.anchor-top{align-items:flex-start;overflow:hidden;padding-top:max(10px,env(safe-area-inset-top))}.overlay.anchor-top>.win{margin:0 auto;max-height:calc(100vh - 20px);max-height:calc(100dvh - 20px);overflow:hidden;box-sizing:border-box}
+  /* QA F7: the window is title / tab bar / scroll area / Close footer. Only .setbody scrolls (reset on a tab switch); the tab bar and Close are fixed, so Close never covers a row and the tabs never move */
+  .overlay.anchor-top .setroot{flex:1 1 auto;min-height:0;max-width:100%}.overlay.anchor-top .setroot>.tabbar{flex:none}.overlay.anchor-top .setbody{flex:1 1 auto;min-height:0;width:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#4a6ab8 #10204e;box-sizing:border-box}
+  .overlay.anchor-top>.win>:last-child{flex:none;align-self:center}
+  .stickybar{position:sticky;bottom:0;z-index:5;justify-content:center;box-shadow:0 0 0 8px #1c2c66cc}   /* flow.js actionBar: Fight / Back, Skip stay reachable on a tall screen (QA F4 / F5) */
   html.ui-mobile .overlay.anchor-top .line{gap:14px;row-gap:12px}
   /* MOBILE PROFILE (labs/shared/uiprofile.js, docs/MOBILE_AUDIT.md): neighbouring buttons at least 8 screen px apart (audit: 1-5 px), larger info marks, taller list rows; layout px, the phone scale is about 0.65-0.8; desktop never matches html.ui-mobile */
   html.ui-mobile .menubar,html.ui-mobile .menu,html.ui-mobile .strip{gap:14px}html.ui-mobile .shrow{gap:20px}html.ui-mobile .line{column-gap:14px}   /* horizontal only: vertical gaps would push the starter / wild cards off the 600 px phone layout */
