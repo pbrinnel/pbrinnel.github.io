@@ -76,6 +76,9 @@
   @media (prefers-reduced-motion:reduce){.splash{animation:none}}
   .menu{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
   .dsbtn:focus-visible{outline:none}
-</style><link rel="stylesheet" href="mapui.css"></head>
+</style><link rel="stylesheet" href="mapui.css">
+<!-- bare `three` for the Dex move animation (labs/dex/moveanim.js, loaded in this page); same pin as dex/skirmish pages. make_site.py swaps the CDN for the vendored copy. sp_lint checks every bare import reachable from main.js is mapped here. -->
+<script type="importmap">{ "imports": { "three": "../../vendor/three/build/three.module.js", "three/addons/": "../../vendor/three/examples/jsm/" } }</script>
+</head>
 <body><div id="bg"></div><div id="app"><div class="win" id="boot">Loading...</div></div>
 <script type="module" src="main.js"></script></body></html>

@@ -1,5 +1,5 @@
 {
- "version": "20261204.2136+452a658-dirty",
+ "version": "20261204.2157+aab0634-dirty",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -8,8 +8,8 @@
   },
   {
    "path": "THIRD_PARTY_LICENSES.txt",
-   "size": 1337,
-   "sha256": "b37175638341cce7be097f4c2660b19dfc47d8f42b11e07c5e67086d4901add9"
+   "size": 3293,
+   "sha256": "df4df43fb3395d6c10814c8910684d2cc0a55f5edfa83606a465f028dd555ed8"
   },
   {
    "path": "builder/dist/builder.js",
@@ -613,8 +613,8 @@
   },
   {
    "path": "game/singleplayer/index.html",
-   "size": 10854,
-   "sha256": "23dd61f13979f4548657c6e8c33c071d49420dafa29b41f788755a2d84797c09"
+   "size": 11261,
+   "sha256": "2303d4477861227c612e4fd255640e0cad31f21b45879d46b865c6e0d28b83ce"
   },
   {
    "path": "game/singleplayer/leaderfog.js",
@@ -1118,8 +1118,8 @@
   },
   {
    "path": "index.html",
-   "size": 8316,
-   "sha256": "d6c5db479bc33635ba3d8c1ce46ace6f756380dc600c6fe2da9978fc4e041f29"
+   "size": 9073,
+   "sha256": "8bcde9f0ec430dc7b71fd469e96bf571432ff402b91de95c4bc3634e47f86606"
   },
   {
    "path": "shell.css",
