@@ -5,7 +5,7 @@
   if (location.protocol === 'http:' && !/^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|.*\.localhost)$/.test(location.hostname) && !/^\d+\.\d+\.\d+\.\d+$/.test(location.hostname)) location.replace('https://' + location.host + location.pathname + location.search + location.hash);
 </script>
 <script>
-  // Google Analytics (page views + 3 milestones), only on paulbrinnel.com: local tests must not count. No cookies banner needed: see the notice on the pages.
+  // Google Analytics (page views + 3 milestones), only on paulbrinnel.com: local tests must not count. No consent banner (owner-approved text, docs/LEGAL_PAGE_TEXT.md).
   if (/(^|\.)paulbrinnel\.com$/.test(location.hostname)) {
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2ZPJKVJDMD'; document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
@@ -48,13 +48,38 @@
   </ul>
 </div>
 
-<div class="win cream" id="legal">
-  <h2>Legal</h2>
-  <p>This is an unofficial, non-commercial fan project. It is <b>not affiliated with, endorsed by or sponsored by</b> Nintendo, Game Freak, Creatures, TECMO KOEI, The Pokémon Company or any related company. Pokémon, Pokémon Conquest and all related names, characters and trademarks belong to their respective owners.</p>
-  <p>You must own a legal copy of the game and make the ROM dump yourself. Do not send ROM files, extracted game assets or save data to anyone through this project. No ROM or game asset is included or linked here. The data built from your ROM stays on your device. Distribution of the game itself is not permitted here and not needed to use this site.</p>
-  <p>The source code written for this project (not the game, not Nintendo / Game Freak / Creatures / TECMO KOEI / The Pokémon Company material, none of which is included) is released under the Unlicense: public domain, no warranty. See <a href="LICENSE.txt">LICENSE.txt</a>. Third-party code (for example three.js) stays under its own licenses. This is an unofficial fan project and a project policy statement, not legal advice.</p>
+<nav class="win navrow" aria-label="About this project"><a href="#about">How it works</a> &middot; <a href="#legal">Legal and privacy</a> &middot; <a href="#ai-use">AI use disclosure</a> &middot; <a href="#licenses">Licenses</a></nav>
+
+<div class="win" id="about">
+  <h2>How it works</h2>
+  <p>The page contains only the new code. When you give it your own ROM file, a builder script on the page reads the ROM and generates the game data inside your browser; the game then runs from that local data. Nothing from the ROM is uploaded and the site stores none of it. If the ROM is missing or a different release, the setup page tells you.</p>
+  <p class="dim">Version: see the build stamp in the footer. Source code and issue contact: not published yet.</p>
 </div>
 
-<footer class="foot"><span>Build <span id="stamp">…</span></span> &middot; <a href="index.html#legal">Legal</a> &middot; <a href="LICENSE.txt">License</a> &middot; <button class="linkbtn" id="deleteLocal" type="button">Delete my local data</button><br><small>Google Analytics counts page views and three milestones; your ROM never leaves this browser.</small></footer>
+<div class="win cream" id="legal">
+  <h2>Legal and privacy</h2>
+  <p>This is an unofficial, non-commercial fan project. It is <b>not affiliated with, endorsed by or sponsored by</b> Nintendo, Game Freak, Creatures, TECMO KOEI (Koei Tecmo), The Pokémon Company or any related company. Pokémon, Pokémon Conquest and all related names, characters and trademarks belong to their respective owners.</p>
+  <p>No ROM, no ROM-derived asset and no copyrighted game data is distributed or hosted here. You must own a legal copy of the game and supply your own ROM dump. It is processed locally on your device. Do not send ROM files, extracted game assets or save data to anyone through this project.</p>
+  <p><b>Privacy.</b> The ROM and everything built from it stay on your device. The site stores in your browser: the built game data (browser file storage and IndexedDB), saved runs, settings and the legal checkbox (localStorage), and a service worker with its cache for loading. "Delete my local data" in the footer removes all of it. On paulbrinnel.com the page loads Google Analytics (Google Tag Manager script) for page views and three milestone events (legal box ticked, build finished, game launched). They contain nothing from your ROM or game data, but Google receives the usual request data such as your IP address and browser, and Google Analytics may set its own cookies. No consent banner is shown; block analytics in your browser if you prefer. Nothing else is requested from another site.</p>
+  <p class="dim">A project policy statement, not legal advice.</p>
+</div>
+
+<div class="win" id="ai-use">
+  <h2>AI use disclosure</h2>
+  <p>This project's code, tools, documentation and much of its analysis were written with AI assistance: Claude, made by Anthropic, used through Claude Code, under the direction of the project owner. The owner makes the design decisions.</p>
+  <p>The game's art, sound and data are not AI-generated and are not redistributed: they come from the ROM you supply and are processed locally in your browser.</p>
+</div>
+
+<div class="win" id="licenses">
+  <h2>Licenses</h2>
+  <ul>
+    <li><b>Project source code:</b> the Unlicense, a public-domain dedication with no warranty. See <a href="LICENSE.txt">LICENSE.txt</a>. It covers the code only.</li>
+    <li><b>Third-party code:</b> three.js (MIT), served from this site with its license; see <a href="THIRD_PARTY_LICENSES.txt">THIRD_PARTY_LICENSES.txt</a>.</li>
+    <li><b>The game itself</b> (graphics, text, music, data and everything Nintendo, Game Freak, Creatures, TECMO KOEI and The Pokémon Company own) is not part of this project and is not licensed by it.</li>
+    <li><b>Character text file</b> (<code>lines.json</code>): written by the project owner; its license is not decided yet, and the Unlicense statement above does not cover it.</li>
+  </ul>
+</div>
+
+<footer class="foot"><span>Build <span id="stamp">…</span></span> &middot; <a href="index.html#legal">Legal</a> &middot; <a href="index.html#ai-use">AI use</a> &middot; <a href="index.html#licenses">Licenses</a> &middot; <button class="linkbtn" id="deleteLocal" type="button">Delete my local data</button><br><small>Google Analytics counts page views and three milestones and may set its own cookies; your ROM never leaves this browser.</small></footer>
 </main>
 </body></html>

@@ -54,6 +54,16 @@
   .armies .slot .wl span:first-of-type { overflow:hidden; text-overflow:ellipsis; }
   .wlbadge { flex:none; border-radius:3px; }
   .armies .slot .bigart { flex:none; }
+  .armies .mvrow { display:flex; gap:3px; margin-top:1px; }
+  .armies .mvrow button { background:none; border:1px solid transparent; border-radius:4px; color:var(--dim, #9aa0ad); font:inherit; font-size:10px; line-height:16px; padding:1px 3px; margin:0 -3px; cursor:pointer; text-align:left; }
+  .armies .mvrow .mvb { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .armies .mvrow .mvb { border-color:var(--line, #444); padding:1px 5px; margin:0; }
+  .armies .mvrow .mvb b { color:#e6e8ee; margin-right:3px; }
+  .armies .mvrow.hint { font-size:10px; color:var(--dim, #9aa0ad); }
+  .armies .mvrow .mvhint { border-color:var(--line, #444); padding:1px 5px; margin:0; }
+  .armies .mvrow .mvb.custom { color:#f0b44c; }
+  .armies .mvrow button:hover { border-color:var(--line, #444); background:rgba(255,255,255,.05); }
+  html.ui-mobile .armies .mvrow button { min-height:44px; font-size:12px; }
   #setup { background:none; justify-content:flex-start; padding-left:10px; pointer-events:none; }
   #setup .card { pointer-events:auto; width:min(520px, 94vw); background:rgba(24,27,36,.94); padding:14px 18px; }
   #error { flex-direction:column; text-align:center; font-size:15px; z-index:9; }
@@ -158,7 +168,7 @@
     <div class="field"><label title="In the game, running out of turns ends the battle in favour of the second team. Lab aid (not in the original): call it a draw instead.">Time-up</label><label style="width:auto;color:var(--fg)"><input id="s-timedraw" type="checkbox"> draw instead of the original result (lab aid)</label></div>
     <div class="field"><label>Seed</label><input id="s-seed" type="text" inputmode="numeric">
       <label style="width:auto"><input id="s-lock" type="checkbox"> lock</label></div>
-    <div class="field"><label></label><button id="s-reroll">Random teams</button><span class="dim" id="s-note"></span></div>
+    <div class="field"><label></label><button id="s-reroll">Random teams</button><button id="s-mvreset" hidden title="Back to the normal Levels moves for every unit">Reset moves</button><span class="dim" id="s-note"></span></div>
     <div id="s-armies" class="armies"></div>
     <div class="row" style="margin-top:14px"><button class="primary" id="s-start">Start battle</button><button id="s-dex" title="Pokédex, Movedex, items and warriors">Dex</button></div>
     <p id="s-src" style="margin:8px 0 0;font-size:11px"></p>

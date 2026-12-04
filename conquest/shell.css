@@ -34,3 +34,5 @@ ol.steps{margin:6px 0;padding-left:22px}ol.steps li.done{opacity:.55}ol.steps li
 #pick.locked{opacity:.4;pointer-events:none}
 
 .mobline{display:block;color:#9aa;font-size:13px;text-align:center;padding:6px 12px}
+.navrow{padding:8px 16px;text-align:center;font-size:14px}
+.win[id]{scroll-margin-top:12px}

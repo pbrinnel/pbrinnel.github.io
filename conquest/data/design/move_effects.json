@@ -11,7 +11,7 @@
    "template": 3,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A scatter of 2-3 coins down a 2-line, 30 each.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -33,7 +33,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "T"
      },
      "scale": 0.7,
@@ -229,9 +229,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "spread",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -245,7 +243,7 @@
    "template": 10,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: +2 Attack for the user; slash scene fanned in three blades.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -267,7 +265,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.0,
@@ -333,9 +331,7 @@
      },
      "tint": "#bfe4ff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "speed": 1.3
@@ -351,9 +347,7 @@
      "tint": "#bfe4ff",
      "scale": 0.6,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -378,9 +372,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "spread",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#d0f0ff"
@@ -405,12 +397,12 @@
    "template": 74,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: Two-turn dive: airborne and untargetable (only Flying moves reach it), then sweeps a 3-cell front ro",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for wind streaks; position, pattern, scale and tint stay. track 1: effe",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 106,
       "at": "A"
      },
      "tint": "#bfe4ff",
@@ -455,7 +447,7 @@
    "template": 96,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Squeeze: weak hit that traps the target 4-5 of its phases for 1/16 per turn.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -477,7 +469,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "T"
      },
      "scale": 0.7,
@@ -619,9 +611,7 @@
      "scale": 0.9,
      "tint": "#d6b56a",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -636,9 +626,7 @@
      "scale": 0.7,
      "tint": "#d6b56a",
      "pattern": {
-      "kind": "jitter",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -862,9 +850,7 @@
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "jitter",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -923,7 +909,7 @@
    "template": 7,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A wagging sweep across a row of 3: -1 Defence on all.",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for sound rings; position, pattern, scale and tint stay. track 2: effec",
    "compose": [
     {
      "op": "play",
@@ -935,16 +921,14 @@
      },
      "scale": 0.9,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      }
     },
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 10,
       "at": "T"
      },
      "scale": 0.8,
@@ -997,7 +981,7 @@
    "template": 97,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Intimidating stare at a front row of 3: -1 Defense; red astonish flashes sweep across.",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a mind swirl / glare; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -1010,16 +994,14 @@
      "scale": 1.0,
      "tint": "#ff4040",
      "pattern": {
-      "kind": "line",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      }
     },
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 108,
       "at": "T"
      },
      "scale": 0.7,
@@ -1034,7 +1016,7 @@
    "template": 11,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Roar that rattles all 8 neighbours: -1 Attack; hyper-voice shockwaves in a ring.",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for sound rings; position, pattern, scale and tint stay. track 2: effec",
    "compose": [
     {
      "op": "play",
@@ -1047,16 +1029,14 @@
      "scale": 1.0,
      "tint": "#d8c8a0",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 0
      }
     },
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 10,
       "at": "A"
      },
      "scale": 0.8,
@@ -1083,9 +1063,7 @@
      },
      "scale": 1.4,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.4,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#ffa060"
@@ -1100,9 +1078,7 @@
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.6,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -1309,9 +1285,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "scale": 1.3
@@ -1325,9 +1299,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 40
      }
     }
@@ -1703,12 +1675,12 @@
    "template": 19,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: Charges one action, then fires a 3-cell piercing beam at full 120 power; a sun zone skips the charge",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for a Dragon Pulse stream and impact (grey ramp, tinted gold); position",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 20,
+      "effect": 146,
       "at": "A"
      },
      "scale": 1.4,
@@ -1717,10 +1689,8 @@
     {
      "op": "play",
      "src": {
-      "move": 19,
-      "slots": [
-       3
-      ]
+      "effect": 147,
+      "at": "T"
      },
      "after": 0,
      "gap": -100,
@@ -1730,10 +1700,8 @@
     {
      "op": "play",
      "src": {
-      "move": 19,
-      "slots": [
-       3
-      ]
+      "effect": 147,
+      "at": "T"
      },
      "after": 0,
      "gap": -100,
@@ -1747,18 +1715,16 @@
    "template": 67,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A 3x3 purple cloud two cells out poisons everything in it, allies included.",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 93,
       "at": "T"
      },
      "pattern": {
-      "kind": "jitter",
-      "n": 8,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#c070f0"
@@ -1781,18 +1747,16 @@
    "template": 45,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A short 4-cell cone of yellow spores that paralyses all it touches, accuracy 80.",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 93,
+      "at": "T"
      },
      "pattern": {
-      "kind": "spread",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "tint": "#e8e040"
@@ -1815,12 +1779,12 @@
    "template": 45,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A drifting puff covers a T of 4 cells; the sleeper hit counts, the crowd behind it sleeps too.",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 93,
       "at": "T"
      },
      "pattern": {
@@ -1849,18 +1813,16 @@
    "template": 90,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A silk spray over a 9-cell cone that slows everything caught by 2 stages.",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 93,
+      "at": "T"
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "tint": "#f0f0f0",
@@ -1895,9 +1857,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 80
      }
     },
@@ -1970,9 +1930,7 @@
      "scale": 1.2,
      "tint": "#8b6b3a",
      "pattern": {
-      "kind": "ring",
-      "n": 10,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 40
      }
     },
@@ -2106,7 +2064,7 @@
    "template": 107,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: Each hit enrages: 25 power and +1 Attack for the user (Gen V raises Attack when hit).",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -2122,7 +2080,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "A"
      },
      "scale": 0.9,
@@ -2172,7 +2130,7 @@
    "template": 78,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +1 Defence in a mirroring flash.",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -2188,7 +2146,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.0,
@@ -2215,9 +2173,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "tint": "#b0e0ff"
@@ -2232,9 +2188,7 @@
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -2293,7 +2247,7 @@
    "template": 42,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: The standard half-HP self heal, green drain motes rising around the user.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising drain motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -2309,7 +2263,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 57,
       "at": "A"
      },
      "scale": 0.9,
@@ -2363,12 +2317,12 @@
    "template": 78,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: Shrinks the user: +2 evasion on the cell it stands on; the Gen V effect as is.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.2,
@@ -2417,9 +2371,7 @@
      },
      "scale": 1.3,
      "pattern": {
-      "kind": "jitter",
-      "n": 5,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 70
      },
      "after": 0,
@@ -2585,9 +2537,7 @@
      "scale": 1.6,
      "tint": "#dfe8f0",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     }
@@ -2704,12 +2654,12 @@
    "template": 12,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A wag of the finger: a random neighbour is hit for 70 (the gamble stands in for a random move).",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 1: e",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "A"
      },
      "scale": 1.4,
@@ -2773,18 +2723,16 @@
    "template": 67,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A low-power 4-cell fog with a 40 % poison chance, accuracy 80 (Gen V 70).",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for a grey puff of gas; position, pattern, scale and tint stay. track 1",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 94,
       "at": "T"
      },
      "pattern": {
-      "kind": "jitter",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "tint": "#8a6aa0"
@@ -2843,7 +2791,7 @@
    "template": 12,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A shower of stars: one random unit within 2 takes the whole 75.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -2853,9 +2801,7 @@
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "jitter",
-      "n": 6,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#fff6a0"
@@ -2863,14 +2809,12 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "T"
      },
      "scale": 0.8,
      "pattern": {
-      "kind": "jitter",
-      "n": 5,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 70
      },
      "after": 0,
@@ -2884,7 +2828,7 @@
    "template": 96,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Tentacle squeeze: weak melee that always slows the target by one stage.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -2906,7 +2850,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "T"
      },
      "scale": 0.6,
@@ -2963,9 +2907,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#a0ffa0"
@@ -2979,9 +2921,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -3078,9 +3018,7 @@
      "scale": 1.2,
      "tint": "#fff7a0",
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -3105,9 +3043,7 @@
      },
      "speed": 1.3,
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 0.8,
+      "kind": "cells",
       "stagger": 40
      }
     },
@@ -3120,9 +3056,7 @@
       ]
      },
      "pattern": {
-      "kind": "jitter",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -3136,7 +3070,7 @@
    "template": 67,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: The user melts into a slick shell, +2 Defense.",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for a grey puff of gas; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -3152,7 +3086,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 94,
       "at": "A"
      },
      "pattern": {
@@ -3205,9 +3139,7 @@
      "scale": 1.0,
      "tint": "#fff0c0",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 1,
@@ -3341,7 +3273,7 @@
    "template": 99,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +1 evasion (a decoy blur); no HP-paid dummy exists.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -3357,7 +3289,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.0,
@@ -3404,7 +3336,7 @@
    "template": 90,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A web strung across 5 cells two ahead; whoever is caught cannot move for 3-5 phases.",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for thin lashing strands; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -3425,7 +3357,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 56,
       "at": "T"
      },
      "pattern": {
@@ -3472,9 +3404,7 @@
      "scale": 1.2,
      "tint": "#503070",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -3499,9 +3429,7 @@
      },
      "scale": 0.8,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      },
      "tint": "#b0b0ff"
@@ -3601,18 +3529,16 @@
    "template": 45,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A ring of spores slows every adjacent enemy by 2 stages; get surrounded on purpose, then pay it back",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 93,
+      "at": "T"
      },
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 30
      },
      "tint": "#f4f4f4"
@@ -3715,12 +3641,12 @@
    "template": 78,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +2 Defence (a ring of light); Protect itself is not buildable.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.6,
@@ -3789,7 +3715,7 @@
    "template": 97,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A glare freezes a 4-cell cone: -2 Speed; Astonish flash tinted red.",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for a mind swirl / glare; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -3805,14 +3731,12 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 108,
       "at": "T"
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "jitter",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -3826,7 +3750,7 @@
    "template": 96,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A kiss on the front cell: confusion, 75 % as Gen V; pink Lick flash.",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a mind swirl / glare; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -3842,7 +3766,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 108,
       "at": "T"
      },
      "scale": 0.9,
@@ -3997,7 +3921,7 @@
    "template": 85,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A doom chant over all 8 neighbours: bad poison (allies too).",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for wide sound rings; position, pattern, scale and tint stay. track 2: ",
    "compose": [
     {
      "op": "play",
@@ -4010,9 +3934,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#6a3a8a"
@@ -4020,7 +3942,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 11,
       "at": "A"
      },
      "scale": 1.4,
@@ -4196,7 +4118,7 @@
    "template": 96,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: A wink along a front row of 3: -2 Attack to all of it; heart-coloured lick sparks in sequence.",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a mind swirl / glare; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -4209,16 +4131,14 @@
      "scale": 1.0,
      "tint": "#ff9ec8",
      "pattern": {
-      "kind": "line",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 90
      }
     },
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 108,
       "at": "T"
      },
      "scale": 0.9,
@@ -4370,12 +4290,12 @@
    "template": 2,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Love haze two cells ahead leaves targets confused (Gen V: infatuation).",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a mind swirl / glare; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 108,
       "at": "T"
      },
      "scale": 1.2,
@@ -4440,7 +4360,7 @@
    "template": 11,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: A soothing chime heals 1/4 of the user HP (Gen V: cure the party status).",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for sound rings; position, pattern, scale and tint stay. track 2: effec",
    "compose": [
     {
      "op": "play",
@@ -4453,16 +4373,14 @@
      "scale": 0.8,
      "tint": "#ffe090",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 40
      }
     },
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 10,
       "at": "A"
      },
      "scale": 1.0,
@@ -4477,7 +4395,7 @@
    "template": 8,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: An affectionate rush of 2 cells for 90; stands in for friendship power (levels mode has none).",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -4493,7 +4411,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "A"
      },
      "scale": 1.0,
@@ -4545,12 +4463,12 @@
    "template": 78,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +1 Sp. Def with a pink ring around the user; the team-wide status guard is not built",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.8,
@@ -4582,7 +4500,7 @@
    "template": 110,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A draining bite: 50 power, heals the user half the damage (stands in for the HP average).",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising drain motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -4598,7 +4516,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 57,
       "at": "A"
      },
      "scale": 0.9,
@@ -4709,9 +4627,7 @@
      },
      "tint": "#8a5cff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -4726,9 +4642,7 @@
      "tint": "#8a5cff",
      "scale": 1.3,
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -4774,7 +4688,7 @@
    "template": 11,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Forces the target to stay put for 2 phases (Gen V: repeat last move).",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for sound rings; position, pattern, scale and tint stay. track 2: effec",
    "compose": [
     {
      "op": "play",
@@ -4796,7 +4710,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 10,
       "at": "T"
      },
      "scale": 1.0,
@@ -4855,9 +4769,7 @@
      },
      "scale": 0.9,
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#e8e8e8"
@@ -4872,9 +4784,7 @@
      },
      "scale": 0.7,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -4888,7 +4798,7 @@
    "template": 42,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A wide sweet cloud (9-cell cone): -2 evasion so allies hit more easily.",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -4900,9 +4810,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#ffb0d8"
@@ -4910,14 +4818,12 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 93,
       "at": "T"
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -4962,15 +4868,13 @@
    "template": 23,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: Sunrise warms the user for half its HP; golden flame scene reused as sunlight.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising light motes; position, pattern, scale and tint stay. track 1",
    "compose": [
     {
      "op": "play",
      "src": {
-      "move": 23,
-      "slots": [
-       3
-      ]
+      "effect": 55,
+      "at": "A"
      },
      "scale": 1.6,
      "tint": "#ffe9a0"
@@ -4978,14 +4882,12 @@
     {
      "op": "play",
      "src": {
-      "effect": 20,
-      "at": "A"
+      "effect": 55,
+      "at": "T"
      },
      "scale": 0.8,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -4999,7 +4901,7 @@
    "template": 42,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: Sunlight sets the user back by half its HP.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising light motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -5015,7 +4917,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 55,
       "at": "A"
      },
      "pattern": {
@@ -5033,7 +4935,7 @@
    "template": 85,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: Pale moonglow heals half the max HP; a ring of sparkles over the user.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising light motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -5047,7 +4949,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 55,
       "at": "A"
      },
      "scale": 1.0,
@@ -5114,9 +5016,7 @@
      "tint": "#8a5cff",
      "scale": 0.8,
      "pattern": {
-      "kind": "jitter",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -5131,9 +5031,7 @@
      "tint": "#8a5cff",
      "scale": 0.7,
      "pattern": {
-      "kind": "ring",
-      "n": 4,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -5235,7 +5133,7 @@
    "template": 77,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +1 Sp. Atk, a pulse around the user; stat copy is not buildable.",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -5252,7 +5150,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.4,
@@ -5325,9 +5223,7 @@
      "scale": 1.0,
      "tint": "#b8a070",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -5398,9 +5294,7 @@
       ]
      },
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "scale": 0.9
@@ -5436,9 +5330,7 @@
      "scale": 0.9,
      "tint": "#3a2a5a",
      "pattern": {
-      "kind": "jitter",
-      "n": 7,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 50
      }
     }
@@ -5495,9 +5387,7 @@
      },
      "scale": 1.6,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.4,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#ffe080"
@@ -5512,9 +5402,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "ring",
-      "n": 12,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 30
      },
      "after": 0,
@@ -5528,12 +5416,12 @@
    "template": 80,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: +1 Defence per use (Gen V also +1 Sp. Def and Spit Up / Swallow charges).",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.0,
@@ -5599,7 +5487,7 @@
    "template": 96,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: Swallowing the stored energy heals 3/8 of max HP (smaller than Recover, no cost to stock).",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising drain motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -5615,7 +5503,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 57,
       "at": "A"
      },
      "scale": 1.2,
@@ -5641,9 +5529,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "speed": 1.2
@@ -5657,9 +5543,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 40
      }
     }
@@ -5735,9 +5619,7 @@
      "scale": 0.9,
      "tint": "#5a3a9a",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 80
      }
     }
@@ -5796,9 +5678,7 @@
      "scale": 1.0,
      "tint": "#9a9aaa",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 80
      }
     }
@@ -6051,7 +5931,7 @@
    "template": 85,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A wish granted at once: 1/4 max HP (Gen V heals half but a turn later, so a smaller immediate heal).",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising light motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -6065,7 +5945,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 55,
       "at": "A"
      },
      "scale": 1.4,
@@ -6086,12 +5966,12 @@
    "template": 41,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: The user roots down and recovers a third of its HP.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising drain motes; position, pattern, scale and tint stay. track 1",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 57,
       "at": "A"
      },
      "pattern": {
@@ -6120,12 +6000,12 @@
    "template": 78,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +1 Defence (no held items in levels mode).",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.2,
@@ -6163,9 +6043,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      }
     },
@@ -6329,13 +6207,11 @@
      "op": "play",
      "src": {
       "effect": 18,
-      "at": "A"
+      "at": "T"
      },
      "scale": 2,
      "pattern": {
-      "kind": "ring",
-      "n": 10,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 30
      },
      "tint": "#ff7a2a"
@@ -6394,7 +6270,7 @@
    "template": 42,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: heals 1/4 HP; the status cure of Gen V is not built.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising drain motes; position, pattern, scale and tint stay. track 2",
    "compose": [
     {
      "op": "play",
@@ -6410,7 +6286,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 57,
       "at": "A"
      },
      "scale": 1.0,
@@ -6536,9 +6412,7 @@
       ]
      },
      "pattern": {
-      "kind": "ring",
-      "n": 4,
-      "spacing": 1.0,
+      "kind": "cells",
       "stagger": 80
      },
      "scale": 1.1
@@ -6593,7 +6467,7 @@
    "template": 97,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A dizzy dance: confuses all 8 neighbours at 100 % (allies too, the price).",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for a mind swirl / glare; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
@@ -6605,9 +6479,7 @@
      },
      "scale": 1.1,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.6,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#ffa0ff"
@@ -6615,7 +6487,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 108,
       "at": "A"
      },
      "scale": 1.4,
@@ -6647,9 +6519,7 @@
      "scale": 1.2,
      "tint": "#8b6b3a",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     }
@@ -6726,12 +6596,12 @@
    "template": 42,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A soothing aroma pulse that heals the user a quarter, drawn on the 3x3 around it.",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for rising drain motes; position, pattern, scale and tint stay. track 1",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 57,
       "at": "A"
      },
      "pattern": {
@@ -6772,9 +6642,7 @@
      "scale": 0.8,
      "tint": "#8ab8ff",
      "pattern": {
-      "kind": "jitter",
-      "n": 6,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 80
      }
     }
@@ -6797,9 +6665,7 @@
      },
      "tint": "#bfe4ff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "scale": 0.8
@@ -6815,9 +6681,7 @@
      "tint": "#bfe4ff",
      "scale": 0.8,
      "pattern": {
-      "kind": "jitter",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -6880,9 +6744,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#e0e8ff"
@@ -6896,9 +6758,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -6912,12 +6772,12 @@
    "template": 0,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: A grating screech around the user that lowers Sp. Def by 2 of every neighbour; allies are in it too.",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for wide sound rings; position, pattern, scale and tint stay. track 1: ",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 11,
       "at": "A"
      },
      "tint": "#c4ccd8",
@@ -6940,9 +6800,7 @@
      "tint": "#c4ccd8",
      "scale": 0.8,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -6955,18 +6813,16 @@
    "template": 45,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A wide 9-cell lullaby cone puts everything in it to sleep, paid for with 60 % accuracy (Gen V 55).",
+   "note": "proposal fx-repick-3-sound: Swap the Fire-palette effect for sound rings; position, pattern, scale and tint stay. track 1: effec",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 10,
+      "at": "T"
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#c0ffc0",
@@ -7002,9 +6858,7 @@
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "jitter",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#ffd0f0"
@@ -7036,9 +6890,7 @@
      "scale": 1.2,
      "tint": "#60e0ff",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -7062,9 +6914,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#ff60c0"
@@ -7131,9 +6981,7 @@
      },
      "speed": 1.1,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 0.8,
+      "kind": "cells",
       "stagger": 60
      }
     },
@@ -7170,9 +7018,7 @@
      "scale": 1.2,
      "tint": "#d6b56a",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      }
     },
@@ -7287,9 +7133,7 @@
       ]
      },
      "pattern": {
-      "kind": "jitter",
-      "n": 6,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#7ed957"
@@ -7351,12 +7195,12 @@
    "template": 0,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: Hardens the body for +2 Defense.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 105,
       "at": "A"
      },
      "tint": "#c4ccd8",
@@ -7421,9 +7265,7 @@
      "scale": 0.8,
      "tint": "#ff6a2a",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      }
     }
@@ -7448,9 +7290,7 @@
      "scale": 1.1,
      "tint": "#8b6b3a",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      }
     },
@@ -7465,9 +7305,7 @@
      "scale": 0.8,
      "tint": "#8b6b3a",
      "pattern": {
-      "kind": "jitter",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -7562,12 +7400,10 @@
      "op": "play",
      "src": {
       "effect": 41,
-      "at": "A"
+      "at": "T"
      },
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#5aa0ff"
@@ -7607,9 +7443,7 @@
      "scale": 0.9,
      "tint": "#ff60d0",
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -7622,12 +7456,12 @@
    "template": 101,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: The dance becomes a ring strike around the user that raises Attack and Speed by 1 each, a setup for ",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 105,
       "at": "A"
      },
      "tint": "#8a5cff",
@@ -7650,9 +7484,7 @@
      "tint": "#8a5cff",
      "scale": 1.0,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -7700,12 +7532,12 @@
    "template": 0,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: Settles down for a half heal.",
+   "note": "proposal fx-repick-5-motes: Swap the Fire-palette effect for rising light motes; position, pattern, scale and tint stay. track 1",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 55,
       "at": "A"
      },
      "tint": "#ffffff",
@@ -7745,9 +7577,7 @@
      "scale": 1.6,
      "tint": "#b070ff",
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -7829,12 +7659,12 @@
    "template": 93,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A berry thrown two cells ahead for 80.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 1: e",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "T"
      },
      "scale": 1.2,
@@ -7930,12 +7760,12 @@
    "template": 0,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: A following wind: +2 Speed for the user (Gen V: the whole team for 4 turns).",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for wind streaks; position, pattern, scale and tint stay. track 1: effe",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 106,
       "at": "A"
      },
      "tint": "#bfe4ff",
@@ -7954,7 +7784,7 @@
    "template": 55,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-a-l: Pressure-point focus for +2 Defense (Gen V: random stat +2).",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -7970,7 +7800,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.0,
@@ -7985,12 +7815,12 @@
    "template": 115,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: A revenge burst around the user: the lower its HP the harder it hits (Flail table), pushing neighbou",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 105,
       "at": "A"
      },
      "tint": "#c4ccd8",
@@ -8152,9 +7982,7 @@
      "scale": 0.9,
      "tint": "#5a3a9a",
      "pattern": {
-      "kind": "jitter",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      }
     }
@@ -8198,7 +8026,7 @@
    "template": 12,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: A last-resort strike two cells ahead, stronger as the user's HP drops.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for an impact burst; position, pattern, scale and tint stay. track 2: e",
    "compose": [
     {
      "op": "play",
@@ -8214,7 +8042,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 4,
       "at": "T"
      },
      "scale": 1.0,
@@ -8358,7 +8186,7 @@
    "template": 5,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: gap substitute: +1 Speed (acts first next round, the point of the move).",
+   "note": "proposal fx-repick-4-gaze-mind: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -8374,7 +8202,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 0.9,
@@ -8472,9 +8300,7 @@
      "scale": 1.3,
      "tint": "#60e0ff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 0.8,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -8593,12 +8419,12 @@
    "template": 67,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A 3-wide band of poison two cells out that poisons whoever stands in it right now.",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 93,
       "at": "T"
      },
      "pattern": {
@@ -8706,9 +8532,7 @@
       "at": "T"
      },
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 1,
@@ -8761,9 +8585,7 @@
      "scale": 1.2,
      "tint": "#5a3a9a",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      }
     },
@@ -8778,9 +8600,7 @@
      "scale": 1.3,
      "tint": "#3a2a5a",
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -8865,12 +8685,12 @@
    "template": 90,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A droning pulse on the 8 neighbours: damage is shared when surrounded, 20 % Sp. Def drop.",
+   "note": "proposal fx-repick-1-powders-silk: Swap the Fire-palette effect for wide sound rings; position, pattern, scale and tint stay. track 1: ",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 11,
       "at": "A"
      },
      "pattern": {
@@ -8912,9 +8732,7 @@
      "scale": 0.9,
      "tint": "#ff80d0",
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -8929,9 +8747,7 @@
      "scale": 0.7,
      "tint": "#80e0ff",
      "pattern": {
-      "kind": "jitter",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -9006,9 +8822,7 @@
      },
      "scale": 2.0,
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -9440,9 +9254,7 @@
      },
      "tint": "#e8f4ff",
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "speed": 1.2
@@ -9475,9 +9287,7 @@
      "scale": 1.6,
      "tint": "#b070ff",
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 2,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -9496,12 +9306,10 @@
      "op": "play",
      "src": {
       "effect": 19,
-      "at": "A"
+      "at": "T"
      },
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#ff5a1a"
@@ -9616,9 +9424,7 @@
      "scale": 0.8,
      "tint": "#ffffff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -9644,9 +9450,7 @@
      "scale": 0.8,
      "tint": "#8a7650",
      "pattern": {
-      "kind": "jitter",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     }
@@ -9822,9 +9626,7 @@
      "scale": 1.2,
      "tint": "#ffe0ff",
      "pattern": {
-      "kind": "line",
-      "n": 2,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 200
      },
      "after": 0,
@@ -9850,9 +9652,7 @@
      "scale": 1.2,
      "tint": "#503070",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      }
     },
@@ -9867,9 +9667,7 @@
      "scale": 1.2,
      "tint": "#503070",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -9947,12 +9745,12 @@
    "template": 0,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: Sheds weight for +2 Speed.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 105,
       "at": "A"
      },
      "tint": "#c4ccd8",
@@ -9971,18 +9769,16 @@
    "template": 88,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: An enraging powder ring that confuses neighbours so they hit each other instead of the user's side.",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 93,
+      "at": "T"
      },
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 30
      },
      "tint": "#ff6040"
@@ -10130,9 +9926,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "tint": "#b060e0",
@@ -10147,9 +9941,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "after": 0,
@@ -10163,12 +9955,12 @@
    "template": 88,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A dance of the wings, +1 Sp. Atk.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 105,
       "at": "A"
      },
      "pattern": {
@@ -10258,9 +10050,7 @@
      "scale": 1.2,
      "tint": "#a0ffa0",
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -10308,7 +10098,7 @@
    "template": 41,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: The user coils up for +1 Attack.",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -10324,7 +10114,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 105,
       "at": "A"
      },
      "pattern": {
@@ -10354,9 +10144,7 @@
      },
      "scale": 1.2,
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      }
     }
@@ -10451,9 +10239,7 @@
      "scale": 1.2,
      "tint": "#d0a0ff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 80
      }
     },
@@ -10490,9 +10276,7 @@
      "scale": 1.0,
      "tint": "#a0e0ff",
      "pattern": {
-      "kind": "line",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 80
      }
     },
@@ -10529,9 +10313,7 @@
      },
      "scale": 1.0,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 50
      },
      "tint": "#a0e8ff"
@@ -10546,9 +10328,7 @@
      },
      "scale": 0.9,
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.4,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -10575,9 +10355,7 @@
      "scale": 0.9,
      "tint": "#c0e0ff",
      "pattern": {
-      "kind": "line",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 150
      }
     },
@@ -10830,9 +10608,7 @@
      },
      "tint": "#bfe4ff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -10961,9 +10737,7 @@
      "scale": 1.6,
      "tint": "#ff3010",
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 70
      },
      "after": 0
@@ -11001,9 +10775,7 @@
      "scale": 0.8,
      "tint": "#b8d030",
      "pattern": {
-      "kind": "ring",
-      "n": 4,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      }
     },
@@ -11040,9 +10812,7 @@
      },
      "tint": "#bfe8ff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 60
      },
      "speed": 1.2
@@ -11057,9 +10827,7 @@
      },
      "tint": "#ffffff",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -11072,7 +10840,7 @@
    "template": 63,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal normal-m-z: +1 Attack (Gen V also +1 Sp. Atk; the engine takes one stat entry).",
+   "note": "proposal fx-repick-6-auras: Swap the Fire-palette effect for a soft pulse around the user; position, pattern, scale and tint sta",
    "compose": [
     {
      "op": "play",
@@ -11088,7 +10856,7 @@
     {
      "op": "play",
      "src": {
-      "effect": 175,
+      "effect": 105,
       "at": "A"
      },
      "scale": 1.1,
@@ -11120,9 +10888,7 @@
       ]
      },
      "pattern": {
-      "kind": "spread",
-      "n": 5,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "scale": 0.9
@@ -11204,9 +10970,7 @@
      "after": 0,
      "gap": -60,
      "pattern": {
-      "kind": "jitter",
-      "n": 2,
-      "spacing": 0.6,
+      "kind": "cells",
       "stagger": 80
      }
     }
@@ -11229,9 +10993,7 @@
      },
      "scale": 0.9,
      "pattern": {
-      "kind": "spread",
-      "n": 2,
-      "spacing": 1.4,
+      "kind": "cells",
       "stagger": 60
      }
     },
@@ -11252,18 +11014,16 @@
    "template": 44,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: A twister down all four lanes, 8 cells shared among the units caught, with a 50 % accuracy drop.",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for wind streaks; position, pattern, scale and tint stay. track 1: effe",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 106,
+      "at": "T"
      },
      "pattern": {
-      "kind": "ring",
-      "n": 8,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 40
      },
      "tint": "#7ed957",
@@ -11278,9 +11038,7 @@
       ]
      },
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      },
      "tint": "#7ed957"
@@ -11324,12 +11082,12 @@
    "template": 45,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b3-grass-bug-poison: Puffs of cotton ring the user for a big +3 Defense; pure self setup.",
+   "note": "proposal fx-repick-2-powders-gas: Swap the Fire-palette effect for a dust / spore spray; position, pattern, scale and tint stay. track",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
+      "effect": 93,
       "at": "A"
      },
      "pattern": {
@@ -11358,20 +11116,18 @@
    "template": 74,
    "tint": null,
    "scale": 1.0,
-   "note": "proposal moves-b5-flying-steel-dragon: A 9-cell gale that scatters everything one cell and may confuse; 120 -> 90 power and 80 accuracy for",
+   "note": "proposal fx-repick-7-strikes-winds: Swap the Fire-palette effect for wind streaks; position, pattern, scale and tint stay. track 1: effe",
    "compose": [
     {
      "op": "play",
      "src": {
-      "effect": 19,
-      "at": "A"
+      "effect": 106,
+      "at": "T"
      },
      "tint": "#bfe4ff",
      "scale": 1.4,
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -11386,9 +11142,7 @@
      "tint": "#bfe4ff",
      "scale": 1.6,
      "pattern": {
-      "kind": "ring",
-      "n": 6,
-      "spacing": 1.2,
+      "kind": "cells",
       "stagger": 50
      },
      "after": 0,
@@ -11414,9 +11168,7 @@
      "scale": 0.9,
      "tint": "#3a2a5a",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 50
      }
     },
@@ -11431,9 +11183,7 @@
      "scale": 0.8,
      "tint": "#3a2a5a",
      "pattern": {
-      "kind": "spread",
-      "n": 3,
-      "spacing": 1,
+      "kind": "cells",
       "stagger": 40
      },
      "after": 0,
@@ -11494,9 +11244,7 @@
       ]
      },
      "pattern": {
-      "kind": "ring",
-      "n": 4,
-      "spacing": 1.5,
+      "kind": "cells",
       "stagger": 60
      },
      "scale": 1.2

@@ -93,6 +93,7 @@ button.primary kbd { background:rgba(0,0,0,.18); border-color:rgba(0,0,0,.3); co
 #labels { position:fixed; inset:0; pointer-events:none; z-index:3; overflow:hidden; }
 .tlabel { position:absolute; transform:translate(-50%,-100%); background:rgba(10,12,16,.92); border:1px solid #ef4444; border-radius:6px; padding:1px 6px;
   font-size:12px; font-weight:700; white-space:nowrap; text-align:center; line-height:1.3; }
+.tlabel small.decoy { color:#ff9ad5; }
 .tlabel small { display:block; font-weight:500; font-size:10px; color:var(--dim); }
 
 /* modals & summary */
