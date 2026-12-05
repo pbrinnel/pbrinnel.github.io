@@ -1,5 +1,5 @@
 {
- "version": "20261205.0159+1231b20-dirty",
+ "version": "20261205.0512+6e6e0d4",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -1128,8 +1128,8 @@
   },
   {
    "path": "index.html",
-   "size": 9073,
-   "sha256": "8bcde9f0ec430dc7b71fd469e96bf571432ff402b91de95c4bc3634e47f86606"
+   "size": 8841,
+   "sha256": "61532b1931c3033c5238dabcb30ffc11a4c905af7c83bcff9ac9ee3ce9e2f921"
   },
   {
    "path": "shell.css",
