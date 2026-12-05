@@ -65,6 +65,11 @@ game and sequel work never touches it.
   level's first win plays and MEMORIES replays), `lore.js` (the lines PAUSED, and READY after a
   lost head, pick from at random; Paul writes them), and `start.js`, which is where the game
   begins.
+- **Episode 1 (DLC) is dark until `EP1_RELEASED` in `episode.js` is flipped.** `epOn()` is true
+  only in a browser where the debug menu's EPISODE 1 row is on; `epPreview()` then keeps its
+  scores off the boards. Whatever it adds is gated on `epOn()` (capsule letters are listed in
+  `EP_CAP_KEYS`, which `capsulePool` honors). The repo is public, so the gate hides nothing
+  from a reader: keep story and art out of git until release.
 - The boss lab builds from these files but not from `intro.js`, `debug.js`, `levels.js` or `powers.js`, and it runs
   brandon.html's engine. It does build `memory.js`, for the VOID's end (Odin, and his
   voice). So a module that calls something only fourkeys has must check it with `typeof`

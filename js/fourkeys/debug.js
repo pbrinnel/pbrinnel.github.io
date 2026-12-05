@@ -100,6 +100,19 @@
             arm.style.color = spent ? '' : '#6d685f';
         });
 
+        // Episode 1, on for this browser only (see episode.js). Not part of what
+        // the wipe below forgets, and not in the save: it is the tester's switch.
+        // Once the episode is out the row has nothing left to switch.
+        if (!EP1_RELEASED) {
+            const ep = document.createElement('button');
+            ep.addEventListener('click', () => { epSet(!epFlag); debugSync(); });
+            body.appendChild(ep);
+            dbgSync.push(() => {
+                ep.textContent = 'EPISODE 1 (testing, no scores posted): ' + (epFlag ? 'on' : 'off');
+                ep.style.color = epFlag ? '#f2efe9' : '#6d685f';
+            });
+        }
+
         // and the way back out of all of it
         const wipe = document.createElement('button');
         wipe.className = 'wipe';
