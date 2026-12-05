@@ -943,9 +943,12 @@
         L: { name: 'LASER BRANDON',     short: 'LASER',   color: '#ff5f6d', secs: 6 },
         T: { name: 'PORTAL BRANDON',    short: 'PORTAL',  color: '#ff9a3c', secs: 10, noBoss: true },
         A: { name: 'MIDAS BRANDON',     short: 'MIDAS',   color: '#efb920', secs: 8, noBoss: true },
-        '?': { name: 'WILD BRANDON',    short: 'WILD',    color: '#f2efe9', secs: 0 }
+        '?': { name: 'WILD BRANDON',    short: 'WILD',    color: '#f2efe9', secs: 0 },
+        // Episode 1's, which live in ep1powers.js and are named in EP_CAP_KEYS.
+        // Letters taken, so H for the hot in SUPERHOT. Kept in step with SH_*.
+        H: { name: 'SUPERHOT BRANDON',  short: 'SUPERHOT', color: '#9ad7ee', secs: 8 }
     };
-    const TIMED = ['B', 'D', 'S', 'R', 'P', 'W', 'E', 'K', 'L', 'T', 'A'];     // M and WILD are not
+    const TIMED = ['B', 'D', 'S', 'R', 'P', 'W', 'E', 'K', 'L', 'T', 'A', 'H'];     // M and WILD are not
     const CAP_KEYS = Object.keys(CAPS);
     // the four brick colors, for the gauntlet's army to wear
     const TIER_KEYS = ['R', 'O', 'G', 'Y'];
@@ -1516,7 +1519,7 @@
     }
 
     function clearEffects() {
-        fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0 };
+        fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0, H: 0 };
         dragT = 0; stunT = 0;
         padLag = 0;                       // a reset, so there is nothing to unwind
         padTrail = [];
@@ -1916,7 +1919,7 @@
     // entry per segment, because under DOUBLE a knock lands on one of the two.
     paddle = { x: LW / 2, tx: LW / 2, prevX: LW / 2, vx: 0, w: PADDLE_W,
                jt: [0, 0, 0, 0], tilt: [0, 0, 0, 0], dip: [0, 0, 0, 0] };
-    fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0 };
+    fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0, H: 0 };
     best = 0;                     // the town sets it, level by level
     fetchBoard();                 // async; the game never waits on it
     newGame();
@@ -3543,6 +3546,14 @@
     }
 
     function update(dt) {
+        // SUPERHOT: the world runs on a clock that follows how fast he moved
+        // last frame, so everything below that counts time (the heads, the
+        // bosses, a falling capsule, the clock the wiggle and glints run on)
+        // holds still when he does. rdt is real time, for what must not wait:
+        // his own movement, and the capsules' own countdown.
+        const rdt = dt;
+        ep1PowUpdate(rdt);
+        dt *= shTime();
         clock += dt;
 
 
@@ -3559,7 +3570,7 @@
         // on screen as he comes apart.
         const want = (fx.D > 0 || labPadSplit()) ? 1 : 0;
         const want4 = fx.D > 0 && labPadSplit() ? 1 : 0;
-        const step = dt / DBL_SPLIT;
+        const step = rdt / DBL_SPLIT;
         if (spreadT !== want) {
             spreadT = want > spreadT ? Math.min(want, spreadT + step)
                                      : Math.max(want, spreadT - step);
@@ -3625,14 +3636,14 @@
         if (phase === 'siphon') paddle.tx = paddle.x;
         let padFrom = paddle.x;                        // where the physics below starts him
         paddle.tx = padLimit(paddle.tx);
-        stepStrain(dt);
-        const lag = dragLag(dt);
+        stepStrain(rdt);
+        const lag = dragLag(rdt);
         // Stunned, he stays put while the hand goes on without him, and comes
         // out of it on at least STUN_LAG, unwinding from there like SLUGGISH
         // (dragLag): he goes after the hand rather than jumping to it.
         if (stunT > 0) padHold();
         else paddle.x = lag > 0
-            ? paddle.x + (paddle.tx - paddle.x) * (1 - Math.exp(-dt / lag))
+            ? paddle.x + (paddle.tx - paddle.x) * (1 - Math.exp(-rdt / lag))
             : paddle.tx;
         const unclamped = paddle.x;
         paddle.x = padLimit(paddle.x);
@@ -3640,7 +3651,7 @@
         // wearing off with him through a wall. He snaps back in, and a snap
         // is neither a swipe nor a sweep across whatever he snapped past.
         if (paddle.x !== unclamped) padFrom = paddle.prevX = paddle.x;
-        paddle.vx = (paddle.x - paddle.prevX) / Math.max(dt, 1e-4);
+        paddle.vx = (paddle.x - paddle.prevX) / Math.max(rdt, 1e-4);
         paddle.prevX = paddle.x;
 
         if (stunT > 0) stunT = Math.max(0, stunT - dt);
@@ -3660,7 +3671,7 @@
             if (fx[k] <= 0) continue;
             // LASER's clock is lzUpdate's, which ends the capsule itself on its last
             // launch: running it down to 0 here first would cancel that launch
-            fx[k] = Math.max(k === 'L' ? 1e-3 : 0, fx[k] - dt);
+            fx[k] = Math.max(k === 'L' ? 1e-3 : 0, fx[k] - rdt);
             if (fx[k] === 0 && k === 'B') paddle.w = PADDLE_W;
             // when ENGLISH lets go the head keeps what it was turning at, and
             // runs down from there like any other spin instead of stopping dead
@@ -3791,8 +3802,8 @@
         for (let i = 0; i < paddle.jt.length; i++) {
             if (paddle.jt[i] > 0) paddle.jt[i] = Math.max(0, paddle.jt[i] - dt * JIG_DECAY);
         }
-        if (callout && (callout.life -= dt) <= 0) callout = null;
-        popups = popups.filter(p => (p.life -= dt * 1.4) > 0);
+        if (callout && (callout.life -= rdt) <= 0) callout = null;
+        popups = popups.filter(p => (p.life -= rdt * 1.4) > 0);
     }
 
     // ---- the endless gauntlet ------------------------------------------------
