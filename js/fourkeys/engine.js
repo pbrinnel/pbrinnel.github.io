@@ -964,7 +964,8 @@
     // would be a capsule that does nothing.
     function capsulePool() {
         return (LEVELS[stage].boss ? CAP_KEYS.filter(k => !CAPS[k].noBoss) : CAP_KEYS)
-            .filter(k => k !== 'T' || !labPadPortal());
+            .filter(k => k !== 'T' || !labPadPortal())
+            .filter(k => epOn() || !EP_CAP_KEYS.includes(k));      // Episode 1's, until it is out
     }
     const CALLOUT_SECS = 1.15;
 
@@ -1221,7 +1222,7 @@
     }
 
     async function submitScore(ini, n) {
-        if (!BOARD_URL || !boardId || boardId === BOARD_TOTAL) return;
+        if (!BOARD_URL || !boardId || boardId === BOARD_TOTAL || epPreview()) return;
         try {
             const res = await fetch(BOARD_URL, {
                 method: 'POST',
@@ -1243,7 +1244,7 @@
     // worst means someone types three letters and does not appear -- the server
     // is the one that actually sorts.
     function qualifies(n) {
-        if (!boardLive || n <= 0 || !boardId) return false;
+        if (!boardLive || n <= 0 || !boardId || epPreview()) return false;   // see epPreview
         return board.length < TOP_N || n > board[board.length - 1].score;
     }
 
