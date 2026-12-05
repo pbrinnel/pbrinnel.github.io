@@ -1,5 +1,5 @@
 {
- "version": "20261205.0128+a35b538",
+ "version": "20261205.0159+1231b20-dirty",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -18,8 +18,8 @@
   },
   {
    "path": "core/dist/core.js",
-   "size": 452451,
-   "sha256": "ef90346c98e63ef4a5aa7f486706c86aaa099c7f974647c84ee6752f7bd54526"
+   "size": 452632,
+   "sha256": "4654720a352dbd0b9e3455a4b8f71e6b264171499a25133b44b7fdc13f4ea508"
   },
   {
    "path": "data/design/dock_layout.json",
@@ -253,8 +253,8 @@
   },
   {
    "path": "game/shared/debugmode.js",
-   "size": 4705,
-   "sha256": "cf0c968c4d1efb2293fc7e1e467c98a70c06810fc4e7fd741729a9bb26434566"
+   "size": 7743,
+   "sha256": "6ee0fd444f6274ad7406e3970d842f3d387813ab044617634f67b3573b1e7df3"
   },
   {
    "path": "game/shared/devhost.js",
@@ -498,8 +498,8 @@
   },
   {
    "path": "game/singleplayer/anim.js",
-   "size": 2284,
-   "sha256": "8c905e8b7977809fdb3f7fbb8f1b626511ebab5f0e50ff39c1cd90e7c331fea4"
+   "size": 2350,
+   "sha256": "bb302121537da537ae15f99f7ef6aa4da360c7baedfcfa63a172d13175def4f2"
   },
   {
    "path": "game/singleplayer/areafigure.js",
@@ -688,8 +688,8 @@
   },
   {
    "path": "game/singleplayer/motion.js",
-   "size": 339,
-   "sha256": "a8ef89efb6dc91a966dd964abd7ddc102c23e24c56adbf5b2e90b21939c4edb5"
+   "size": 822,
+   "sha256": "007ec295bc18169337e107b41607c4dd769a20d59de5588f6cac31b428fae3dc"
   },
   {
    "path": "game/singleplayer/moveprompt.js",
@@ -768,8 +768,8 @@
   },
   {
    "path": "game/singleplayer/title.js",
-   "size": 5153,
-   "sha256": "fec5ef1c3e4e8f57134417cd73a2f04ca64475ab99fa4a606952e602b4e08f41"
+   "size": 4612,
+   "sha256": "5439f8c9650f4d98abc9458adde04ad38eaa1c4728272900129ed9d6c31820c9"
   },
   {
    "path": "game/singleplayer/tm.js",
@@ -808,8 +808,8 @@
   },
   {
    "path": "game/singleplayer/world.js",
-   "size": 15588,
-   "sha256": "60b6edfaa6f8a3546c0c9f2ddb3b8dcc3d34fbe379f7caf7d107009aa12ec001"
+   "size": 15610,
+   "sha256": "2c34ab7fb1220041b0b84e91b762134688cb3d125b78d8aaf0ca2f36de101f8a"
   },
   {
    "path": "game/singleplayer/worldgate.js",
