@@ -179,6 +179,27 @@
            this has to be spelled out or hiding it would do nothing */
         #splash[hidden] { display: none; }
 
+        /* the three ads brandon.html's first win is followed by, one at a time,
+           over the title (z-index above #splash). Faded by opacity; see the ads
+           script above runtime.js */
+        #ads {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: default;
+        }
+        #ads img {
+            position: absolute;
+            width: min(100vw, 133.333vh);
+            height: min(75vw, 100vh);
+            opacity: 0;
+            transition-property: opacity;
+        }
+
         /* shrink-wrapped to the title, so the subtitle has its width to match */
         #splash .title {
             display: flex;
@@ -557,37 +578,91 @@ if (new URLSearchParams(location.search).has('reset')) {
     history.replaceState(null, '', location.pathname);
 }
 </script>
-<script src="js/fourkeys/runtime.js?v=150"></script>
-<script src="js/fourkeys/headless.js?v=150"></script>
-<script src="js/fourkeys/idol.js?v=150"></script>
-<script src="js/fourkeys/windmill.js?v=150"></script>
-<script src="js/fourkeys/twins.js?v=150"></script>
-<script src="js/fourkeys/gleeok.js?v=150"></script>
-<script src="js/fourkeys/agahnim.js?v=150"></script>
-<script src="js/fourkeys/lamps.js?v=150"></script>
-<script src="js/fourkeys/dark.js?v=150"></script>
-<script src="js/fourkeys/dodongo.js?v=150"></script>
-<script src="js/fourkeys/lucifer.js?v=150"></script>
-<script src="js/fourkeys/storm.js?v=150"></script>
-<script src="js/fourkeys/mole.js?v=150"></script>
-<script src="js/fourkeys/conga.js?v=150"></script>
-<script src="js/fourkeys/pong.js?v=150"></script>
-<script src="js/fourkeys/boot.js?v=150"></script>
-<script src="js/fourkeys/splitter.js?v=150"></script>
-<script src="js/fourkeys/armos.js?v=150"></script>
-<script src="js/fourkeys/guard.js?v=150"></script>
-<script src="js/fourkeys/pillars.js?v=150"></script>
-<script src="js/fourkeys/chain.js?v=150"></script>
-<script src="js/fourkeys/paddles.js?v=150"></script>
-<script src="js/fourkeys/powers.js?v=150"></script>
-<script src="js/fourkeys/levels.js?v=150"></script>
-<script src="js/fourkeys/menu.js?v=150"></script>
-<script src="js/fourkeys/nuzlocke.js?v=150"></script>
-<script src="js/fourkeys/debug.js?v=150"></script>
-<script src="js/fourkeys/intro.js?v=150"></script>
-<script src="js/fourkeys/memory.js?v=150"></script>
-<script src="js/fourkeys/lore.js?v=150"></script>
-<script src="js/fourkeys/engine.js?v=150"></script>
-<script src="js/fourkeys/start.js?v=150"></script>
+<script>
+// brandon2.html?from=1 is where brandon.html sends a player after their first
+// win. They get the three ads from the sneak peek page, each faded in and out
+// on black, and then the title as any visit gets it. They cannot be skipped:
+// input is swallowed while they play (swallow), or a tap would dismiss the
+// title underneath before it was ever seen. start.js, further down, reads
+// the same query and takes it off the address.
+if (new URLSearchParams(location.search).has('from')) {
+    const ADS = ['shot1', 'shot2', 'shot3'];
+    const AD_FADE = 0.9;          // seconds each way
+    const AD_HOLD = 2.2;          // seconds fully shown
+    const AD_WAIT = 8;            // give up on slow pictures after this many seconds
+    const box = document.createElement('div');
+    box.id = 'ads';
+    document.body.appendChild(box);
+    let done = false;
+    const timers = [];
+    function swallow(e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();   // engine.js listens on window too
+    }
+    function finish() {
+        if (done) return;
+        done = true;
+        timers.forEach(clearTimeout);
+        removeEventListener('pointerdown', swallow, true);
+        removeEventListener('keydown', swallow, true);
+        box.remove();
+    }
+    addEventListener('pointerdown', swallow, true);
+    addEventListener('keydown', swallow, true);
+    // nothing starts until all three are in, so no ad shows half-drawn
+    Promise.race([
+        Promise.all(ADS.map(name => new Promise(res => {
+            const img = new Image();
+            img.alt = '';
+            img.onload = img.onerror = () => res(img);
+            img.src = 'images/brandon2sneakpeak/' + name + '.png';
+        }))),
+        new Promise(res => setTimeout(res, AD_WAIT * 1000, null))
+    ]).then(imgs => {
+        if (done) return;
+        if (!imgs) { finish(); return; }
+        const each = (AD_FADE * 2 + AD_HOLD) * 1000;
+        imgs.forEach((img, i) => {
+            img.style.transitionDuration = AD_FADE + 's';
+            box.appendChild(img);
+            timers.push(setTimeout(() => { img.style.opacity = 1; }, i * each + 50));
+            timers.push(setTimeout(() => { img.style.opacity = 0; }, i * each + (AD_FADE + AD_HOLD) * 1000 + 50));
+        });
+        timers.push(setTimeout(finish, imgs.length * each + 50));
+    });
+}
+</script>
+<script src="js/fourkeys/runtime.js?v=156"></script>
+<script src="js/fourkeys/headless.js?v=156"></script>
+<script src="js/fourkeys/idol.js?v=156"></script>
+<script src="js/fourkeys/windmill.js?v=156"></script>
+<script src="js/fourkeys/twins.js?v=156"></script>
+<script src="js/fourkeys/gleeok.js?v=156"></script>
+<script src="js/fourkeys/agahnim.js?v=156"></script>
+<script src="js/fourkeys/lamps.js?v=156"></script>
+<script src="js/fourkeys/dark.js?v=156"></script>
+<script src="js/fourkeys/dodongo.js?v=156"></script>
+<script src="js/fourkeys/lucifer.js?v=156"></script>
+<script src="js/fourkeys/storm.js?v=156"></script>
+<script src="js/fourkeys/mole.js?v=156"></script>
+<script src="js/fourkeys/conga.js?v=156"></script>
+<script src="js/fourkeys/pong.js?v=156"></script>
+<script src="js/fourkeys/boot.js?v=156"></script>
+<script src="js/fourkeys/splitter.js?v=156"></script>
+<script src="js/fourkeys/armos.js?v=156"></script>
+<script src="js/fourkeys/guard.js?v=156"></script>
+<script src="js/fourkeys/pillars.js?v=156"></script>
+<script src="js/fourkeys/chain.js?v=156"></script>
+<script src="js/fourkeys/paddles.js?v=156"></script>
+<script src="js/fourkeys/powers.js?v=156"></script>
+<script src="js/fourkeys/levels.js?v=156"></script>
+<script src="js/fourkeys/menu.js?v=156"></script>
+<script src="js/fourkeys/nuzlocke.js?v=156"></script>
+<script src="js/fourkeys/debug.js?v=156"></script>
+<script src="js/fourkeys/intro.js?v=156"></script>
+<script src="js/fourkeys/memory.js?v=156"></script>
+<script src="js/fourkeys/lore.js?v=156"></script>
+<script src="js/fourkeys/engine.js?v=156"></script>
+<script src="js/fourkeys/start.js?v=156"></script>
 </body>
 </html>

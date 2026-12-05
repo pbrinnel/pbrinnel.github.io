@@ -30,6 +30,9 @@
         const el = document.querySelector('.hint');
         if (el) el.style.visibility = introUp() ? 'hidden' : '';
     }
+    // arriving from brandon.html's first win, which has just shown the BRANDON
+    // WINS frame: the title, then only the second card
+    function introFromFirst() { introAt = 1; introSince = -1; introHint(); }
     function introSkip() { introAt = INTRO_CARDS.length; introHint(); }
     // from the top again, under the splash: what erasing your save does
     function introRestart() { introAt = 0; introSince = -1; introHint(); }

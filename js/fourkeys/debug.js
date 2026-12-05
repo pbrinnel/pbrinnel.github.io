@@ -26,6 +26,9 @@
     // the game's own reset asked for.
     const DBG_WIPE_HOLD = 1.2;
 
+    // brandon.html's SEQUEL_KEY, which has to match it
+    const DBG_SEQUEL_KEY = 'brandon.sequel';
+
     const DBG_HEADS = { keys: 'keys — four open the CASTLE, the CASTLE raises the VOID, the VOID opens BOSS RUSH',
                         pads: 'paddles',
                         mems: 'memories — year 0 is always yours' };
@@ -78,6 +81,24 @@
         debugRow(cols, 'pads', menuPads().map(k => ({ k, name: (LAB_PAD[k] || {}).name || k.toUpperCase() })));
         debugRow(cols, 'mems', menuMemories().filter(m => !m.always)
             .map(m => ({ n: m.id, name: 'YEAR \u2212' + -m.year + ' ' + m.title.toUpperCase(), ink: m.ink })));
+
+        // brandon.html sends a player here once, after their first win, and
+        // remembers it under SEQUEL_KEY in its own page. This is where that is
+        // undone to test it again, here rather than in brandon.html so nobody
+        // using that game's debug is tipped off that it exists.
+        const arm = document.createElement('button');
+        arm.addEventListener('click', () => {
+            try { localStorage.removeItem(DBG_SEQUEL_KEY); } catch (e) { /* nothing kept */ }
+            debugSync();
+        });
+        body.appendChild(arm);
+        dbgSync.push(() => {
+            let spent = false;
+            try { spent = !!localStorage.getItem(DBG_SEQUEL_KEY); } catch (e) { /* nothing kept */ }
+            arm.textContent = spent ? 'BRANDON 1 hand-off: spent, click to re-arm'
+                                    : 'BRANDON 1 hand-off: armed';
+            arm.style.color = spent ? '' : '#6d685f';
+        });
 
         // and the way back out of all of it
         const wipe = document.createElement('button');
