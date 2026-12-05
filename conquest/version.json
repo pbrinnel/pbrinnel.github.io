@@ -1,7 +1,7 @@
 {
- "version": "20261204.2157+aab0634-dirty",
- "commit": "aab0634",
- "dirty": true,
- "built": "2026-12-04T21:57:49Z",
- "files": 245
+ "version": "20261205.0128+a35b538",
+ "commit": "a35b538",
+ "dirty": false,
+ "built": "2026-12-05T01:28:03Z",
+ "files": 247
 }

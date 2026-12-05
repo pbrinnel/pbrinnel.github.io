@@ -1,5 +1,5 @@
 {
- "version": "20261204.2157+aab0634-dirty",
+ "version": "20261205.0128+a35b538",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -393,8 +393,8 @@
   },
   {
    "path": "game/shared/settingsdef.js",
-   "size": 15131,
-   "sha256": "8e296b2077242dfba7dfa987740364209be3d977e76a3e75cba5d319e28f9fdd"
+   "size": 15428,
+   "sha256": "02c75cd617152d98af04120ba5b3bbfd1434efac29a0b542455553ac5e69158e"
   },
   {
    "path": "game/shared/settingspanel.js",
@@ -498,8 +498,8 @@
   },
   {
    "path": "game/singleplayer/anim.js",
-   "size": 2220,
-   "sha256": "ccf9c2e912a5b7aeb1b6e7a0bfffe6bf75368f7a39fb99fe5d176775bbc500ca"
+   "size": 2284,
+   "sha256": "8c905e8b7977809fdb3f7fbb8f1b626511ebab5f0e50ff39c1cd90e7c331fea4"
   },
   {
    "path": "game/singleplayer/areafigure.js",
@@ -808,8 +808,8 @@
   },
   {
    "path": "game/singleplayer/world.js",
-   "size": 15581,
-   "sha256": "838365113765275fd5cd8897028531c6783673cfabad65ddd44398623cf48db1"
+   "size": 15588,
+   "sha256": "60b6edfaa6f8a3546c0c9f2ddb3b8dcc3d34fbe379f7caf7d107009aa12ec001"
   },
   {
    "path": "game/singleplayer/worldgate.js",
@@ -933,8 +933,8 @@
   },
   {
    "path": "game/skirmish/game.js",
-   "size": 61493,
-   "sha256": "100fcbd810022c31b5d51008be7daeaac71ce433d4260ec9864ee0cf2f91622d"
+   "size": 61596,
+   "sha256": "bdf841e449cef031c71a6531fcdb89c046df8e29e94230d876d19b7c626a8892"
   },
   {
    "path": "game/skirmish/gimmickfx.js",
@@ -1048,8 +1048,13 @@
   },
   {
    "path": "game/skirmish/skillcard.js",
-   "size": 12924,
-   "sha256": "e5a421865dbb036a3ee8ea911a957ae4012a32711b7b3dd2f2fa2f505ce64b69"
+   "size": 13650,
+   "sha256": "d5816c8ce8d9cc7e8e95f62e8d98d63f1d356c8fea2cd0f429a1bd12f4057ec4"
+  },
+  {
+   "path": "game/skirmish/skillcard_place.js",
+   "size": 232,
+   "sha256": "66da0a4310e9ce02b2bdb33c5f714b81bce7d53eca4a8da1b11b2c6d3d0b75f6"
   },
   {
    "path": "game/skirmish/speed.js",
@@ -1058,8 +1063,8 @@
   },
   {
    "path": "game/skirmish/stage.js",
-   "size": 40681,
-   "sha256": "07ed1059cef8ae6caca5b92c81d700ec7a8fd1f188c208c0aa24ce9c939def14"
+   "size": 40777,
+   "sha256": "71dcefaa1b39c2527e06a0c5f6a90b255022069a9db0f8c2ce7684f9439e63a7"
   },
   {
    "path": "game/skirmish/stagefx.js",
@@ -1095,6 +1100,11 @@
    "path": "game/skirmish/warlordfig3d.js",
    "size": 1036,
    "sha256": "212df240d21769b3c125631ac81aff773ac6cf08e33b68b4a9dd2eab0fcfd2b5"
+  },
+  {
+   "path": "game/skirmish/weatherfx.js",
+   "size": 4704,
+   "sha256": "0085f10181ad324561e0674960c47482a4765eb22d3ecc44755743e677ea0f45"
   },
   {
    "path": "game/viewer/grid.js",

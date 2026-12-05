@@ -1,0 +1,1 @@
+function cardAbovePanel(pr,w,h,vw){const avail=pr.top-6-4;if(h>avail&&avail>40){const f=avail/h;w=Math.floor(w*f),h=Math.floor(h*f)}return{w,h,x:Math.max(4,Math.min(vw-w-4,pr.left)),y:Math.max(4,pr.top-6-h)}}export{cardAbovePanel};
