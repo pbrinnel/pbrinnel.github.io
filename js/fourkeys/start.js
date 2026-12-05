@@ -21,3 +21,14 @@ if (new URLSearchParams(location.search).has('debug')) {
     keepAwake();
     openMenu();
 }
+
+// Sent here by brandon.html after a first win (?from=1). The title (the page's
+// splash) is shown as usual, and its tap is what takes the wake lock and
+// fullscreen, as it does on any other visit. Only the BRANDON WINS card is left
+// out, since brandon.html has just shown that frame: 2000 YEARS LATER follows
+// the title. The query comes off the address so a reload or a bookmark opens
+// normally.
+if (new URLSearchParams(location.search).has('from')) {
+    introFromFirst();
+    history.replaceState(null, '', location.pathname);
+}
