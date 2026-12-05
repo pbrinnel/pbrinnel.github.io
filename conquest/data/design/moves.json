@@ -8,6 +8,85 @@
  },
  "data": [
   {
+   "id": "bounce",
+   "name": "Bounce",
+   "type": "Flying",
+   "category": "physical",
+   "power": 85,
+   "accuracy": 85,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "airborne"
+    },
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
+   "id": "freeze-shock",
+   "name": "Freeze Shock",
+   "type": "Ice",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "cross-r2"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "ailment",
+     "status": "paralysis",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
+   "id": "ice-burn",
+   "name": "Ice Burn",
+   "type": "Ice",
+   "category": "special",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "self-burst-r1"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "ailment",
+     "status": "burn",
+     "chance": 30,
+     "target": "enemy"
+    }
+   ]
+  },
+  {
    "id": "quick-attack",
    "name": "Quick Attack",
    "type": "Normal",
@@ -702,7 +781,8 @@
      "target": "enemy",
      "chance": 100
     }
-   ]
+   ],
+   "never_miss": true
   },
   {
    "id": "double-edge",
@@ -1080,7 +1160,7 @@
    "type": "Fighting",
    "category": "special",
    "power": 90,
-   "accuracy": 75,
+   "accuracy": 70,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -1448,6 +1528,11 @@
      "cells": 1,
      "direction": "away",
      "chance": 40
+    },
+    {
+     "kind": "weather_acc",
+     "sure": "rain",
+     "sun": 50
     }
    ],
    "shape": {
@@ -2047,7 +2132,7 @@
    "type": "Rock",
    "category": "special",
    "power": 85,
-   "accuracy": 95,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -2398,6 +2483,25 @@
    }
   },
   {
+   "id": "shadow-force",
+   "name": "Shadow Force",
+   "type": "Ghost",
+   "category": "physical",
+   "power": 120,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "side_effects": [
+    {
+     "kind": "away",
+     "hide": "shadow"
+    }
+   ],
+   "shape_from_rom_move": "Pound"
+  },
+  {
    "id": "sheer-cold",
    "name": "Sheer Cold",
    "type": "Ice",
@@ -2503,6 +2607,60 @@
     "kind": "new",
     "id": "wall5-at2"
    }
+  },
+  {
+   "id": "skull-bash",
+   "name": "Skull Bash",
+   "type": "Normal",
+   "category": "physical",
+   "power": 100,
+   "accuracy": 100,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "plow-3x2"
+   },
+   "side_effects": [
+    {
+     "kind": "charge",
+     "stage": {
+      "stat": "def",
+      "stages": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "sky-attack",
+   "name": "Sky Attack",
+   "type": "Flying",
+   "category": "physical",
+   "power": 90,
+   "accuracy": 90,
+   "rom_move": null,
+   "m1": "early",
+   "effects": [],
+   "drawbacks": [],
+   "shape": {
+    "kind": "new",
+    "id": "blast-r1-at2"
+   },
+   "side_effects": [
+    {
+     "kind": "charge"
+    },
+    {
+     "kind": "flinch",
+     "chance": 30
+    },
+    {
+     "kind": "crit",
+     "stage": 1
+    }
+   ]
   },
   {
    "id": "slack-off",
@@ -3125,12 +3283,6 @@
     {
      "kind": "flinch",
      "chance": 20
-    },
-    {
-     "kind": "power_by",
-     "by": "target_hidden",
-     "mult": 2,
-     "hide": "airborne"
     }
    ],
    "shape": {
@@ -3303,7 +3455,8 @@
      "cells": 2,
      "afterHit": true
     }
-   ]
+   ],
+   "never_miss": true
   },
   {
    "id": "after-you",
@@ -3322,7 +3475,8 @@
    },
    "effect": {
     "kind": "provoke"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "ally-switch",
@@ -3539,7 +3693,7 @@
    "type": "Normal",
    "category": "status",
    "power": 0,
-   "accuracy": 90,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -3552,10 +3706,11 @@
      4
     ],
     "fraction": [
-     1,
-     16
+     0,
+     1
     ]
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "brick-break",
@@ -3789,7 +3944,7 @@
    "type": "Ghost",
    "category": "status",
    "power": 0,
-   "accuracy": 90,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -3819,7 +3974,8 @@
      "kind": "linger",
      "effect": "curse"
     }
-   ]
+   ],
+   "never_miss": true
   },
   {
    "id": "destiny-bond",
@@ -3886,7 +4042,7 @@
    "drawbacks": [],
    "side_effects": [
     {
-     "kind": "charge",
+     "kind": "away",
      "hide": "underwater"
     }
    ],
@@ -3953,15 +4109,7 @@
    "shape": {
     "kind": "new",
     "id": "self-burst-r2"
-   },
-   "side_effects": [
-    {
-     "kind": "power_by",
-     "by": "target_hidden",
-     "mult": 2,
-     "hide": "underground"
-    }
-   ]
+   }
   },
   {
    "id": "echoed-voice",
@@ -4315,7 +4463,7 @@
    "name": "Fling",
    "type": "Dark",
    "category": "physical",
-   "power": 30,
+   "power": 100,
    "accuracy": 100,
    "rom_move": null,
    "m1": "early",
@@ -4324,14 +4472,26 @@
    "shape": {
     "kind": "new",
     "id": "line2"
-   }
+   },
+   "side_effects": [
+    {
+     "kind": "power_by",
+     "by": "item_rank",
+     "lo": 30,
+     "hi": 100
+    },
+    {
+     "kind": "item",
+     "op": "throw"
+    }
+   ]
   },
   {
    "id": "fly",
    "name": "Fly",
    "type": "Flying",
    "category": "physical",
-   "power": 105,
+   "power": 90,
    "accuracy": 95,
    "rom_move": null,
    "m1": "early",
@@ -4343,7 +4503,7 @@
    },
    "side_effects": [
     {
-     "kind": "charge",
+     "kind": "away",
      "hide": "airborne"
     }
    ]
@@ -4370,7 +4530,7 @@
    "name": "Focus Punch",
    "type": "Fighting",
    "category": "physical",
-   "power": 130,
+   "power": 150,
    "accuracy": 100,
    "rom_move": null,
    "m1": "early",
@@ -4379,7 +4539,7 @@
    "shape_from_rom_move": "Pound",
    "side_effects": [
     {
-     "kind": "charge"
+     "kind": "unmoved_only"
     }
    ]
   },
@@ -4613,7 +4773,8 @@
      "def",
      "spd"
     ]
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "gust",
@@ -4636,12 +4797,6 @@
      "cells": 1,
      "direction": "away",
      "chance": 100
-    },
-    {
-     "kind": "power_by",
-     "by": "target_hidden",
-     "mult": 2,
-     "hide": "airborne"
     }
    ]
   },
@@ -4748,7 +4903,8 @@
    "shape": {
     "kind": "new",
     "id": "all-adjacent-r1"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "healing-wish",
@@ -4986,7 +5142,7 @@
    "name": "Last Resort",
    "type": "Normal",
    "category": "physical",
-   "power": 130,
+   "power": 140,
    "accuracy": 100,
    "rom_move": null,
    "m1": "early",
@@ -4995,7 +5151,7 @@
    "shape_from_rom_move": "Pound",
    "side_effects": [
     {
-     "kind": "charge"
+     "kind": "last_resort"
     }
    ]
   },
@@ -5113,7 +5269,8 @@
    "shape": {
     "kind": "new",
     "id": "wall5-at2"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "magnet-rise",
@@ -5151,7 +5308,8 @@
    "shape": {
     "kind": "new",
     "id": "line3-pierce"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "mean-look",
@@ -5159,7 +5317,7 @@
    "type": "Normal",
    "category": "status",
    "power": 0,
-   "accuracy": 90,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -5175,10 +5333,11 @@
      4
     ],
     "fraction": [
-     1,
-     16
+     0,
+     1
     ]
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "memento",
@@ -5268,7 +5427,8 @@
    "effect": {
     "kind": "mimic"
    },
-   "shape_from_rom_move": "Pound"
+   "shape_from_rom_move": "Pound",
+   "never_miss": true
   },
   {
    "id": "mirror-coat",
@@ -5412,7 +5572,8 @@
    },
    "effect": {
     "kind": "hp_split"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "pay-day",
@@ -5518,7 +5679,8 @@
      "atk",
      "spa"
     ]
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "power-whip",
@@ -5576,7 +5738,8 @@
    "effect": {
     "kind": "stage_op",
     "op": "copy"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "psywave",
@@ -5584,7 +5747,7 @@
    "type": "Psychic",
    "category": "special",
    "power": 70,
-   "accuracy": 90,
+   "accuracy": 80,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -5742,7 +5905,7 @@
    "type": "Bug",
    "category": "status",
    "power": 0,
-   "accuracy": 80,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -5779,7 +5942,7 @@
    "name": "Razor Wind",
    "type": "Normal",
    "category": "special",
-   "power": 100,
+   "power": 80,
    "accuracy": 100,
    "rom_move": null,
    "m1": "early",
@@ -5787,7 +5950,7 @@
    "drawbacks": [],
    "shape": {
     "kind": "new",
-    "id": "cone2"
+    "id": "cone3"
    },
    "side_effects": [
     {
@@ -6028,7 +6191,8 @@
    "effect": {
     "kind": "ability",
     "op": "copy"
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "rollout",
@@ -6227,7 +6391,8 @@
      "kind": "dash",
      "cells": 2
     }
-   ]
+   ],
+   "never_miss": true
   },
   {
    "id": "shock-wave",
@@ -6248,7 +6413,8 @@
      "target": "enemy"
     }
    ],
-   "shape_from_rom_move": "Thunderbolt"
+   "shape_from_rom_move": "Thunderbolt",
+   "never_miss": true
   },
   {
    "id": "simple-beam",
@@ -6350,7 +6516,7 @@
    "name": "Solar Beam",
    "type": "Grass",
    "category": "special",
-   "power": 120,
+   "power": 90,
    "accuracy": 100,
    "rom_move": null,
    "m1": "early",
@@ -6358,7 +6524,7 @@
    "drawbacks": [],
    "shape": {
     "kind": "new",
-    "id": "line3-pierce"
+    "id": "blast-r1-at3"
    },
    "side_effects": [
     {
@@ -6373,7 +6539,7 @@
    "type": "Bug",
    "category": "status",
    "power": 0,
-   "accuracy": 80,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -6389,10 +6555,11 @@
      3
     ],
     "fraction": [
-     1,
-     16
+     0,
+     1
     ]
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "spikes",
@@ -6642,15 +6809,7 @@
    "shape": {
     "kind": "new",
     "id": "cone3"
-   },
-   "side_effects": [
-    {
-     "kind": "power_by",
-     "by": "target_hidden",
-     "mult": 2,
-     "hide": "underwater"
-    }
-   ]
+   }
   },
   {
    "id": "swagger",
@@ -6715,7 +6874,8 @@
     "kind": "new",
     "id": "self-burst-r2"
    },
-   "aoe_mode": "split"
+   "aoe_mode": "split",
+   "never_miss": true
   },
   {
    "id": "switcheroo",
@@ -6814,7 +6974,8 @@
     "target": "enemy",
     "turns": 3,
     "tk": true
-   }
+   },
+   "never_miss": true
   },
   {
    "id": "thief",
@@ -7017,7 +7178,8 @@
      "kind": "power_by_hp",
      "formula": "low_hp_user"
     }
-   ]
+   ],
+   "never_miss": true
   },
   {
    "id": "u-turn",
@@ -7104,7 +7266,8 @@
      "kind": "crit",
      "stage": 2
     }
-   ]
+   ],
+   "never_miss": true
   },
   {
    "id": "water-sport",
@@ -7162,7 +7325,7 @@
    "type": "Normal",
    "category": "special",
    "power": 15,
-   "accuracy": 90,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -7306,7 +7469,7 @@
    "type": "Normal",
    "category": "status",
    "power": 0,
-   "accuracy": 70,
+   "accuracy": 100,
    "rom_move": null,
    "m1": "early",
    "effects": [],
@@ -7318,7 +7481,8 @@
    "effect": {
     "kind": "yawn",
     "turns": 1
-   }
+   },
+   "never_miss": true
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "version": "20261205.0606+f324a9b-dirty",
+ "version": "20261205.1630+72e8058-dirty",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -13,13 +13,13 @@
   },
   {
    "path": "builder/dist/builder.js",
-   "size": 697623,
-   "sha256": "35b38cbf2c8c0497783a55e3b456ef45e7a90f20303bd3ea4011ec3cf1e784c9"
+   "size": 699850,
+   "sha256": "c276333b010931554dd65596f13f702623b12154ac30b71ad4b9a2e830589b57"
   },
   {
    "path": "core/dist/core.js",
-   "size": 452665,
-   "sha256": "584aa265b8e2c596eb6fbbb61fc91faf00435d0059da46771b666b9a438915e5"
+   "size": 459458,
+   "sha256": "6820580e44bccf57ba6fdb1b61ed6cbac2afced5aa31d26b35f62bd0eb20cda9"
   },
   {
    "path": "data/design/dock_layout.json",
@@ -53,13 +53,13 @@
   },
   {
    "path": "data/design/move_effects.json",
-   "size": 195337,
-   "sha256": "dbc26c91aff7e1a5d9f71cc5baab7af68be501057ed6bd8d996c874a3d70503c"
+   "size": 199305,
+   "sha256": "bfd8f2cce757606560470e0ad2daa52beb69c9ba8b110d389336673daa7ef7d4"
   },
   {
    "path": "data/design/moves.json",
-   "size": 125280,
-   "sha256": "fe2be4fc9c05a1447517c8189b23704213491fb6c2a92c1ca9c221844253a883"
+   "size": 128087,
+   "sha256": "6e7a7499af16379df51b2886094e1c7dd0c4af155fc4bb0b8d3ae42eb780ef98"
   },
   {
    "path": "data/design/route_rules.json",
@@ -378,8 +378,8 @@
   },
   {
    "path": "game/shared/movefx.js",
-   "size": 27894,
-   "sha256": "8703df9e3dfc084dd10b1a1f2ca28554b6568d08ab6c6505e6a80923f9f2d2f2"
+   "size": 29300,
+   "sha256": "90701eea4f5ebd448feb5e23a1e581bab053bea10bff7e4772ccebb77f17200e"
   },
   {
    "path": "game/shared/msgurl.js",
@@ -398,8 +398,8 @@
   },
   {
    "path": "game/shared/quality.js",
-   "size": 2603,
-   "sha256": "c73cf3d257a5289e03e2634e7a60b09dade74f385032aa801f9f25dad184117c"
+   "size": 2654,
+   "sha256": "ff9a218895807c891991f2392bbada3779e295b16d4876b933e936e4d230bbc1"
   },
   {
    "path": "game/shared/safecapture.js",
@@ -408,8 +408,8 @@
   },
   {
    "path": "game/shared/settingsdef.js",
-   "size": 15607,
-   "sha256": "adc2045fcfe2a8d4edec3fe6f0bfdaacf3aa9c691be910c9ee88195e62e4baed"
+   "size": 15242,
+   "sha256": "2f304575ba62139741b177312011fcf1744354e11c659a532d1b3f4ae76df25f"
   },
   {
    "path": "game/shared/settingspanel.js",
@@ -948,8 +948,8 @@
   },
   {
    "path": "game/skirmish/game.js",
-   "size": 61596,
-   "sha256": "bdf841e449cef031c71a6531fcdb89c046df8e29e94230d876d19b7c626a8892"
+   "size": 62604,
+   "sha256": "5f6b37b4d22c5f3dc352eb695e1a0f29e91b523feb8a54980474676eb92bcfc2"
   },
   {
    "path": "game/skirmish/gimmickfx.js",
@@ -963,8 +963,8 @@
   },
   {
    "path": "game/skirmish/index.html",
-   "size": 19767,
-   "sha256": "3823847dad369cdc58e7d5a7a3f5c90a1e531df7c21937c084a054b39f367bae"
+   "size": 20599,
+   "sha256": "dfc3b62be98b407a459f846c143a89be86f74a4cbe6608937ce7dd627167f8f2"
   },
   {
    "path": "game/skirmish/infoscreen.js",
@@ -973,8 +973,8 @@
   },
   {
    "path": "game/skirmish/levelsbattle.js",
-   "size": 8262,
-   "sha256": "f68c9d2f3d8a48bc937ad67f1da21f97e407094ef331d2702767bd61f34a4082"
+   "size": 8355,
+   "sha256": "a7ca51d3470b19c893c6fe6f49b283576b09702f659ee77e9de840b147bd9001"
   },
   {
    "path": "game/skirmish/listlayer.js",
@@ -988,8 +988,8 @@
   },
   {
    "path": "game/skirmish/main.js",
-   "size": 31792,
-   "sha256": "748a6282fe193b6602912f6f5b92957a93180b11ec1c9af1ad987db30ed69e83"
+   "size": 32515,
+   "sha256": "27980af992829c025aa4529bf333539b9cbc800c13e0cb9f41d44ff6101ca653"
   },
   {
    "path": "game/skirmish/minimap.js",
@@ -1078,8 +1078,8 @@
   },
   {
    "path": "game/skirmish/stage.js",
-   "size": 40777,
-   "sha256": "71dcefaa1b39c2527e06a0c5f6a90b255022069a9db0f8c2ce7684f9439e63a7"
+   "size": 40908,
+   "sha256": "4c28a1a7132088bf4087a57c6dc0fb13ad37a4eea3fedccdc220b3ce8bcfcb92"
   },
   {
    "path": "game/skirmish/stagefx.js",
@@ -1118,8 +1118,8 @@
   },
   {
    "path": "game/skirmish/weatherfx.js",
-   "size": 5917,
-   "sha256": "6dbfed9f159d27bc0189b0e7fdef611ef7adbbc9b31d4f78ea8b8c7d5ad8d63e"
+   "size": 5856,
+   "sha256": "13ea04d6a10b9fbaad6db4ff03bd62761cf267a8e8f3588d4f01af6c36fa406a"
   },
   {
    "path": "game/viewer/grid.js",
