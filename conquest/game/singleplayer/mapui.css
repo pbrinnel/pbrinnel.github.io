@@ -8,13 +8,13 @@
 .sbox{position:relative;display:flex;align-items:center;gap:8px;padding:4px 8px;border:2px solid #4a6ab8;border-radius:5px;background:#1c2c66;min-width:150px}
 .sbox.done{opacity:.75}.sbox.cur{border-color:#ffd24a;background:#2a3c78;box-shadow:0 0 10px #ffd24a66}
 .sbox.future{background:#3a456c;border-color:#5a6690;filter:saturate(.3)}
-.sbox .face{flex:none;border-radius:4px;overflow:hidden;background:#0c1330;display:flex;align-items:center}.sbox.future .face{background:#8e9ac0}.sbox .q{position:absolute;right:8px;top:2px;font:bold 16px serif;color:#c8d0ee}
+.sbox .face{flex:none;border-radius:4px;overflow:hidden;background:#0c1330;display:flex;align-items:center}.sbox.future .face{background:#8e9ac0}.sbox .q{position:absolute;right:8px;top:2px}
 .prog.compact .sbox{min-width:0}
 /* routes */
-.routes{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;justify-content:center}.trail{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.arrow{font:bold 22px serif;opacity:.7}
+.routes{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;justify-content:center}.trail{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}.arrow{display:flex;align-items:center;opacity:.7}
 .rslot{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:2px solid #4a6ab8;border-radius:5px;background:#10204e;min-width:60px}
 .rslot.cur{border-color:#ffd24a;background:#2a3c78;box-shadow:0 0 10px #ffd24a66}.rslot.done{opacity:.6}.rslot.future{background:#3a456c;border-color:#5a6690}
-.rslot .qbox{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#27325a;border-radius:4px;font:bold 22px serif;color:#9aa7cc}.rslot .tick{position:absolute;right:4px;top:0;color:#7fe08f;font-weight:700}
+.rslot .qbox{width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:#27325a;border-radius:4px}.rslot .tick{position:absolute;right:4px;top:0;color:#7fe08f;font-weight:700}
 .rslot .nodeart,.rslot .sil{flex:none}
 /* hero tile */
 .hero{position:relative;display:flex;gap:20px;align-items:stretch;justify-content:center;flex-wrap:nowrap;padding:0 20px;overflow:hidden;border:3px solid #e8eef8;outline:3px solid #4a6ab8;border-radius:6px;min-height:240px;box-sizing:border-box;

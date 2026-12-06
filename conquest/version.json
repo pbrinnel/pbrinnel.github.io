@@ -1,7 +1,7 @@
 {
- "version": "20261205.1630+72e8058-dirty",
- "commit": "72e8058",
- "dirty": true,
- "built": "2026-12-05T16:30:36Z",
- "files": 250
+ "version": "20261206.1520+7fe1f27",
+ "commit": "7fe1f27",
+ "dirty": false,
+ "built": "2026-12-06T15:20:46Z",
+ "files": 297
 }
