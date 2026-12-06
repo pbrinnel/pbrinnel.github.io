@@ -58,6 +58,7 @@ SEAL ff3cacb0
 | `GAVE` | this stage has already handed out its memory | `menu.memFrom` | stage |
 | `VISITED` | this building's dust has been wiped off | `menu.seen` | stage |
 | `BEST <stage> <n>` | the player's best score on this stage (including `BOSS RUSH` and `NUZLOCKE`), a whole number above 0 | `menu.best` | stage |
+| `BRAND` | this Episode 1 Brand is switched on | `menu.brands` | brand |
 | `BOSSES <n>` | how many bosses the player has beaten, over every run, a whole number above 0 | `menu.slain` | none |
 
 A save lists only what the player has. The writer never writes a "no" line, and the
@@ -98,6 +99,8 @@ paddle can't break old saves.
 | paddle | `FROST` (shown as CRYSTALLINE since 1 Oct 2026) | `crystalline` |
 | paddle | `EMBER` (shown as MAGMA since 1 Oct 2026) | `magma` |
 | paddle | `BLUE BLUR` (shown as BLUR since 1 Oct 2026) | `blur` |
+| paddle | `Q` (Episode 1's) | `q` |
+| brand | `TIME AND SPACE` (the Brand of Time & Space) | `time` |
 | memory | `EXHORTATION` `RECKONING` `CYCLE` `COUNSEL` `FALL` `CONSOLIDATION` | same id, lowercase |
 
 ## The seal
@@ -184,3 +187,11 @@ the IMPORT screen shows a summary and needs its own press to go ahead.
 - **v1** (13 Nov 2026): the stage token `NUZLOCKE` (internal key `nuzlocke`), written only
   as `BEST NUZLOCKE <score>`. No version bump: an older reader skips the unknown token (rule
   2). An in-progress run is deliberately not part of the file (see the section above).
+- **v1** (6 Dec 2026): the word `BRAND` and the brand token `TIME AND SPACE` (internal id `time`),
+  written only while that Brand is on. No version bump: an older reader skips the unknown word
+  (rule 2). A save carrying it loads the switch whatever the reader's Episode 1 state; the game
+  counts a Brand as on only while Episode 1 is (`brandsOn` in `episode.js`).
+- **v1** (6 Dec 2026): the paddle token `Q` (internal id `q`), Episode 1's paddle. No version bump:
+  an older reader skips the unknown token (rule 2). A save carrying it loads the paddle whatever
+  the reader's Episode 1 state, but the game shows and lets you hold Q only while Episode 1 is on
+  (`menuPadList`, `menuPadOk` in `menu.js`); with it dark Q is in the file and nowhere else.

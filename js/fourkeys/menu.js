@@ -96,6 +96,12 @@
     const MENU_PADS = [...new Set([MENU_SOUVENIR, 'standard'].concat(MENU_LEVELS.map(l => l.pad), MENU_LAST.pad,
                                                       MENU_SLAIN_PADS.map(s => s[1])))];
 
+    // The paddles on show: the town's, and Episode 1's (EP_PADS) while it is on. A
+    // paddle of the episode's that a save or a stored paddle names while it is dark
+    // is not in anyone's hands (menuPadOk). NUZLOCKE keeps to MENU_PADS.
+    const menuPadList = () => epOn() ? MENU_PADS.concat(EP_PADS) : MENU_PADS;
+    const menuPadOk = k => !EP_PADS.includes(k) || epOn();
+
     let menu = null;                 // the hub outlives a stage: see menuWatch
 
     LAB_MINI.menu = {
@@ -109,7 +115,7 @@
             return { name: 'THE MENU',
                      line: p.keys.length + ' of 4 keys · ' +
                            (menu.lift ? Math.round(menu.lift) + 'px up the town' : 'at home') +
-                           ' · paddles ' + p.pads.length + ' of ' + MENU_PADS.length };
+                           ' · paddles ' + p.pads.length + ' of ' + menuPadList().length };
         },
         acts: {
             clean() { return menuBeat(true); },
@@ -117,7 +123,7 @@
             all() {
                 menuLoad();
                 for (const l of MENU_ALL) menu.keys[l.n] = true;
-                for (const k of MENU_PADS) menu.pads[k] = true;
+                for (const k of menuPadList()) menu.pads[k] = true;
                 for (const l of MENU_ALL) menu.seen[l.n] = true;
                 for (const m of MENU_MEMS) menu.mems[m.id] = true;
                 menuSave();
@@ -127,7 +133,7 @@
             wipe() {
                 menuLoad();
                 menu.keys = {}; menu.pads = { standard: true }; menu.best = {}; menu.seen = {}; menu.mems = {};
-                menu.memFrom = {}; menu.slain = 0; menu.padNext = null;
+                menu.memFrom = {}; menu.slain = 0; menu.padNext = null; menu.brands = {};
                 menuSave();
                 LAB.usePad('standard');
                 return true;
@@ -142,7 +148,7 @@
         menu = { keys: (saved && saved.keys) || {}, pads: padsRenamed((saved && saved.pads) || { standard: true }),
                  best: (saved && saved.best) || {}, seen: (saved && saved.seen) || {},
                  mems: (saved && saved.mems) || {}, memFrom: (saved && saved.memFrom) || {},
-                 slain: (saved && saved.slain) || 0,
+                 slain: (saved && saved.slain) || 0, brands: (saved && saved.brands) || {},
                  dusting: null, sel: 1, say: null, sayT: 0,
                  cards: [], run: null, side: 0, hold: 0, spent: 0, gate: { '-1': 1, '1': 1 }, gateTo: {}, gateQuick: {}, sw: null,
                  march: false, lift: 0, lastX: 0, into: null, walk: 0, gait: 0, arriveT: -1,
@@ -154,7 +160,7 @@
         // The first load is engine.js's own setup (debugBuild), before its
         // lets exist, and putting a paddle in hand writes some of them: so
         // it waits for the script under way to finish.
-        if (kept && kept !== LAB.pad && menu.pads[kept] && LAB_PAD[kept]) {
+        if (kept && kept !== LAB.pad && menu.pads[kept] && menuPadOk(kept) && LAB_PAD[kept]) {
             LAB.pad = kept;
             queueMicrotask(() => { if (LAB.pad === kept) labPadUse(kept); });
         }
@@ -174,7 +180,7 @@
             const m = menu.main || menu;
             localStorage.setItem(MENU_KEY, JSON.stringify({ keys: m.keys, pads: m.pads, best: menu.best,
                                                             seen: m.seen, mems: m.mems,
-                                                            memFrom: m.memFrom, slain: m.slain }));
+                                                            memFrom: m.memFrom, slain: m.slain, brands: menu.brands }));
         } catch (e) { /* a private window just will not remember */ }
     }
 
@@ -222,7 +228,7 @@
     };
 
     // the paddles you have, in the gates' order
-    function menuOwned() { return MENU_PADS.filter(k => menu.pads[k]); }
+    function menuOwned() { return menuPadList().filter(k => menu.pads[k]); }
     // Every paddle comes in through here, so the one that makes MENU_RACK_AT
     // puts up the BRANDONS sign with its BRANDONS UNLOCKED card. That card
     // is kept last in the queue, after every paddle it counted, however many
@@ -245,7 +251,7 @@
     // is stored or that it is saved at all.
     function menuLevels() { menuLoad(); return MENU_ALL; }
     function menuMemories() { menuLoad(); return MENU_MEMS; }
-    function menuPads() { menuLoad(); return MENU_PADS; }
+    function menuPads() { menuLoad(); return menuPadList(); }
     function menuHas(what, k) { menuLoad(); return !!menu[what][k]; }
     function menuSet(what, k, on) {
         menuLoad();
@@ -1269,6 +1275,7 @@
         if (end) menu.shows.push(...end);
         const flawless = MENU_FLAWLESS_PADS[run.n];
         if (flawless && !run.cont && !run.lost && menuGive(flawless)) menuSave();
+        if (epOn() && run.n === EP_Q_FLAWLESS && !run.cont && !run.lost && menuGive('q')) menuSave();
         if (boss) menuSlew();
     }
 
@@ -1438,7 +1445,7 @@
     const GATE_QUICK = 0.14;         // each way, for a gate trading one name for the next
 
     function menuNextPad(side) {
-        const owned = MENU_PADS.filter(k => menu.pads[k]);
+        const owned = menuOwned();
         if (owned.length < 2) return null;
         const i = owned.indexOf(LAB.pad);
         return owned[((i < 0 ? 0 : i) + side + owned.length) % owned.length];
@@ -3193,7 +3200,7 @@
         const next = menu.padNext;
         if (!menu.shows.length && menuUp() && next) {
             menu.padNext = null;
-            if (menu.pads[next] && LAB_PAD[next]) LAB.usePad(next);
+            if (menu.pads[next] && menuPadOk(next) && LAB_PAD[next]) LAB.usePad(next);
         }
     }
 
@@ -3673,13 +3680,15 @@
     // Some keep the token of the name they had when they shipped.
     const M_SAVE_PADS = { gilded: 'GILT', statue: 'STATUE', crystalline: 'FROST', magma: 'EMBER', pair: 'PAIR',
                           classic: 'CLASSIC', multi: 'MULTI', prince: 'PRINCE', chell: 'CHELL',
-                          blur: 'BLUE BLUR' };
+                          blur: 'BLUE BLUR', q: 'Q' };
     const M_SAVE_MEMS = { exhortation: 'EXHORTATION', reckoning: 'RECKONING', cycle: 'CYCLE',
                           counsel: 'COUNSEL', fall: 'FALL', consolidation: 'CONSOLIDATION' };
+    // Episode 1's Brands (episode.js BRANDS), by id. A Brand is written only while it is on.
+    const M_SAVE_BRANDS = { time: 'TIME AND SPACE' };
     // each kind of line, and which of `menu`'s tables it fills from which tokens
     const M_SAVE_SETS = [['KEY', 'keys', M_SAVE_STAGES], ['PADDLE', 'pads', M_SAVE_PADS],
                          ['MEMORY', 'mems', M_SAVE_MEMS], ['GAVE', 'memFrom', M_SAVE_STAGES],
-                         ['VISITED', 'seen', M_SAVE_STAGES]];
+                         ['VISITED', 'seen', M_SAVE_STAGES], ['BRAND', 'brands', M_SAVE_BRANDS]];
 
     // FNV-1a over the salt and the lines, as eight hex digits
     function menuSeal(body) {
@@ -3724,7 +3733,7 @@
         const last = lines.pop();
         if (last !== 'SEAL ' + menuSeal(lines.join('\n'))) return 'THAT SAVE WILL NOT LOAD';
         if (Number(head[2]) > M_SAVE_VER) return 'THAT SAVE IS FROM A NEWER GAME';
-        const got = { keys: {}, pads: { standard: true }, mems: {}, memFrom: {}, seen: {}, best: {}, slain: 0 };
+        const got = { keys: {}, pads: { standard: true }, mems: {}, memFrom: {}, seen: {}, best: {}, slain: 0, brands: {} };
         for (const line of lines.slice(1)) {
             const sp = line.indexOf(' '), word = line.slice(0, sp), rest = line.slice(sp + 1);
             const set = M_SAVE_SETS.find(s => s[0] === word);
@@ -3802,7 +3811,7 @@
         menu.dusting = null;
         menu.padNext = null;
         menuSave();
-        if (!menu.pads[LAB.pad]) LAB.usePad('standard');
+        if (!menu.pads[LAB.pad] || !menuPadOk(LAB.pad)) LAB.usePad('standard');
         clearBest();
         menuLeave();
         menuSay('SAVE LOADED');
@@ -4001,7 +4010,7 @@
 
     function menuRack() {
         const list = [{ id: 'back', back: true, ink: M_SAFE, act: menuLeave }]
-            .concat(MENU_PADS.map(k => ({ id: k, pad: k, got: !!menu.pads[k],
+            .concat(menuPadList().map(k => ({ id: k, pad: k, got: !!menu.pads[k],
                                          ink: LAB_PAD[k].ink || LAB_PAD[k].rim || M_WORD_REST,
                                          act: menu.pads[k] && k !== LAB.pad ? () => menuRackTake(k) : null })));
         const hs = halfSpan(), step = (LW - hs * 2) / (list.length - 1);
@@ -4024,6 +4033,7 @@
         const slain = MENU_SLAIN_PADS.find(s => s[1] === k);
         if (lv) return 'win the ' + lv.name + ' without a continue' + (slain ? ', or beat ' + slain[0] + ' bosses' : '');
         if (k === MENU_SOUVENIR) return 'win any level';
+        if (EP_PADS.includes(k)) { const q = MENU_ALL.find(l => l.n === EP_Q_FLAWLESS); return q ? 'win the ' + q.name + ' without losing a head' : ''; }
         if (!slain) return '';
         const n = Object.keys(MENU_FLAWLESS_PADS).find(n => MENU_FLAWLESS_PADS[n] === k);
         const clean = n && MENU_ALL.find(l => l.n === +n);
@@ -4056,7 +4066,7 @@
         ctx.fillStyle = '#000';
         ctx.fillRect(0, 0, LW, LH);
         text('BRANDONS', LW / 2, 56, 30, ink, 'center');
-        text(menu.nuz ? 'the one you pick goes first' : menuOwned().length + ' of ' + MENU_PADS.length, LW / 2, 82, 14, '#9a958c', 'center');
+        text(menu.nuz ? 'the one you pick goes first' : menuOwned().length + ' of ' + menuPadList().length, LW / 2, 82, 14, '#9a958c', 'center');
         if (menu.nuz) nuzDrawQueue(LW - 26, 36, 1);
 
         if (lit.back) {

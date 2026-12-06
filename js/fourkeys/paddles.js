@@ -105,6 +105,9 @@
     // for his shirt and one for his jeans, after who each is named for
     const PRINCE_TOP = '#a8c64e', PRINCE_LEGS = '#8a4fb0', PRINCE_RIM = '#d7ee8c';
     const CHELL_TOP = '#f4f1ea', CHELL_LEGS = '#e0692c', CHELL_RIM = '#ff9a3c';
+    // Q is dressed like them, as Q*bert's cubes: a bright orange top over a deeper
+    // orange side, split where the others' shirts and jeans are
+    const Q_TOP = '#ff8a1f', Q_SIDE = '#b8400e', Q_RIM = '#ffc457';
     const BLUR_INK = '#3a6fe0', BLUR_RIM = '#a9c8ff';
     // BLUR is dressed as Sonic (blurLook): his blue, his peach and his shoes' red
     const BLUR_BLUE = '#2b7cf5', BLUR_PEACH = '#f6c99b', BLUR_RED = '#e3242b';
@@ -149,6 +152,8 @@
                  ink: t ? t[0] : null, wash: t ? (t[1] !== undefined ? t[1] : labP.dressA) : 0 };
     };
     const labPadPortal = () => !!(labP && labP.portal);
+    // ISOMETRIC always on (Q, Episode 1): the capsule's own view, held while he is in hand
+    const labPadIso = () => !!(labP && labP.iso) && typeof epOn === 'function' && epOn();
     const labPadBlur = () => !!(labP && labP.blur);
     const labPadHeavy = () => labP && labP.heavy ? labP.heavy() : 1;
     const padQuadOf = v => v && v.quad ? v.quad() : 1;
@@ -168,6 +173,7 @@
         if (labPadSplit()) say.push('two of him');
         if (labPadFavour()) say.push(Math.round(PAD_FAVOUR * 100) + '% ' + labPadFavour());
         if (labPadPortal()) say.push('PORTAL always');
+        if (labPadIso()) say.push('ISOMETRIC always');
         if (labPadBlur()) say.push('spinning ' + BLUR_SPIN + '/s');
         if (labPadHeavy() > 1) say.push('×' + labPadHeavy() + ' on silver and gold');
         return { name: (labP && labP.name) || LAB_PAD.standard.name, line: say.join(' · ') || 'as the game has him' };
@@ -1141,6 +1147,21 @@
         blurb: 'PORTAL always on',
         lore: 'Never speaks.',
         under() { padRim('padRimC', CHELL_RIM, 2.5, 0.5); },
+        skin(sg, o) { padLay(sg, o, this.dress(), this.dressA); }
+    };
+
+    // Q: orange over deeper orange, the cubes he is named for, with ISOMETRIC's
+    // view held for as long as he is in hand. Episode 1's; the town shows him
+    // only while epOn() (menuPadList), and ISOMETRIC stops dropping (capsulePool).
+    LAB_PAD.q = {
+        name: 'Q',
+        ink: Q_TOP, rim: Q_RIM, tint: [Q_TOP],
+        iso: true,
+        dress: () => padDress('padQ', Q_TOP, Q_SIDE, false),
+        dressA: 0.85,
+        blurb: 'ISOMETRIC always on',
+        lore: 'Always sees it from the corner.',
+        under() { padRim('padRimQ', Q_RIM, 2.5, 0.5); },
         skin(sg, o) { padLay(sg, o, this.dress(), this.dressA); }
     };
 

@@ -113,6 +113,29 @@
             });
         }
 
+        // BRANDS (episode.js): the switches the town will one day open, here
+        // first. Only while Episode 1 is on, since with it off none counts.
+        const brands = document.createElement('div');
+        body.appendChild(brands);
+        const bhead = document.createElement('p');
+        bhead.textContent = 'brands — they change the run while on';
+        brands.appendChild(bhead);
+        for (const br of BRANDS) {
+            const btn = document.createElement('button');
+            btn.addEventListener('click', () => { brandSet(br.id, !menuHas('brands', br.id)); debugSync(); });
+            brands.appendChild(btn);
+            const note = document.createElement('p');
+            brands.appendChild(note);
+            dbgSync.push(() => {
+                const on = menuHas('brands', br.id);
+                btn.textContent = (on ? '✓  ' : '·  ') + br.name;
+                btn.style.color = on ? '#f2efe9' : '#6d685f';
+                note.textContent = br.blurb + ': ' +
+                    Object.keys(br.swaps).map(k => CAPS[br.swaps[k]].short + ' for ' + CAPS[k].short).join(', ');
+            });
+        }
+        dbgSync.push(() => { brands.hidden = !epOn(); });
+
         // and the way back out of all of it
         const wipe = document.createElement('button');
         wipe.className = 'wipe';

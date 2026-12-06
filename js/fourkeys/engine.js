@@ -944,11 +944,13 @@
         T: { name: 'PORTAL BRANDON',    short: 'PORTAL',  color: '#ff9a3c', secs: 10, noBoss: true },
         A: { name: 'MIDAS BRANDON',     short: 'MIDAS',   color: '#efb920', secs: 8, noBoss: true },
         '?': { name: 'WILD BRANDON',    short: 'WILD',    color: '#f2efe9', secs: 0 },
-        // Episode 1's, which live in ep1powers.js and are named in EP_CAP_KEYS.
+        // Episode 1's, which live in ep1powers.js and are named in EP_CAP_KEYS; a Brand swaps them in.
         // Letters taken, so H for the hot in SUPERHOT. Kept in step with SH_*.
-        H: { name: 'SUPERHOT BRANDON',  short: 'SUPERHOT', color: '#9ad7ee', secs: 8 }
+        H: { name: 'SUPERHOT BRANDON',  short: 'SUPERHOT', color: '#9ad7ee', secs: 8 },
+        I: { name: 'ISOMETRIC BRANDON', short: 'ISOMETRIC', color: '#c9a2f0', secs: 10 },
+        N: { name: 'TENET BRANDON',      short: 'TENET',   color: '#6fa8ff', secs: 15 }
     };
-    const TIMED = ['B', 'D', 'S', 'R', 'P', 'W', 'E', 'K', 'L', 'T', 'A', 'H'];     // M and WILD are not
+    const TIMED = ['B', 'D', 'S', 'R', 'P', 'W', 'E', 'K', 'L', 'T', 'A', 'H', 'I', 'N'];     // M and WILD are not
     const CAP_KEYS = Object.keys(CAPS);
     // the four brick colors, for the gauntlet's army to wear
     const TIER_KEYS = ['R', 'O', 'G', 'Y'];
@@ -965,12 +967,18 @@
     // idolCrossed), and WIGGLY has no wall to sway, only you.
     // PORTAL never drops for a paddle that has it on already (CHELL): it
     // would be a capsule that does nothing.
+    // Episode 1's capsules are in it only as an active Brand puts them there
+    // (brandPool, episode.js).
+    // ISOMETRIC likewise never drops for Q, who has it on already. It is taken out
+    // after the Brands have swapped it in, so WILD's cycle and the pity counts,
+    // which are made from this pool, never hold it either.
     function capsulePool() {
-        return (LEVELS[stage].boss ? CAP_KEYS.filter(k => !CAPS[k].noBoss) : CAP_KEYS)
-            .filter(k => k !== 'T' || !labPadPortal())
-            .filter(k => epOn() || !EP_CAP_KEYS.includes(k));      // Episode 1's, until it is out
+        return brandPool((LEVELS[stage].boss ? CAP_KEYS.filter(k => !CAPS[k].noBoss) : CAP_KEYS)
+            .filter(k => k !== 'T' || !labPadPortal()))
+            .filter(k => k !== 'I' || !labPadIso());
     }
     const CALLOUT_SECS = 1.15;
+    const CALLOUT_FIT  = 0.9;     // the most of the field's width a pickup shout may take
 
     const TIERS = {
         R: { pts: 70, fill: '#9e4b3c' },
@@ -1045,7 +1053,9 @@
 
     // ---- canvas ------------------------------------------------------------
     const canvas = document.getElementById('stage');
-    const ctx = canvas.getContext('2d');
+    // let, not const: ISOMETRIC draws bricks, paddle and heads onto layers of their
+    // own by pointing this at each in turn (ep1powers.js, isoWith)
+    let ctx = canvas.getContext('2d');
 
     // a phone held upright, which brandon2.html gives the thumb pad. the same
     // query is written out in its css, and the two must match.
@@ -1519,7 +1529,7 @@
     }
 
     function clearEffects() {
-        fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0, H: 0 };
+        fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0, H: 0, N: 0 };
         dragT = 0; stunT = 0;
         padLag = 0;                       // a reset, so there is nothing to unwind
         padTrail = [];
@@ -1919,7 +1929,7 @@
     // entry per segment, because under DOUBLE a knock lands on one of the two.
     paddle = { x: LW / 2, tx: LW / 2, prevX: LW / 2, vx: 0, w: PADDLE_W,
                jt: [0, 0, 0, 0], tilt: [0, 0, 0, 0], dip: [0, 0, 0, 0] };
-    fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0, H: 0 };
+    fx = { B: 0, D: 0, S: 0, R: 0, P: 0, W: 0, E: 0, K: 0, L: 0, T: 0, I: 0, C: 0, A: 0, U: 0, H: 0, N: 0 };
     best = 0;                     // the town sets it, level by level
     fetchBoard();                 // async; the game never waits on it
     newGame();
@@ -2074,7 +2084,9 @@
         const x = king && (phase === 'gauntlet' || phase === 'absorb' || phase === 'fall')
                 ? king.x : paddle.x;
         // from the field's own box, since the finger is read against it too
-        const f = canvas.getBoundingClientRect(), p = padEl.getBoundingClientRect();
+        const p = padEl.getBoundingClientRect();
+        // ISOMETRIC steers from the pad's own width (ep1powers.js): the field's box is not where it looks
+        const f = isoGeo ? { left: p.left, width: p.width } : canvas.getBoundingClientRect();
         const at = Math.round(f.left - p.left + x / LW * f.width);
         if (at === padAt) return;
         padAt = at;
@@ -3346,6 +3358,7 @@
     function stepBall(b, dt) {
         let s = effSpeed() * (b.boost || 1);    // one he handed back on a fake goes slower
         s *= powSlow(b, s);                      // PORTAL eases a head down as it nears a side
+        s = tnSpeed(b, s);                       // TENET: slowed to a stop, turned round, and back up
 
         // hold the shared speed, so SLOW and the ramps apply to every ball
         const m = Math.hypot(b.vx, b.vy);
@@ -3787,7 +3800,7 @@
                 const f = labPadFavour();
                 if (f && capsulePool().includes(f) && Math.random() < PAD_FAVOUR) capsule.kind = f;
             }
-            capsule.y += CAP_FALL * dt;
+            capsule.y += CAP_FALL * dt * tnFactor();      // TENET: it climbs while time runs back
             // against his outline as he is turned (padNear), so a leaning
             // or spinning paddle catches it where he is
             const caught = !!padNear(capsule.x, capsule.y, CAP_W / 2, CAP_H / 2);
@@ -5896,6 +5909,7 @@
     }
 
     function draw() {
+        isoBegin();
         ctx.clearRect(0, 0, LW, LH);
         if (introDraw(uiScale)) return;      // the opening cards, before the town
         if (king && (phase === 'gauntlet' || phase === 'absorb' || phase === 'fall')) {
@@ -5907,26 +5921,26 @@
         // and the banners stay nailed down
         const jolt = impactShake();
         ctx.save();
-        if (jolt > 0) {
-            ctx.translate((Math.random() - 0.5) * HIT_SHAKE * jolt,
-                          (Math.random() - 0.5) * HIT_SHAKE * jolt);
-        }
+        const jx = jolt > 0 ? (Math.random() - 0.5) * HIT_SHAKE * jolt : 0;
+        const jy = jolt > 0 ? (Math.random() - 0.5) * HIT_SHAKE * jolt : 0;
+        if (jolt > 0) ctx.translate(jx, jy);
+        isoShake(jx, jy);
 
         // the reverse of the order the ball meets them in, so where two
         // overlap, the one on top is the one it hits -- see hitOrder
         const drawn = [...hitOrder()];
-        for (let i = drawn.length - 1; i >= 0; i--) if (drawn[i].alive) drawBrick(drawn[i]);
+        for (let i = drawn.length - 1; i >= 0; i--) if (drawn[i].alive) isoWith(isoBrickLayer(drawn[i]), () => drawBrick(drawn[i]));
         if (phase === 'entrance') drawShade(0);
         else if (shadeT < SHADE_SECS) drawShade(shadeT / SHADE_SECS);
-        labDrawMini();
+        isoWith(ISO_THINGS, labDrawMini);
         if (phase === 'ascend') { drawBossFall(); drawImpact(); }
         memShardDraw();
         drawRings();
         powDrawLoose();
-        drawCapsule();
+        isoWith(ISO_THINGS, drawCapsule);
         drawOverChoices(false);   // boxes under him
         if (typeof powDrawUnder === 'function') powDrawUnder();     // LASER's heads, seated behind his top edge
-        drawPaddle();
+        isoWith(ISO_PADDLE, drawPaddle);
         drawOverChoices(true);    // labels over him, so they stay readable
         drawPhantoms();
         drawMotes();
@@ -5942,8 +5956,10 @@
             for (const b of balls) {
                 if (labSkipBall(b)) continue;
                 powDrawBall(b);          // what KATAMARI has stuck on, under the face
-                drawBall(b.x, b.y, labBallR(b), b.angle);
-                labPadBall(b, labBallR(b));
+                isoBall(b.x, b.y, labBallR(b), () => {
+                    drawBall(b.x, b.y, labBallR(b), b.angle);
+                    labPadBall(b, labBallR(b));
+                });
             }
         }
         labDrawLight();
@@ -5961,7 +5977,14 @@
         if (callout) {
             const k = callout.life / CALLOUT_SECS;
             ctx.globalAlpha = Math.min(1, k * 3);
-            text(callout.text, LW / 2, 392, (34 + 10 * k) * u, callout.color, 'center');
+            // a long name at a large uiScale must still fit the field, or its ends
+            // are cut off (it is drawn on the field's own canvas, so ISOMETRIC lays
+            // it on the floor and the floor ends where the field does)
+            let csz = (34 + 10 * k) * u;
+            ctx.font = csz + 'px "Fira Sans", "Trebuchet MS", sans-serif';
+            const cw = ctx.measureText(callout.text).width;
+            if (cw > LW * CALLOUT_FIT) csz *= LW * CALLOUT_FIT / cw;
+            text(callout.text, LW / 2, 392, csz, callout.color, 'center');
             ctx.globalAlpha = 1;
         }
 
@@ -6302,6 +6325,7 @@
         if (paused && !pausable()) hold(false);
         if (!paused) update(dt);
         draw();
+        isoPresent();            // ISOMETRIC lays the frame out on its own canvas
         if (paused) drawPaused();
         padShow();
         requestAnimationFrame(frame);
