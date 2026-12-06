@@ -76,7 +76,7 @@
     let IS_SLAB     = 14;    // px of thickness of the floor
     let IS_EASE     = 0.8;   // seconds to swing in or out
     let IS_INTRO    = 1.2;   // seconds the turn-in takes when a screen opens, from flat (smoothstep: slow, fast, slow)
-    let ISO_SLICE_GROUP = 3; // a head's dome slices that share one outline, so it reads chunky
+    let ISO_SLICE_GROUP = 1; // a head's dome slices that share one outline: 1 gives every slice its own size (smooth), more reads chunky
     let IS_MAXSCALE = 1.6;   // most the field is enlarged, on screen, to fill the window
     let IS_STEP     = 2;     // px between slices of a thing's height
     let IS_SHADE    = 0.5;   // how dark its sides are
