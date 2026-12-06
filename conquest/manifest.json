@@ -1,5 +1,5 @@
 {
- "version": "20261206.1614+406b21e-dirty",
+ "version": "20261206.1632+eece83a",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -393,8 +393,8 @@
   },
   {
    "path": "game/mapbuilder/structure.js",
-   "size": 3413,
-   "sha256": "9e8bcbd92e8b429e5ccc847eb311bdca28283d4a5c02094e2412a7128aac1f1b"
+   "size": 3757,
+   "sha256": "e1750f9c37818bc8960e9df6af26a2174cae6c5a131409d2fdb05c6fc8b62ec2"
   },
   {
    "path": "game/mapbuilder/tiles.js",
@@ -403,8 +403,8 @@
   },
   {
    "path": "game/mapbuilder/tilesolve.js",
-   "size": 51018,
-   "sha256": "babfd403a10ab7a0c11499513393cd999def3638de87992319ffae730919ebfa"
+   "size": 51420,
+   "sha256": "40bd53399a0e1a72106c29ccbb7b36a648caaa5860bbbb475304bc07293b070b"
   },
   {
    "path": "game/mapbuilder/voidfill.js",
