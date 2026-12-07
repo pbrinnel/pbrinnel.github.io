@@ -1,5 +1,5 @@
 {
- "version": "20261207.1438+2d0097fd",
+ "version": "20261207.1513+8d31a9a0",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -303,8 +303,8 @@
   },
   {
    "path": "game/mapbuilder/family.js",
-   "size": 2047,
-   "sha256": "f49eea402b036e56535b0eff33c1b62def3da1cafee3b9f8a3bda45a0c2250d5"
+   "size": 2148,
+   "sha256": "43a79035e978dc3b1068f78322dccac0174c10206f7c3ed82c5427f4722f1d9d"
   },
   {
    "path": "game/mapbuilder/feature.js",
@@ -355,6 +355,11 @@
    "path": "game/mapbuilder/lipfilter.js",
    "size": 824,
    "sha256": "43d10084451beebecad4ab4f4274f56921d5df859b9b39a0f8099b9b1795b259"
+  },
+  {
+   "path": "game/mapbuilder/liquidart.js",
+   "size": 1088,
+   "sha256": "1c0f8e2222733d3d32fe0675702b8862151b33f1f6505968aeca05e2bc70de2a"
   },
   {
    "path": "game/mapbuilder/measure.js",
@@ -613,8 +618,8 @@
   },
   {
    "path": "game/shared/genenv.js",
-   "size": 1425,
-   "sha256": "119d039c71680af2e48f5d1398eb9331ddcb69f5acba0d92ae59af11aeb93ee1"
+   "size": 1499,
+   "sha256": "ddfcf9fdf3f66d6a45e310940680b400505099d6955cc823bb2434dff2aa0c52"
   },
   {
    "path": "game/shared/genpool.js",
@@ -818,8 +823,8 @@
   },
   {
    "path": "game/singleplayer/arenaload.js",
-   "size": 1705,
-   "sha256": "52cc9a5e7224cf9756e31b25ba5a59766959fe84fb21f7cc063e1f5155e6c4d0"
+   "size": 1704,
+   "sha256": "0ace0bfed6d6d2e3de03a86e742375d8b175bee879c4a51bc2a7ac85dc6c2a18"
   },
   {
    "path": "game/singleplayer/army.js",
@@ -1073,8 +1078,8 @@
   },
   {
    "path": "game/singleplayer/squad.js",
-   "size": 3765,
-   "sha256": "edb6c27e33fe151960a376654db5cab18e047d2c984eb76fb34831ae92f943cd"
+   "size": 3762,
+   "sha256": "5724733504459cbad80884566b93c5ecbc5600406515ba3b405affa7b29c01cf"
   },
   {
    "path": "game/singleplayer/starter.js",
@@ -1233,8 +1238,8 @@
   },
   {
    "path": "game/skirmish/docks.js",
-   "size": 15593,
-   "sha256": "aad5763359bb4ac07f6e8fd47539328fd9492af5f5ff2a4cdf712c444c4a8c71"
+   "size": 15599,
+   "sha256": "32abbf013b97d5f7efa46e414d2fe64f4e57a3aad669d61a4a024af7797730b0"
   },
   {
    "path": "game/skirmish/effectdir.js",
