@@ -1,7 +1,7 @@
 {
- "version": "20261207.0110+e6cada75-dirty",
- "commit": "e6cada75",
- "dirty": true,
- "built": "2026-12-07T01:10:40Z",
- "files": 310
+ "version": "20261207.1438+2d0097fd",
+ "commit": "2d0097fd",
+ "dirty": false,
+ "built": "2026-12-07T14:38:08Z",
+ "files": 314
 }

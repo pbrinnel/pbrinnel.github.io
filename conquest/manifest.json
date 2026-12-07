@@ -1,5 +1,5 @@
 {
- "version": "20261207.0110+e6cada75-dirty",
+ "version": "20261207.1438+2d0097fd",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -18,8 +18,8 @@
   },
   {
    "path": "core/dist/core.js",
-   "size": 476346,
-   "sha256": "3a9f21003a7f8b63da76dd3457f0d9fca598cc7bd17438da39ee0f40025af9cb"
+   "size": 477292,
+   "sha256": "fedbd96a1b19d5a19c6c8fc01d88113a6dd77483df36af906bcd80d7c9c6f94a"
   },
   {
    "path": "data/design/dock_layout.json",
@@ -80,6 +80,16 @@
    "path": "data/design/map_props.json",
    "size": 6650,
    "sha256": "5b60c6f4790febeb580c785f1b63c963e0f35ed843e62ab613858283aa7ed6aa"
+  },
+  {
+   "path": "data/design/map_structure_chunks.json",
+   "size": 5873,
+   "sha256": "b98834c7ddc375a9e999bdfcc2494980c9d12429ad4563b6db8733d71cd99816"
+  },
+  {
+   "path": "data/design/map_structure_rules.json",
+   "size": 7083,
+   "sha256": "366a8bb363753cabff6ad2941bf230d56354b0d9ce41aa76e14da27609bdfcf7"
   },
   {
    "path": "data/design/move_effects.json",
@@ -273,8 +283,8 @@
   },
   {
    "path": "game/mapbuilder/boardbuild.js",
-   "size": 10833,
-   "sha256": "3018a583a1162afa0b6e3e5c8eae10da70e7b9a171bcc31ccbaec7ce56bc2a01"
+   "size": 11160,
+   "sha256": "8abcadc33a7a9122a4873777e06ab79a04989c9680151b66673ab373e0471f2b"
   },
   {
    "path": "game/mapbuilder/ctxpack.js",
@@ -298,8 +308,8 @@
   },
   {
    "path": "game/mapbuilder/feature.js",
-   "size": 8312,
-   "sha256": "f5f139c4acea451a6d067ad23543f07f49849f0600f1b6fd12713cec97c3e737"
+   "size": 9394,
+   "sha256": "b3a2611218f61e1c2f6951fd19bca02dbd4017d19f31b402849beebb301f5574"
   },
   {
    "path": "game/mapbuilder/gen.js",
@@ -308,13 +318,13 @@
   },
   {
    "path": "game/mapbuilder/genjob.js",
-   "size": 5934,
-   "sha256": "202e410eb59c7b4816e564be276121e329a039863c02a8165b786bd02277edd8"
+   "size": 6410,
+   "sha256": "369e344c291ebb7df90a8d5d8819615677790efa2ea413a1de8c771f675268b3"
   },
   {
    "path": "game/mapbuilder/genworker.js",
-   "size": 951,
-   "sha256": "ee7a636a8c1887fe08fcfc2519f1d05299d2f5a6a1d6fcfb206e38990511fcc9"
+   "size": 1061,
+   "sha256": "f47e72e7909383ee9b49177041391de63c88b384f59dffdb00a243ab82d543f2"
   },
   {
    "path": "game/mapbuilder/graph.js",
@@ -342,9 +352,14 @@
    "sha256": "b4243a99e6a4a9d1b35e066b51e62dcebaa7247ecbb14ae131fa93987116519b"
   },
   {
+   "path": "game/mapbuilder/lipfilter.js",
+   "size": 824,
+   "sha256": "43d10084451beebecad4ab4f4274f56921d5df859b9b39a0f8099b9b1795b259"
+  },
+  {
    "path": "game/mapbuilder/measure.js",
-   "size": 17497,
-   "sha256": "eb83964851c8ff3c34228edaea3374d8f9de00dcc2c8b81f074ba08cbc7dc7d3"
+   "size": 18594,
+   "sha256": "dbca65c3297177e33fab48390663c219bdb748ceddd786c51b785d8c4cee3398"
   },
   {
    "path": "game/mapbuilder/mechobjects.js",
@@ -353,8 +368,8 @@
   },
   {
    "path": "game/mapbuilder/objects.js",
-   "size": 4323,
-   "sha256": "ccda8f8895ca2d703c0f7c320a5d71d052a41ca3dc9dd895b6b86303e0afc0b3"
+   "size": 4577,
+   "sha256": "73e48278f7f00baf376ffc4e5a73e7b2e9f793e882076ad83b7b592b66451084"
   },
   {
    "path": "game/mapbuilder/objfinal.js",
@@ -373,8 +388,8 @@
   },
   {
    "path": "game/mapbuilder/relief.js",
-   "size": 9979,
-   "sha256": "b54b290d73191239e0ab2d4bcdb2e3f114356c8c0f9bb4e6281ee2f0e72eca58"
+   "size": 9963,
+   "sha256": "9c1f778ccde82d7b2e1e11228c1ef2fc7dc2f14ba6b3b1cd812664b190abd646"
   },
   {
    "path": "game/mapbuilder/score.js",
@@ -385,6 +400,11 @@
    "path": "game/mapbuilder/seams.js",
    "size": 1982,
    "sha256": "44622cdc78f0542c3631407957a2ea539a8e3904faf4776181af0c9d70c183a4"
+  },
+  {
+   "path": "game/mapbuilder/shifttile.js",
+   "size": 1411,
+   "sha256": "326ba3fedb12bf0984de33b3a4eea89b1545b82e9e04ce5df694963b1efce03b"
   },
   {
    "path": "game/mapbuilder/sizing.js",
@@ -398,8 +418,8 @@
   },
   {
    "path": "game/mapbuilder/structlib.js",
-   "size": 7032,
-   "sha256": "ed69e748910156041681504abbaeb451e325933807ad867c83f53e489f7c5836"
+   "size": 8095,
+   "sha256": "a7b12966e97abccd4cee19ae11d7298cfe4cadb3dadaaa594216cdea97b1541c"
   },
   {
    "path": "game/mapbuilder/structrules.js",
@@ -413,13 +433,13 @@
   },
   {
    "path": "game/mapbuilder/tiles.js",
-   "size": 16051,
-   "sha256": "ae12dfd6228857640b8c0f497943d9317746e0902aa19bea333f16a9ba8d2aa1"
+   "size": 16989,
+   "sha256": "173b858fd44b61e9dce123a59c819faa0a7a43b73f51b2cab63feb729e9b2517"
   },
   {
    "path": "game/mapbuilder/tilesolve.js",
-   "size": 55204,
-   "sha256": "b5e107e854391a9494178fed6325e1a986854f8c065674ac03d55cdf39d3634f"
+   "size": 56503,
+   "sha256": "d5d66e410d9dc50ff013456d178207fce5ec5d0b0cbcf3b263acbc903d7b176e"
   },
   {
    "path": "game/mapbuilder/voidfill.js",
@@ -438,8 +458,8 @@
   },
   {
    "path": "game/mapbuilder/xf.js",
-   "size": 3801,
-   "sha256": "c8cc6b970bba7db7dc988fa4dfa5d90671f0c32adb5d72a8c6fe297d9569db91"
+   "size": 4027,
+   "sha256": "830dd127ebe60568ed4619a66c723e911ca5ff5ed350d826460e9e1047c26c79"
   },
   {
    "path": "game/mechanics/entries.js",
@@ -478,8 +498,8 @@
   },
   {
    "path": "game/shared/debuglog.js",
-   "size": 3866,
-   "sha256": "75e6353b654787f828ba6eeae2f0adc152f1a9c09a7aff386c6754830ee3f4ae"
+   "size": 4017,
+   "sha256": "32857b4f71eca6bf28d192e35a30fa2e1567654a26a5bdd0f8dcde35499a2664"
   },
   {
    "path": "game/shared/debugmode.js",
@@ -593,13 +613,13 @@
   },
   {
    "path": "game/shared/genenv.js",
-   "size": 1174,
-   "sha256": "557adfa0fceac83fb0c0ec9c61600a24c44a99607d11fd9167fccf968e0c9abf"
+   "size": 1425,
+   "sha256": "119d039c71680af2e48f5d1398eb9331ddcb69f5acba0d92ae59af11aeb93ee1"
   },
   {
    "path": "game/shared/genpool.js",
-   "size": 2482,
-   "sha256": "a34d373f417db1b090600e211b91104bb696a6fb8431c07ab8bf5d7e61e19241"
+   "size": 2582,
+   "sha256": "5dc41c71a999aa70266c29462eeba84860698496be53be2278dc64d5dedaae34"
   },
   {
    "path": "game/shared/hit.js",
@@ -788,8 +808,8 @@
   },
   {
    "path": "game/singleplayer/areamap.js",
-   "size": 19603,
-   "sha256": "e349f7177619a116270aee23337270f8778a2620b089772806b7ac46d0b9ff88"
+   "size": 19580,
+   "sha256": "5a562b421bc2a0195aee293f2dac7780f3e2f09128248e086d5dd8207c15ddfa"
   },
   {
    "path": "game/singleplayer/arearoads.js",
@@ -798,8 +818,8 @@
   },
   {
    "path": "game/singleplayer/arenaload.js",
-   "size": 1687,
-   "sha256": "ceb6076ef86519fc8ef3061e7f4672ff6504ce3535ea2988df88cd93c0b491ab"
+   "size": 1705,
+   "sha256": "52cc9a5e7224cf9756e31b25ba5a59766959fe84fb21f7cc063e1f5155e6c4d0"
   },
   {
    "path": "game/singleplayer/army.js",
@@ -978,8 +998,8 @@
   },
   {
    "path": "game/singleplayer/mapui.js",
-   "size": 17952,
-   "sha256": "87dd4a60c51492d56831ce710c4889e246871d2194c6780e18b18557e32dbcec"
+   "size": 17931,
+   "sha256": "523bb95ba3b586d71281f454fb245ea2fd2914b582113c5630ac6f1507357a22"
   },
   {
    "path": "game/singleplayer/moninfo.js",
@@ -1023,8 +1043,8 @@
   },
   {
    "path": "game/singleplayer/rival.js",
-   "size": 2820,
-   "sha256": "de7f2098fa9f575068fdfd27b9ec66ee4d1da44f0ad2bcf6a153da866de54ca4"
+   "size": 2875,
+   "sha256": "cff169b5028bb88c4fd43a21e2dd55fa7042637bea09c4174bca21fa3f104e75"
   },
   {
    "path": "game/singleplayer/romline.js",
@@ -1053,8 +1073,8 @@
   },
   {
    "path": "game/singleplayer/squad.js",
-   "size": 3698,
-   "sha256": "28c68f2b73398839d90a775cb8ac29094578e45bbed72171714b7c2736237836"
+   "size": 3765,
+   "sha256": "edb6c27e33fe151960a376654db5cab18e047d2c984eb76fb34831ae92f943cd"
   },
   {
    "path": "game/singleplayer/starter.js",
@@ -1213,8 +1233,8 @@
   },
   {
    "path": "game/skirmish/docks.js",
-   "size": 15501,
-   "sha256": "7829dbad51e1dc769b713de460e7ae1e167ea4f9d6380fe7d229fae1ad9122eb"
+   "size": 15593,
+   "sha256": "aad5763359bb4ac07f6e8fd47539328fd9492af5f5ff2a4cdf712c444c4a8c71"
   },
   {
    "path": "game/skirmish/effectdir.js",
@@ -1248,8 +1268,8 @@
   },
   {
    "path": "game/skirmish/genboard.js",
-   "size": 1140,
-   "sha256": "5596efd4fef1136bff3c951b7a568302818fc9b7c12ad4e9518e8f75fbd51bb2"
+   "size": 1162,
+   "sha256": "cb62bb83da7c725c76abbeacbf446b828d0f5546006a02ed8758deea8e58a6f2"
   },
   {
    "path": "game/skirmish/gimmickfx.js",
@@ -1288,8 +1308,8 @@
   },
   {
    "path": "game/skirmish/main.js",
-   "size": 34576,
-   "sha256": "7abecaf9a74fb7fc7870abf1bf73138790d936790cae0ecd8780e2f4b00c1e38"
+   "size": 34590,
+   "sha256": "35303d26739e87ac354032e1891b5de7f9b6c50d0d46b05b719632cffaf16de0"
   },
   {
    "path": "game/skirmish/minimap.js",
