@@ -3700,17 +3700,8 @@
    "drawbacks": [],
    "shape_from_rom_move": "Water Gun",
    "effect": {
-    "kind": "trap",
-    "turns": [
-     3,
-     4
-    ],
-    "fraction": [
-     0,
-     1
-    ]
-   },
-   "never_miss": true
+    "kind": "root"
+   }
   },
   {
    "id": "brick-break",
@@ -4744,11 +4735,8 @@
     "id": "self-burst-r1"
    },
    "effect": {
-    "kind": "stat_stage",
-    "stat": "atk",
-    "stages": -1,
-    "target": "enemy",
-    "chance": 100
+    "kind": "linger",
+    "effect": "grudge"
    }
   },
   {
@@ -5327,17 +5315,8 @@
     "id": "line2"
    },
    "effect": {
-    "kind": "trap",
-    "turns": [
-     3,
-     4
-    ],
-    "fraction": [
-     0,
-     1
-    ]
-   },
-   "never_miss": true
+    "kind": "root"
+   }
   },
   {
    "id": "memento",
@@ -5801,6 +5780,9 @@
     {
      "kind": "dash",
      "cells": 3
+    },
+    {
+     "kind": "pursuit"
     }
    ]
   },
@@ -6549,17 +6531,12 @@
     "id": "wall5-at2"
    },
    "effect": {
-    "kind": "trap",
-    "turns": [
-     2,
-     3
-    ],
+    "kind": "root",
     "fraction": [
-     0,
-     1
+     1,
+     16
     ]
-   },
-   "never_miss": true
+   }
   },
   {
    "id": "spikes",
@@ -6625,11 +6602,9 @@
     "id": "wall5-at2"
    },
    "effect": {
-    "kind": "stat_stage",
-    "stat": "acc",
-    "stages": -2,
-    "target": "enemy",
-    "chance": 100
+    "kind": "lock",
+    "lock": "disable",
+    "turns": 2
    }
   },
   {

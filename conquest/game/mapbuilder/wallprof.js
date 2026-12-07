@@ -1,0 +1,1 @@
+const SPIKE_UNITS=12;function clipSpikes(r,units=12){const o=r.slice();for(let k=0;k<r.length;k++){const m=Math.max(r[k-1]??-1e9,r[k+1]??-1e9);r[k]>m+units&&(o[k]=m)}return o}export{SPIKE_UNITS,clipSpikes};
