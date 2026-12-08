@@ -4552,6 +4552,23 @@
         }
     }
 
+    // ---- the sequel ------------------------------------------------------------
+    // The first run that ends in the fall hands the player to brandon2.html, once
+    // per browser: SEQUEL_KEY is written before they leave, so it cannot loop and
+    // a second win plays the closing card and a new game as it always did. ?from=1
+    // tells the sequel to skip its BRANDON WINS card (start.js), which this game
+    // has just shown. Its title still plays. Where storage is refused (a private
+    // window) nothing can be remembered and every win hands off.
+    const SEQUEL_URL = 'brandon2.html?from=1';
+    const SEQUEL_KEY = 'brandon.sequel';
+    function firstWin() {
+        try {
+            if (localStorage.getItem(SEQUEL_KEY)) return false;
+            localStorage.setItem(SEQUEL_KEY, '1');
+        } catch (e) { /* private mode: hand off, see above */ }
+        return true;
+    }
+
     // ---- the closing card ----------------------------------------------------
     // See EP_BLACK. newGame() hands itself over here while lostRun is set and the
     // card has not played; the card then calls newGame() again itself, under full
@@ -4575,6 +4592,10 @@
         if (e.pending && e.t >= EP_BLACK + EP_REVEAL + EP_HOLD + EP_FADE / 2) {
             e.pending = false;
             lostRun = false;
+            // the card is under full black here, so the first win leaves the page
+            // on it and the sequel opens out of the same black. The card stays up
+            // while the next page loads. Every win after that goes back as before.
+            if (firstWin()) { location.assign(SEQUEL_URL); return; }
             newGame();
         }
         if (e.t >= EP_BLACK + EP_REVEAL + EP_HOLD + EP_FADE) epilogue = null;

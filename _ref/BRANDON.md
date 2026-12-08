@@ -60,6 +60,13 @@ then all the drawing, then the loop at the very bottom.
     new game. A game over that was let stand and the `ascend` path never set `lostRun`, so
     they get no card. `action()` returns while `epilogue` is set: taps are swallowed, not
     queued. `stepEpilogue` and `drawEpilogue` hang off the frame loop, not off `update`/`draw`.
+- **`the sequel`** (new section, just before `the closing card`): `stepEpilogue` ends the
+  first closing card by leaving the page for `brandon2.html?from=1` instead of calling
+  `newGame()`. `firstWin()` writes `brandon.sequel` in localStorage before it goes, so it
+  happens once per browser and every later win plays the card and a new game as before.
+  The arrival (the ads, the title, `2000 YEARS LATER`) is brandon2.html's; its debug menu
+  has the button that clears the flag. Test it in a throwaway copy with `SEQUEL_URL` made
+  absolute and the leaderboard emptied: set `lostRun`, call `newGame()`, wait ~6 s.
 - **The cheer bubble** lives in `the hat stage talks back`: `say()` rolls `YELL_WEIGHT`
   against `TALK_LINES.length`; `drawTalk` sets a bubble's text in `YELL_FACE`.
 
