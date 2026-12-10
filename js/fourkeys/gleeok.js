@@ -1091,8 +1091,7 @@
         g.fillRect(0, 0, c.width, c.height);
         g.globalCompositeOperation = 'source-atop';
         g.globalAlpha = 0.25;
-        g.filter = 'grayscale(1) contrast(1.1) brightness(1.7)';
-        g.drawImage(body, 0, 0);
+        drawGrey(g, body, 0, 0, body.width, body.height, 'contrast(1.1) brightness(1.7)');
         return (glStoneBake = c);
     }
 
@@ -1401,9 +1400,8 @@
         const c = document.createElement('canvas');
         c.width = src.width; c.height = src.height;
         const g = c.getContext('2d');
-        if (kind === 'wash') g.filter = 'grayscale(1) contrast(1.1) brightness(1.95)';
-        g.drawImage(src, 0, 0);
-        g.filter = 'none';
+        if (kind === 'wash') drawGrey(g, src, 0, 0, c.width, c.height, 'contrast(1.1) brightness(1.95)');
+        else g.drawImage(src, 0, 0);
         g.globalCompositeOperation = 'source-atop';
         g.globalAlpha = kind === 'wash' ? 0.8 : 1;
         g.fillStyle = ink;

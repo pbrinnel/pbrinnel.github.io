@@ -1735,9 +1735,8 @@
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         const g = c.getContext('2d');
-        if (mode === 'wash') g.filter = 'grayscale(1) contrast(1.1) brightness(1.95)';
-        g.drawImage(ballImg, 0, 0, w, h);
-        g.filter = 'none';
+        if (mode === 'wash') drawGrey(g, ballImg, 0, 0, w, h, 'contrast(1.1) brightness(1.95)');
+        else g.drawImage(ballImg, 0, 0, w, h);
         if (mode !== 'raw') {
             g.globalCompositeOperation = mode === 'wash' ? 'source-atop' : 'source-in';
             g.globalAlpha = mode === 'wash' ? 0.8 : 1;
@@ -1747,9 +1746,7 @@
         }
         if (mode === 'rock') {
             g.globalCompositeOperation = 'multiply';
-            g.filter = 'grayscale(1) contrast(1.4) brightness(1.25)';
-            g.drawImage(ballImg, 0, 0, w, h);
-            g.filter = 'none';
+            drawGrey(g, ballImg, 0, 0, w, h, 'contrast(1.4) brightness(1.25)');
             g.globalCompositeOperation = 'destination-in';
             g.drawImage(ballImg, 0, 0, w, h);
         }
@@ -1768,9 +1765,7 @@
         if (mode === 'stone') {
             g.globalCompositeOperation = 'source-atop';
             g.globalAlpha = 0.5;
-            g.filter = 'grayscale(1) contrast(1.2) brightness(1.5)';
-            g.drawImage(ballImg, 0, 0, w, h);
-            g.filter = 'none';
+            drawGrey(g, ballImg, 0, 0, w, h, 'contrast(1.2) brightness(1.5)');
         }
         spriteCache.set(k, c);
         return c;
@@ -1935,7 +1930,7 @@
             }
         }
         g.save(); g.clip(bite);
-        g.filter = 'grayscale(1) brightness(1.05)'; g.drawImage(ballImg, 0, 0, W, H); g.filter = 'none';
+        drawGrey(g, ballImg, 0, 0, W, H, 'brightness(1.05)');
         g.restore();
         spriteCache.set(k, c);
         return c;

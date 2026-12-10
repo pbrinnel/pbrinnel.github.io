@@ -4578,9 +4578,8 @@
         g.translate(-SHAPE.bx, -SHAPE.by);
         g.translate(SHAPE.RW / 2, SHAPE.RH / 2);
         g.rotate(PADDLE_LEVEL);
-        if (grey) g.filter = 'grayscale(1) contrast(1.1) brightness(1.95)';
-        g.drawImage(paddleImg, -SHAPE.SW / 2, -SHAPE.SH / 2, SHAPE.SW, SHAPE.SH);
-        g.filter = 'none';
+        if (grey) drawGrey(g, paddleImg, -SHAPE.SW / 2, -SHAPE.SH / 2, SHAPE.SW, SHAPE.SH, grey === true ? 'contrast(1.1) brightness(1.95)' : grey);
+        else g.drawImage(paddleImg, -SHAPE.SW / 2, -SHAPE.SH / 2, SHAPE.SW, SHAPE.SH);
         g.restore();
     }
 
@@ -5059,9 +5058,7 @@
         c.width = Math.round(w * SS); c.height = Math.round(h * SS);
         const g = c.getContext('2d');
         g.scale(SS, SS);
-        g.filter = 'grayscale(1) contrast(1.05) brightness(1.55)';
-        g.drawImage(ballImg, 0, 0, w, h);
-        g.filter = 'none';
+        drawGrey(g, ballImg, 0, 0, w, h, 'contrast(1.05) brightness(1.55)');
         g.globalCompositeOperation = 'source-atop';
         g.globalAlpha = wash;
         g.fillStyle = color;
@@ -5487,8 +5484,7 @@
         c.width = Math.round(w * SS); c.height = Math.round(h * SS);
         const g = c.getContext('2d');
         g.scale(SS, SS);
-        g.filter = 'grayscale(1) brightness(0.94)';
-        placeShape(g, w, h, false);
+        placeShape(g, w, h, 'brightness(0.94)');
         spriteCache.set('kingGrey', c);
         return c;
     }
