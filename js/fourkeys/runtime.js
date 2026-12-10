@@ -20,6 +20,59 @@
     // Done by hand rather than toLocaleString so it reads the same on every machine.
     function fmtScore(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, ','); }
 
+
+    // Greyscale bakes need canvas `ctx.filter`, which every browser on iOS (all WebKit,
+    // Chrome included) lacks: there the filter is ignored and the photo stays in color.
+    // drawGrey draws `img` greyed -- `fx` is the rest of the filter string (contrast,
+    // brightness) for browsers that have it. Elsewhere it greys with blend modes, which
+    // read no pixels (so it works on file:// too) and only honor brightness, not contrast.
+    let greyFilterOk = null;
+    function greyFilterWorks() {
+        if (greyFilterOk === null) {
+            const c = document.createElement('canvas');
+            c.width = c.height = 1;
+            const g = c.getContext('2d');
+            g.filter = 'grayscale(1)';
+            g.fillStyle = '#f00';
+            g.fillRect(0, 0, 1, 1);
+            const d = g.getImageData(0, 0, 1, 1).data;
+            greyFilterOk = d[0] === d[1];
+        }
+        return greyFilterOk;
+    }
+    function drawGrey(g, img, dx, dy, dw, dh, fx) {
+        if (greyFilterWorks()) {
+            const o = g.filter;
+            g.filter = 'grayscale(1) ' + (fx || '');
+            g.drawImage(img, dx, dy, dw, dh);
+            g.filter = o || 'none';
+            return;
+        }
+        const w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const t = c.getContext('2d');
+        t.drawImage(img, 0, 0, w, h);
+        t.globalCompositeOperation = 'saturation';
+        t.fillStyle = '#808080';
+        t.fillRect(0, 0, w, h);
+        const m = /brightness\(([\d.]+)\)/.exec(fx || ''), b = m ? parseFloat(m[1]) : 1;
+        if (b < 1) {
+            t.globalCompositeOperation = 'multiply';
+            t.fillStyle = 'rgb(' + Math.round(b * 255) + ',' + Math.round(b * 255) + ',' + Math.round(b * 255) + ')';
+            t.fillRect(0, 0, w, h);
+        } else if (b > 1) {
+            t.globalCompositeOperation = 'lighter';
+            t.globalAlpha = Math.min(1, (b - 1) * 0.5);
+            t.fillStyle = '#fff';
+            t.fillRect(0, 0, w, h);
+            t.globalAlpha = 1;
+        }
+        t.globalCompositeOperation = 'destination-in';
+        t.drawImage(img, 0, 0, w, h);
+        g.drawImage(c, dx, dy, dw, dh);
+    }
+
     const LAB_KNOBS = [];         // every tunable name, each file adding its own
     const LAB_BOSS = {};          // who can take the boss stage
     const LAB_MINI = {};          // ...and who can ride an ordinary one
@@ -552,10 +605,9 @@
         const c = document.createElement('canvas');
         c.width = w; c.height = h;
         const g = c.getContext('2d');
-        if (kind === 'grey') g.filter = 'grayscale(1) brightness(0.94)';
-        if (kind === 'wash') g.filter = 'grayscale(1) contrast(1.1) brightness(1.95)';
-        g.drawImage(ballImg, 0, 0, w, h);
-        g.filter = 'none';
+        if (kind === 'grey') drawGrey(g, ballImg, 0, 0, w, h, 'brightness(0.94)');
+        else if (kind === 'wash') drawGrey(g, ballImg, 0, 0, w, h, 'contrast(1.1) brightness(1.95)');
+        else g.drawImage(ballImg, 0, 0, w, h);
         if (kind === 'wash') {
             g.globalCompositeOperation = 'source-atop';
             g.globalAlpha = 0.8;
@@ -572,9 +624,7 @@
             // the same faint pass of his own shading the statues get
             g.globalCompositeOperation = 'source-atop';
             g.globalAlpha = 0.2;
-            g.filter = 'grayscale(1) contrast(1.1) brightness(1.7)';
-            g.drawImage(ballImg, 0, 0, w, h);
-            g.filter = 'none';
+            drawGrey(g, ballImg, 0, 0, w, h, 'contrast(1.1) brightness(1.7)');
             g.globalAlpha = 1;
         }
         g.globalCompositeOperation = 'source-over';
