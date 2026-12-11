@@ -2,7 +2,7 @@
 
     // ---- NUZLOCKE ------------------------------------------------------------------
     // The extra mode behind the BOSS RUSH of paddles: one life for every
-    // BRANDON, and a town of its own. It stands once every paddle is owned.
+    // BRANDON, and a town of its own. It stands once every paddle is owned and the VOID has been beaten.
     //
     //   a run starts with one random BRANDON, no keys and no other paddle
     //   a lost ball is a lost BRANDON: he explodes and the next in the queue

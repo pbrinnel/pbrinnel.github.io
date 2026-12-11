@@ -208,13 +208,17 @@
         // out of it and c.fade has run out (menuOpen, menuDrawTown)
         if (menuNuzDone(c.level) && !(c.fade > 0)) return false;
         // (the boss lab builds this file without nuzlocke.js)
-        if (c.level.key === 'nuzlocke') return typeof nuzBegin === 'function' && MENU_PADS.every(k => menu.pads[k]);
+        if (c.level.key === 'nuzlocke') return typeof nuzBegin === 'function' && menuNuzOpen(menu);
         if (c.level.key === 'memories') return MENU_MEMS.some(m => !m.always && menu.mems[m.id]);
         if (c.level.key === 'board') return MENU_ALL.some(l => menu.best[l.n] > 0) || menu.best[M_NUZ] > 0;
         if (c.level.key === 'rush') return !!menu.keys[MENU_VOID.n];
         if (c.level.key === 'paddles') return menuOwned().length >= MENU_RACK_AT;
         return !c.level.after || !!menu.keys[c.level.after];
     }
+    // NUZLOCKE opens for a player who has beaten the VOID once and holds every
+    // paddle: it is the hardest thing here, and the VOID's key is the proof of
+    // having seen the whole game. `m` is the town's own tables, not a run's.
+    const menuNuzOpen = m => !!m.keys[MENU_VOID.n] && MENU_PADS.every(k => m.pads[k]);
     // what of the town stands now, for telling what a run put up (menuOpen)
     function menuStanding() { return (menu.cards || []).filter(menuStands).map(c => c.level); }
     // the ones whose going up has a card of its own already
@@ -346,7 +350,7 @@
             .concat(menuBestTotal() > 0 ? [tab('total', 'TOTAL', side('board').ink, BOARD_TOTAL)] : [])
             .concat(MENU_ALL.filter(l => !l.after || menu.keys[l.after]).map(l => tab('s' + l.n, l.name, l.ink, l.n)))
             .concat(menu.keys[MENU_VOID.n] ? [tab('rush', 'BOSS RUSH', side('rush').ink, M_RUSH)] : [])
-            .concat(typeof nuzBegin === 'function' && (menu.best[M_NUZ] > 0 || MENU_PADS.every(k => (menu.main || menu).pads[k])) ? [tab('nuz', 'NUZLOCKE', side('nuzlocke').ink, M_NUZ)] : []);
+            .concat(typeof nuzBegin === 'function' && (menu.best[M_NUZ] > 0 || menuNuzOpen(menu.main || menu)) ? [tab('nuz', 'NUZLOCKE', side('nuzlocke').ink, M_NUZ)] : []);
     }
 
     function menuName(n) { if (n === M_RUSH) return 'BOSS RUSH'; if (n === M_NUZ) return 'NUZLOCKE'; const l = MENU_ALL.find(o => o.n === n); return l ? l.name : 'STAGE ' + n; }
