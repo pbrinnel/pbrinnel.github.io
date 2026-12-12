@@ -1,0 +1,1 @@
+const MP_BACK="moveprompt",rememberStep=(S,arg={})=>(S.mpStep={...arg.pick?{pick:!0}:{},...arg.confirm!==void 0?{confirm:arg.confirm}:{}},S.mpStep);function armyBackTarget(S,back){if(back==="map"||back==="world")return[back,void 0];if(back!==MP_BACK)return null;const step=S.mpStep??{};return S.mpStep=null,[MP_BACK,step]}export{MP_BACK,armyBackTarget,rememberStep};

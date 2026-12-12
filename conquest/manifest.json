@@ -1,5 +1,5 @@
 {
- "version": "20261207.1513+8d31a9a0",
+ "version": "20261212.0511+6447b2db",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -18,8 +18,8 @@
   },
   {
    "path": "core/dist/core.js",
-   "size": 477292,
-   "sha256": "fedbd96a1b19d5a19c6c8fc01d88113a6dd77483df36af906bcd80d7c9c6f94a"
+   "size": 479809,
+   "sha256": "fe3ae6ab1c602fe604e59d49337a039718357344b224247c55ea936c736ad153"
   },
   {
    "path": "data/design/dock_layout.json",
@@ -253,13 +253,13 @@
   },
   {
    "path": "game/dex/data.js",
-   "size": 7611,
-   "sha256": "4531244ac21c997976276b144bf48b86fe9a713d8948716ef71fd7bcca90acde"
+   "size": 8369,
+   "sha256": "b20ead4f08cd97b799767a497d43ddf6674a49e6190b91227ea97644ead0b6f4"
   },
   {
    "path": "game/dex/dex.js",
-   "size": 27619,
-   "sha256": "17d581f2ea95f6e051837d5fabea4c48eb4f8ab7758b01d446ce941042c079e0"
+   "size": 27907,
+   "sha256": "f35726ede037deb61bd326c93e64033441ec80653f456cbb09533bd68d01c7fa"
   },
   {
    "path": "game/dex/moveanim.js",
@@ -472,6 +472,11 @@
    "sha256": "5678952febc4de63fe63735bf0e3db5b770156a9c932e182964eb2283dc855fb"
   },
   {
+   "path": "game/prebattle/splash.js",
+   "size": 1849,
+   "sha256": "3dbb85189553d9b220ac175620ada6c333cfbc2edda40eb7bdff4689db254bcb"
+  },
+  {
    "path": "game/shared/arenaservice.js",
    "size": 2609,
    "sha256": "91aaf202c63187d1da2b917ebc96a2d59d2a5f7d5d16822b87eb37712e9741a8"
@@ -482,9 +487,19 @@
    "sha256": "4ea97dcd123438a2ed47ec8305f41cc2322dcb0c449e1e7c3e983bcf0c36ffbf"
   },
   {
+   "path": "game/shared/automsg.js",
+   "size": 418,
+   "sha256": "411814b96e3fe4c499048b59a3528fba34b550e7483e5a35d26d0641ab0754bf"
+  },
+  {
    "path": "game/shared/badgeart.js",
    "size": 3406,
    "sha256": "ecdc58a5696dface6f40bc4c5067116e81baac8f9cdc38602557a5a41765eddd"
+  },
+  {
+   "path": "game/shared/bannerbg.js",
+   "size": 278,
+   "sha256": "957dedfddab89c0ca8568164d5f99a5bd71e89d5e6eb47b9bda2bc09f2478e94"
   },
   {
    "path": "game/shared/battlesky.js",
@@ -573,8 +588,8 @@
   },
   {
    "path": "game/shared/dsui/msgwin.js",
-   "size": 1630,
-   "sha256": "5af0637d40cbda0f6c9780196e80c2cbf9a649afb51c40bf88f914d4e1f7bcc1"
+   "size": 1896,
+   "sha256": "eccf6bc5e9b5d41fbaab8f5766c6d2c92d2b6835fd903197bc0fd59855d188bd"
   },
   {
    "path": "game/shared/dsui/scale.js",
@@ -642,6 +657,11 @@
    "sha256": "672bff5962a0f19f79e08013d74f59e4d032fb103b72bf047de11638c78f1162"
   },
   {
+   "path": "game/shared/loadmsg.js",
+   "size": 1441,
+   "sha256": "99cfa3cb7754da07e52cb1cf5260893d1ee2d18bbc730a373603bae0d1db619e"
+  },
+  {
    "path": "game/shared/longpress.js",
    "size": 575,
    "sha256": "4e8410ebf47e5a767b7a4dbfb70ace50ebc1f874a4d87eb4246d08250ef2e5b7"
@@ -663,8 +683,8 @@
   },
   {
    "path": "game/shared/movefx.js",
-   "size": 30277,
-   "sha256": "ccd37a54720b0b342faff079bc84a6d37dbf34a1431e1b974b02a2825a608808"
+   "size": 30330,
+   "sha256": "e13bf710e728ccae43f3bee316247eeb4a95e853c2d0272f03ab5af8af8f05e2"
   },
   {
    "path": "game/shared/msgurl.js",
@@ -693,8 +713,8 @@
   },
   {
    "path": "game/shared/settingsdef.js",
-   "size": 15242,
-   "sha256": "2f304575ba62139741b177312011fcf1744354e11c659a532d1b3f4ae76df25f"
+   "size": 15956,
+   "sha256": "d6ca686045f8f874a4a2b1d7a6915b7d9ba583ee8d3ba8942706a34800d1b966"
   },
   {
    "path": "game/shared/settingspanel.js",
@@ -750,6 +770,11 @@
    "path": "game/shared/sound/synth.js",
    "size": 8356,
    "sha256": "3f6d8d084e6156d6831e043330f1594db10afa78bc47f41d8f53613fb244966d"
+  },
+  {
+   "path": "game/shared/splashdraw.js",
+   "size": 2480,
+   "sha256": "7acda5a1f12cd6131773ac5e4bc8449610e3bb56809bf5f6623036a6a98a9823"
   },
   {
    "path": "game/shared/statarrows.js",
@@ -813,8 +838,8 @@
   },
   {
    "path": "game/singleplayer/areamap.js",
-   "size": 19580,
-   "sha256": "5a562b421bc2a0195aee293f2dac7780f3e2f09128248e086d5dd8207c15ddfa"
+   "size": 19162,
+   "sha256": "9ed16e5fa62c553db14ce62decbdc2ea44f561ed00a3f2378502e9c626dc1d57"
   },
   {
    "path": "game/singleplayer/arearoads.js",
@@ -823,13 +848,13 @@
   },
   {
    "path": "game/singleplayer/arenaload.js",
-   "size": 1704,
-   "sha256": "0ace0bfed6d6d2e3de03a86e742375d8b175bee879c4a51bc2a7ac85dc6c2a18"
+   "size": 2234,
+   "sha256": "639165f030983ede111c41f003cd85f301ab82533b4d32aca009ce19c018bb89"
   },
   {
    "path": "game/singleplayer/army.js",
-   "size": 4673,
-   "sha256": "ffbc2cab013fe7ede3588d3d802d4dd5f8d95528493dc1a16dc9a14b0e5b5fd9"
+   "size": 4727,
+   "sha256": "e8ac206408285c95cb3aec9be79410017373a9ff523e8995cd68e535e988315f"
   },
   {
    "path": "game/singleplayer/backdrops.js",
@@ -838,8 +863,8 @@
   },
   {
    "path": "game/singleplayer/battle.js",
-   "size": 4433,
-   "sha256": "4d60addb362831cae63c289a3bb57e1875f7b68eaa5992303d33a251bdda7561"
+   "size": 6002,
+   "sha256": "099478b5f02ad9df73affa59170eb4d630e58e390c2a5563eb89f8d4e4d2c952"
   },
   {
    "path": "game/singleplayer/castletown.js",
@@ -873,8 +898,8 @@
   },
   {
    "path": "game/singleplayer/end.js",
-   "size": 1031,
-   "sha256": "ffa669d6e38e71496bf5e0624f6afbd5cb11e28f1b560dfab36ad3d101d46448"
+   "size": 1313,
+   "sha256": "4850435780188ab19ae5ca386848bae939207390f287835ab2d6c705181e56a9"
   },
   {
    "path": "game/singleplayer/event.js",
@@ -1003,8 +1028,8 @@
   },
   {
    "path": "game/singleplayer/mapui.js",
-   "size": 17931,
-   "sha256": "523bb95ba3b586d71281f454fb245ea2fd2914b582113c5630ac6f1507357a22"
+   "size": 17517,
+   "sha256": "67ce5fc7444efa7056243cc5231eb6e0368aab6ffeca807adc8cef8818e4be2f"
   },
   {
    "path": "game/singleplayer/moninfo.js",
@@ -1017,9 +1042,14 @@
    "sha256": "007ec295bc18169337e107b41607c4dd769a20d59de5588f6cac31b428fae3dc"
   },
   {
+   "path": "game/singleplayer/movenav.js",
+   "size": 367,
+   "sha256": "ef417d598989fd1889ddbd88a7b6a82102c953361a5de18866a71074b1b600e3"
+  },
+  {
    "path": "game/singleplayer/moveprompt.js",
-   "size": 2856,
-   "sha256": "3a45283b40625fe1f95703fbc7d0697b86c57cd87ed9e46fcf38efba25830082"
+   "size": 3195,
+   "sha256": "1ac7bf220b50516e228a78bbebcf17783c55b8ef99a246b16c708f2b1acce460"
   },
   {
    "path": "game/singleplayer/nickname.js",
@@ -1032,6 +1062,11 @@
    "sha256": "d1e7520438aff9b0d615905413550ca1b5276317e0fc38f99224c4b792727903"
   },
   {
+   "path": "game/singleplayer/prebattle.js",
+   "size": 2468,
+   "sha256": "163dec7bc57124c5a6599832b93286d3db826c6166a1c8a218b725651c7bb099"
+  },
+  {
    "path": "game/singleplayer/recruit.js",
    "size": 1418,
    "sha256": "bf5870d00751a52fcd1ceaf0ddf0d6b7d4f4af018075e732fa6076959f73ebcd"
@@ -1042,14 +1077,19 @@
    "sha256": "c8fdd019c1a65c56a73c3fcf853750ce30b38a71fb6ac0d03af6480604cd81b1"
   },
   {
+   "path": "game/singleplayer/retry.js",
+   "size": 533,
+   "sha256": "1be3f9f9b2acae59f1aeec4e6985d8d30139bca99079bd3e31cc9e5345616491"
+  },
+  {
    "path": "game/singleplayer/reward.js",
    "size": 1772,
    "sha256": "cd3851044cb8f00b9d355a7918e7d34ecf211c4ac20cdfd91f1e61f9e7477cd1"
   },
   {
    "path": "game/singleplayer/rival.js",
-   "size": 2875,
-   "sha256": "cff169b5028bb88c4fd43a21e2dd55fa7042637bea09c4174bca21fa3f104e75"
+   "size": 2483,
+   "sha256": "3acb118d7520df3c4dfdf0da33ca6894b0267ac8de3217ee76046af90a468b21"
   },
   {
    "path": "game/singleplayer/romline.js",
@@ -1075,6 +1115,11 @@
    "path": "game/singleplayer/shop.js",
    "size": 4965,
    "sha256": "849ecd3201281a5ed5f821062d704311efbd30fe5d1c0110ab9e280613746087"
+  },
+  {
+   "path": "game/singleplayer/splashplan.js",
+   "size": 782,
+   "sha256": "8c6041283be10ce1d3f62b6cd71202c1f1ccbe2bc1bf7d2a2ccd0d8b340c7335"
   },
   {
    "path": "game/singleplayer/squad.js",
@@ -1238,8 +1283,8 @@
   },
   {
    "path": "game/skirmish/docks.js",
-   "size": 15599,
-   "sha256": "32abbf013b97d5f7efa46e414d2fe64f4e57a3aad669d61a4a024af7797730b0"
+   "size": 16129,
+   "sha256": "aabd983c0a391cf8be38684dfe954bb2869942cefbc0df84af3036cae088f04e"
   },
   {
    "path": "game/skirmish/effectdir.js",
@@ -1268,8 +1313,8 @@
   },
   {
    "path": "game/skirmish/game.js",
-   "size": 64983,
-   "sha256": "9435e2a635ad732fd9b42fb9596da3570121685593c6ec0533d47225bc31c4d6"
+   "size": 65127,
+   "sha256": "ab2e9977966c3d89273538931965bc2c899f9067d33b5ef2b02552e570277866"
   },
   {
    "path": "game/skirmish/genboard.js",
@@ -1283,8 +1328,8 @@
   },
   {
    "path": "game/skirmish/hud.js",
-   "size": 32818,
-   "sha256": "9ecfba4da3d909e936f520ec340644449e9ff3a0052b192b8605580725068286"
+   "size": 32834,
+   "sha256": "6cac6ab3095564447a296d5143180db810d56389ebdd87c31d4819a0ca76b512"
   },
   {
    "path": "game/skirmish/index.html",
@@ -1298,8 +1343,8 @@
   },
   {
    "path": "game/skirmish/levelsbattle.js",
-   "size": 8355,
-   "sha256": "a7ca51d3470b19c893c6fe6f49b283576b09702f659ee77e9de840b147bd9001"
+   "size": 9154,
+   "sha256": "18acb9629339ae26a9723f6b7708c7f89b138bec905c9d48013be6b6165825a1"
   },
   {
    "path": "game/skirmish/listlayer.js",
@@ -1313,8 +1358,8 @@
   },
   {
    "path": "game/skirmish/main.js",
-   "size": 34590,
-   "sha256": "35303d26739e87ac354032e1891b5de7f9b6c50d0d46b05b719632cffaf16de0"
+   "size": 35408,
+   "sha256": "28e784c78d8ff107ec9e2d56b6fb266e5ce9c84298baed180785a2a131ad2d6b"
   },
   {
    "path": "game/skirmish/minimap.js",
@@ -1338,8 +1383,8 @@
   },
   {
    "path": "game/skirmish/moveui.js",
-   "size": 23337,
-   "sha256": "8c5121333c9763a9c34cd7060e38fadcea4ba1632960d77c863761344cce65be"
+   "size": 23433,
+   "sha256": "ec050c0307f67558c5894471badb8d9ab1bb6a5b5ea27307956471cb40e98e0b"
   },
   {
    "path": "game/skirmish/objects.js",
@@ -1378,8 +1423,8 @@
   },
   {
    "path": "game/skirmish/scenes.js",
-   "size": 7454,
-   "sha256": "82c341d50e1343bc5a6997f8e3b8067f34e4e2f872e9ab2c65bc7db9e9d40da0"
+   "size": 7876,
+   "sha256": "6d128935e5e9966378b28c8db8e637e84a2e53fda4ba43399dd1243098ca705e"
   },
   {
    "path": "game/skirmish/settings.js",

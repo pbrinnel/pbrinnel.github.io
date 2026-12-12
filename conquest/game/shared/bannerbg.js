@@ -1,0 +1,1 @@
+const BANNER_DIM_ALPHA=.5,bannerAlpha=mode=>mode==="dim"?.5:1;function extensionSpans(x0,x1,cl,cr){const out=[];return Math.min(x1,cl)>x0&&out.push([x0,Math.min(x1,cl)]),x1>Math.max(x0,cr)&&out.push([Math.max(x0,cr),x1]),out}export{BANNER_DIM_ALPHA,bannerAlpha,extensionSpans};
