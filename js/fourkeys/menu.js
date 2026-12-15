@@ -63,8 +63,8 @@
     const MENU_SOUVENIR = 'classic';
     // Paddles bought with bosses beaten: every one counts, in any stage or
     // BOSS RUSH, clean or not, over every run (menuSlew). The two easiest to
-    // live with, MULTI and STATUE, come early this way, so a player who
-    // needs the help is not made to win cleanly first; STATUE is still the
+    // live with, MULTI and JOHN STONE, come early this way, so a player who
+    // needs the help is not made to win cleanly first; JOHN STONE is still the
     // RUINS' own for a run without a continue...
     const MENU_SLAIN_PADS = [[3, 'statue'], [5, 'multi'], [7, 'prince'], [9, 'chell'], [12, 'blur']];
     // ...and the rest, sooner, each with a flawless win of a level: not a
@@ -3997,7 +3997,7 @@
     // on his PADDLE UNLOCKED card; a press dashes him up and swaps him for
     // it. The one in his hands is down there being him, so only a ghost of
     // it is left on its peg. One not yet earned is his shape in flat dark --
-    // not stone, which is STATUE -- with no name, and what it takes to earn.
+    // not stone, which is JOHN STONE -- with no name, and what it takes to earn.
     const M_RACK_Y = 452;            // the rail
     const M_RACK_PAD = 58;           // a paddle on it...
     const M_RACK_BIG = 400;          // ...and the lit one, shown off above
