@@ -228,7 +228,7 @@
         padBoth('over', []);
         for (const x of magmaBlasts) {
             const k = x.t / MAGMA_BLAST, r = x.r * (0.3 + 0.7 * Math.sqrt(k));
-            // fire glows; STATUE's thud (x.ink) is only the ring
+            // fire glows; JOHN STONE's thud (x.ink) is only the ring
             if (!x.ink) {
                 ctx.globalCompositeOperation = 'lighter';
                 ctx.globalAlpha = (1 - k) * 0.8;
@@ -441,8 +441,8 @@
         ctx.restore();
     }
 
-    // ---- STATUE's weight ---------------------------------------------------------
-    // A head off STATUE strikes silver and gold STAT_HEAVY hits at once
+    // ---- JOHN STONE's weight ---------------------------------------------------------
+    // A head off JOHN STONE strikes silver and gold STAT_HEAVY hits at once
     // (hitBrick), and the blow lands with a thud of its own.
     // the heavy blow landing: a ring of the statues' paler stone and a spray
     // of grit off the brick, bigger than any plain hit's
@@ -802,13 +802,13 @@
         ctx.restore();
     }
 
-    // STATUE: carved, rimmed in pale stone, and shedding dust when struck.
+    // JOHN STONE: carved, rimmed in pale stone, and shedding dust when struck.
     // Longer than standard and he leans further after a head going past, but
     // stone hardly grips: flat returns, and next to no spin, which is money.
     // What he scores with instead is weight: his heads hit silver and gold
-    // STAT_HEAVY times at once (STATUE's weight, above).
+    // STAT_HEAVY times at once (JOHN STONE's weight, above).
     LAB_PAD.statue = {
-        name: 'STATUE',
+        name: 'JOHN STONE',
         stone: true,
         blurb: '20% longer, leans 30% further · -65% spin, 35% flatter ends · 2x damage to silver & gold',
         lore: 'Carved larger than life from the ruins\' own stone. Imbued with the power of his likeness.',

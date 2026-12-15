@@ -68,7 +68,7 @@ reader has no way to read one.
 - The year-0 memory (`now`, marked `always`) is never written either, because everyone
   has it.
 - `BOSSES` is written once, and only when the count is above 0. The count is one way to
-  buy STATUE, MULTI, PRINCE, CHELL and BLUR (`MENU_SLAIN_PADS`), but a save lists those paddles on
+  buy JOHN STONE, MULTI, PRINCE, CHELL and BLUR (`MENU_SLAIN_PADS`), but a save lists those paddles on
   `PADDLE` lines like any other, so a paddle never depends on the count to load. Progress
   from before the count existed starts it at the number of keys held, the next time a
   boss is beaten.
@@ -94,7 +94,8 @@ paddle can't break old saves.
 | stage | `FARM` `RUINS` `CITY` `VOLCANO` `CASTLE` `VOID` | 1 2 3 4 5 6 |
 | stage | `BOSS RUSH` | `rush` |
 | stage | `NUZLOCKE` (`BEST` only: it has no key, no `VISITED`, no `GAVE`) | `nuzlocke` |
-| paddle | `STATUE` `PAIR` `CLASSIC` `MULTI` `PRINCE` `CHELL` | same id, lowercase |
+| paddle | `PAIR` `CLASSIC` `MULTI` `PRINCE` `CHELL` | same id, lowercase |
+| paddle | `STATUE` (shown as JOHN STONE since 15 Dec 2026) | `statue` |
 | paddle | `GILT` (shown as GILDED since 1 Oct 2026) | `gilded` |
 | paddle | `FROST` (shown as CRYSTALLINE since 1 Oct 2026) | `crystalline` |
 | paddle | `EMBER` (shown as MAGMA since 1 Oct 2026) | `magma` |

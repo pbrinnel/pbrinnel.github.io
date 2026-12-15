@@ -359,7 +359,7 @@
         'LZ_GROW', 'LZ_SINK', 'LZ_TILT', 'LZ_SQUASH', 'LZ_HEAT', 'LZ_GLOW', 'LZ_V0', 'LZ_RAMP',
         'LZ_STRETCH', 'LZ_TAIL', 'LZ_TAILGAP', 'LZ_TURN', 'LZ_TINT');
     const LZ_HOT_WASH = 0.75;    // how red the baked heat sprite is: LZ_HEAT is how much of it shows
-    const LZ_STONE_LOOK = 'grayscale(1) contrast(1.35) brightness(1.25)';   // STATUE's heads are stone
+    const LZ_STONE_LOOK = 'grayscale(1) contrast(1.35) brightness(1.25)';   // JOHN STONE's heads are stone
     const LZ_STONE_WASH = 0.5;
     const LZ_BAKE_W = 64;        // px across a baked head
 
