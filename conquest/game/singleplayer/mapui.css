@@ -93,3 +93,9 @@ body.embed #app{padding:6px}
 .gteam{align-self:stretch;position:relative;min-height:34px}
 @keyframes gpulse{0%,100%{box-shadow:0 0 4px #7fe08f55}50%{box-shadow:0 0 12px #7fe08fcc}}
 @media (prefers-reduced-motion:reduce){.gnode.opt{animation:none}}
+/* ROM WINDOW FRAME (art audit item 4, rows B1 + B2; labs/shared/dsui/frame.js, switched on by initDomButtons when the msgwin atlas loads, class html.ds-frame + --ds-* vars).
+   Every `.win` (and the map hero panel) gets the ROM msgwin 3 px gold border as a 9-slice border-image instead of the CSS border + outline + radius + shadow. The interior colour stays ours
+   (blue; the .cream variant uses the ROM cream fill) so the white ROM-font text keeps its contrast: a fully ROM cream window with dark text is a user decision. The outline stays as a transparent
+   slot so the existing hover / focus rules (outline-color gold) still show. :where() keeps the specificity of the plain `.win` / `.hero` (0,1,0, later in source) so the hover / focus rules and per-screen overrides still win. Without the atlas none of this applies. */
+:where(html.ds-frame) .win:where(:not(.gcface)),:where(html.ds-frame) .hero:where(:not(.full)){border:var(--ds-fw) solid transparent;border-image:var(--ds-frame) var(--ds-fslice) / var(--ds-fw) stretch;border-radius:0;box-shadow:none;outline:3px solid transparent}
+:where(html.ds-frame) .win.cream:where(:not(.gcface)){background:var(--ds-fill,#f4ecd0);border-color:transparent;outline-color:transparent}
