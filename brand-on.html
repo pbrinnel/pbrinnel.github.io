@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js). Only on paulbrinnel.com: tests load this page from
+         localhost, and those visits must not count. GA4 groups its default report
+         by title, so the page names itself for the report. -->
+    <script>
+        if (/(^|\.)paulbrinnel\.com$/.test(location.hostname)) {
+            const s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://www.googletagmanager.com/gtag/js?id=G-2ZPJKVJDMD';
+            document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date());
+            gtag('config', 'G-2ZPJKVJDMD', { page_title: 'Brand-On' });
+        }
+    </script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brand-On</title>
+
+    <!-- not linked from anywhere, and kept out of search results -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- No og: or twitter: tags at all: a pasted link comes out as a bare URL,
+         and a preview it does not have is a preview that cannot leak. -->
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/brandon/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/brandon/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/brandon/apple-touch-icon.png">
+
+<style>
+@font-face { font-family: 'Fira Sans'; font-weight: 400; src: url('fonts/fourkeys/fira-sans-400.woff2') format('woff2'); }
+@font-face { font-family: 'Fira Sans'; font-weight: 700; src: url('fonts/fourkeys/fira-sans-700.woff2') format('woff2'); }
+
+:root {
+    --panel: #4c5844; --dark: #3c4436; --darker: #2f3629; --light: #6b7860;
+    --gold: #c4b550; --text: #e9ecdf; --dim: #98a38b; --sel: #5f6d55;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+    background: #20251b; color: var(--text);
+    font: 400 13px/1.25 'Fira Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+}
+canvas { display: block; }
+button { font: inherit; color: inherit; margin: 0; }
+h1, h2 { margin: 0; font: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.btn:focus-visible, .wbox:focus-visible { outline-offset: 1px; }
+.lnk { background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.lnk:hover { color: #fff; }
+
+/* the window ------------------------------------------------------------ */
+.win {
+    width: min(820px, 100vw); height: min(700px, 100dvh);
+    background: var(--panel); position: relative;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light);
+    outline: 1px solid #14170f;
+}
+.app { height: 100%; display: flex; flex-direction: column; min-height: 0; }
+.title {
+    height: 24px; flex: none; background: var(--dark);
+    display: flex; align-items: center; padding: 0 4px 0 6px; gap: 6px;
+    border-bottom: 1px solid var(--darker);
+    font-variant-caps: small-caps; font-weight: 700; font-size: 15px; letter-spacing: .5px;
+}
+.title .grow { flex: 1; }
+.who { color: var(--gold); font-variant-caps: normal; font-size: 12.5px; letter-spacing: 0; max-width: 40vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tbtn {
+    height: 18px; padding: 0 9px; background: var(--panel); cursor: pointer;
+    font: 400 12px 'Fira Sans', sans-serif; letter-spacing: 0; font-variant-caps: normal; line-height: 1;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light);
+}
+.tbtn:hover { background: #56644d; }
+.tbtn:active { border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.wbox {
+    width: 18px; height: 16px; background: var(--panel);
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light);
+    display: flex; align-items: center; justify-content: center; padding: 0;
+}
+
+.menu { height: 21px; flex: none; display: flex; padding: 0 4px; border-bottom: 1px solid var(--darker); }
+.menu span { padding: 3px 9px 0; }
+u { text-decoration: underline; }
+
+.tabs { flex: none; display: flex; gap: 2px; padding: 6px 8px 0; border-bottom: 1px solid var(--light); background: var(--panel); }
+.tab {
+    padding: 4px 16px 4px; cursor: pointer; color: var(--dim);
+    font-variant-caps: small-caps; font-size: 14px; font-weight: 700; letter-spacing: .4px;
+    background: var(--dark);
+    border: 1px solid; border-color: var(--light) var(--darker) transparent var(--light);
+    position: relative; top: 1px;
+}
+.tab:hover { color: var(--text); }
+.tab.on { background: var(--sel); color: #fff; border-bottom-color: var(--sel); padding-bottom: 6px; top: 1px; }
+
+.banner { flex: none; height: 74px; background: var(--dark); border-bottom: 1px solid var(--darker); position: relative; overflow: hidden; }
+.banner canvas.bond { position: absolute; inset: 0; }
+.mark { position: absolute; left: 14px; top: 8px; }
+.mark .fallback { font-weight: 700; font-size: 44px; line-height: 1; color: var(--text); letter-spacing: 1px; }
+.tag { position: absolute; right: 110px; bottom: 8px; text-align: right; color: var(--dim); font-size: 12px; }
+
+.page { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 8px 8px 0; }
+.heading { flex: none; display: flex; align-items: baseline; gap: 10px; padding: 0 2px 5px; }
+.heading b { font-variant-caps: small-caps; font-size: 17px; font-weight: 700; }
+.heading span { color: var(--dim); font-size: 12px; }
+
+.cols, .row { display: grid; grid-template-columns: var(--cols); align-items: center; }
+.cols {
+    flex: none; background: var(--dark); height: 21px; padding-right: 17px;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light);
+}
+.cols > * {
+    height: 100%; display: flex; align-items: center; gap: 5px; padding: 0 6px; background: none; border: 0; text-align: left;
+    border-right: 1px solid var(--darker); box-shadow: 1px 0 0 var(--light); border-radius: 0;
+}
+.cols > *:last-child { border-right: 0; box-shadow: none; }
+.cols > button { cursor: pointer; }
+
+.wrap { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 17px; background: var(--darker);
+    border: 1px solid; border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.list { overflow-y: scroll; scrollbar-width: none; min-height: 0; background: var(--panel); outline: 0; }
+.list:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.list::-webkit-scrollbar { display: none; }
+.sec { display: flex; align-items: center; gap: 7px; padding: 9px 6px 5px; color: var(--gold); cursor: pointer; width: 100%;
+    background: none; border: 0; text-align: left;
+    font-variant-caps: small-caps; font-weight: 700; font-size: 15px; letter-spacing: .5px; }
+.sec .lab { display: flex; align-items: center; }
+.box { width: 13px; height: 13px; background: var(--dark); display: flex; align-items: center; justify-content: center; flex: none;
+    border: 1px solid; border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.row { min-height: 30px; cursor: default; border-bottom: 1px solid var(--panel); }
+.row > div { padding: 3px 6px; min-width: 0; }
+.row:hover { background: #55634c; }
+.row.sel { background: var(--sel); box-shadow: inset 0 0 0 1px var(--gold); }
+.row.grey { color: #8a9580; }
+.row.unread .nm { color: #fff; }
+.note { padding: 14px 10px; color: var(--dim); line-height: 1.4; }
+.nm { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.nm .ic { width: 36px; display: flex; justify-content: center; flex: none; }
+.nm .tx { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.nm .sub { display: block; font-weight: 400; font-size: 12px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st { display: flex; align-items: center; gap: 6px; }
+.num { text-align: right; }
+
+.sbar { display: grid; grid-template-rows: 17px 1fr 17px; background: var(--dark); }
+.sbar .arr { background: var(--panel); display: flex; align-items: center; justify-content: center; cursor: default;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); }
+.sbar .arr:active { border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.sbar .trk { position: relative; }
+.sbar .thumb { position: absolute; left: 0; right: 0; background: var(--panel); display: flex; align-items: center; justify-content: center; touch-action: none;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); }
+
+.detail { flex: none; height: 52px; margin-top: 8px; padding: 5px 8px; background: var(--darker); color: var(--text); overflow-y: auto;
+    border: 1px solid; border-color: var(--darker) var(--light) var(--light) var(--darker); font-size: 12.5px; user-select: text; -webkit-user-select: text; }
+.detail b { color: var(--gold); }
+.detail .say { color: var(--gold); }
+
+.btns { flex: none; display: flex; justify-content: space-between; padding: 8px 0; }
+.btn {
+    min-width: 86px; padding: 5px 14px 6px; background: var(--panel); color: var(--text); font: 400 13px 'Fira Sans', sans-serif; cursor: pointer;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); outline: 1px solid #14170f; text-align: center;
+}
+.btn:hover { background: #56644d; }
+.btn:active { border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.btn.dis, .btn:disabled { color: #7f8a74; cursor: default; }
+.btn.small { min-width: 0; padding: 1px 10px 2px; font-size: 12px; outline-width: 0; }
+.btn.got { background: var(--gold); color: #26291a; font-weight: 700; }
+.btn.hide { visibility: hidden; }
+
+.tool { flex: none; height: 78px; display: flex; justify-content: center; gap: 2px; padding: 5px 8px 4px; background: var(--dark);
+    border-top: 1px solid var(--light); box-shadow: 0 -1px 0 var(--darker); }
+.ti { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px 0 0; cursor: pointer; color: var(--text); background: none; border: 1px solid transparent; }
+.ti:hover { background: var(--panel); border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.ti.on { background: var(--panel); border-color: var(--darker) var(--light) var(--light) var(--darker); color: var(--gold); }
+.ti span { font-size: 12px; }
+
+.modal { position: absolute; inset: 0; background: rgba(32, 37, 27, .72); display: flex; align-items: center; justify-content: center; z-index: 5; }
+.dlg { width: min(380px, 92%); max-height: 96%; overflow-y: auto; background: var(--panel); border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); outline: 1px solid #14170f; margin: 0; }
+.dlg .title { height: 22px; font-size: 14px; }
+.dlg .body { padding: 14px 16px 6px; line-height: 1.45; }
+.dlg .body p { margin: 0 0 8px; }
+.dlg .btns { justify-content: flex-end; padding: 8px 12px 12px; gap: 8px; }
+.dlg label { display: block; color: var(--dim); font-size: 12px; margin: 8px 0 3px; }
+.dlg .cnt { float: right; }
+.dlg input, .dlg textarea, .dlg select {
+    width: 100%; font: 400 14px 'Fira Sans', sans-serif; background: var(--darker); color: var(--text); padding: 4px 6px; border-radius: 0;
+    border: 1px solid; border-color: var(--darker) var(--light) var(--light) var(--darker); user-select: text; -webkit-user-select: text;
+}
+.dlg textarea { height: 84px; resize: none; }
+.dlg input:focus-visible, .dlg textarea:focus-visible, .dlg select:focus-visible { outline: 1px solid var(--gold); outline-offset: 0; }
+.dlg .err { color: #e4a08a; min-height: 1.45em; margin: 6px 0 0; }
+.dlg .hint { color: var(--dim); font-size: 12px; margin: 4px 0 0; min-height: 1.3em; }
+.opt { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+.cb { width: 15px; height: 15px; background: var(--darker); display: flex; align-items: center; justify-content: center; border: 1px solid; border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+[hidden] { display: none !important; }
+/* the Play tab ----------------------------------------------------------- */
+.home { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 2px 10px 0; scrollbar-width: thin; scrollbar-color: var(--light) var(--darker); }
+.feat { flex: none; display: grid; grid-template-columns: 3fr 2fr; gap: 8px; }
+.hero { position: relative; height: 218px; background: var(--darker); overflow: hidden;
+    border: 1px solid; border-color: var(--darker) var(--light) var(--light) var(--darker); }
+.hero canvas.art { position: absolute; right: 0; top: 0; }
+.hero .txt { position: relative; z-index: 1; width: 58%; height: 100%; padding: 14px 16px 14px 18px; display: flex; flex-direction: column; gap: 6px; }
+.hero .hd { min-height: 56px; display: flex; align-items: flex-start; }
+.hero .hd .plain { font-weight: 700; font-size: 34px; line-height: 1.1; }
+.hero .line { font-size: 14px; line-height: 1.35; color: var(--text); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hero .go { margin-top: auto; align-self: flex-start; }
+.btn.big { font-size: 16px; font-weight: 700; padding: 8px 30px 9px; background: var(--gold); color: #26291a; }
+.btn.big:hover { background: #d3c560; }
+.side { display: flex; flex-direction: column; gap: 4px; }
+.sl { flex: 1; display: flex; align-items: center; gap: 10px; padding: 2px 10px; background: var(--dark); cursor: pointer; text-align: left; font-weight: 700; font-size: 14px;
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); }
+.sl:hover { background: #46513e; }
+.sl.on { background: var(--sel); color: #fff; box-shadow: inset 0 0 0 1px var(--gold); }
+.sl .ic { width: 36px; display: flex; justify-content: center; flex: none; }
+.sl .sub { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+.hsec { display: flex; align-items: center; padding: 2px 2px 0; color: var(--gold); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 8px; }
+.tile { min-height: 104px; padding: 8px 10px; background: var(--dark); display: flex; flex-direction: column; gap: 4px; text-align: left; color: var(--text);
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); }
+button.tile { cursor: pointer; }
+button.tile:hover { background: #46513e; }
+.tile .th { display: flex; align-items: center; gap: 6px; min-height: 28px; }
+.tile .tt { font-size: 12.5px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.tile .td { font-size: 12px; color: var(--dim); margin-top: auto; }
+.tile.dark { background: #2a3024; color: #5d6a53; align-items: center; justify-content: center; text-align: center; }
+.mine { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mg { display: flex; align-items: center; gap: 10px; padding: 6px 10px; background: var(--dark);
+    border: 1px solid; border-color: var(--light) var(--darker) var(--darker) var(--light); }
+.mg .ic { width: 36px; display: flex; justify-content: center; flex: none; }
+.mg .nm2 { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
+.mg .nm2 span { display: block; font-weight: 400; font-size: 12px; color: var(--dim); }
+
+@media (max-width: 600px) {
+    .win { height: 100dvh; }
+    .o { display: none !important; }
+    .banner { height: 56px; }
+    .mark .fallback { font-size: 32px; }
+    .tag { display: none; }
+    .tabs { padding: 4px 4px 0; gap: 1px; overflow: hidden; }
+    .tab { padding: 4px 7px 4px; font-size: 12.5px; letter-spacing: 0; }
+    .tab.on { padding-bottom: 6px; }
+    .menu span { padding: 3px 7px 0; }
+    .heading span { display: none; }
+    .cols, .row { grid-template-columns: var(--colsm); }
+    .nm .ic { width: 30px; }
+    .tool { height: 66px; padding: 3px 2px; }
+    .ti canvas { width: 34px !important; height: 34px !important; }
+    .ti { gap: 1px; }
+    .ti { width: 20%; }
+    .detail { height: 60px; }
+    .feat { grid-template-columns: 1fr; }
+    .hero { height: 204px; }
+    .hero .txt { width: 60%; padding: 12px 8px 12px 12px; }
+    .btn.big { padding: 8px 18px 9px; }
+    .hero .hd .plain { font-size: 24px; }
+    .hero .line { font-size: 13px; }
+    .side { flex-direction: row; gap: 4px; }
+    .sl { justify-content: center; padding: 8px 4px; min-height: 48px; }
+    .sl .nm3 { display: none; }
+    .sl .ic { width: auto; }
+    .mine { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .dlg input, .dlg textarea, .dlg select { font-size: 16px; }   /* under 16px iOS zooms the page on focus */
+}
+
+</style>
+</head>
+<body>
+<div class="win" id="win">
+  <div class="app" id="app">
+    <div class="title">
+        <span id="tIcon" aria-hidden="true"></span><span>Brand-On</span><span class="grow"></span>
+        <span class="who" id="who" hidden></span>
+        <button class="tbtn" id="bSign" type="button">Sign in</button>
+        <span class="wbox" aria-hidden="true" id="bMin"></span><span class="wbox" aria-hidden="true" id="bClose"></span>
+    </div>
+    <div class="menu" aria-hidden="true"><span><u>F</u>ile</span><span><u>V</u>iew</span><span><u>G</u>ames</span><span><u>H</u>elp</span></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+    <div class="banner" id="banner"><canvas class="bond" id="bond" aria-hidden="true"></canvas><h1 class="mark" id="mark"><span class="fallback">BRAND-ON</span></h1><div class="tag">Paul Brinnel's games, in one place.</div></div>
+    <div class="page" id="panel" role="tabpanel">
+        <div class="home" id="home"></div>
+        <div class="heading std"><h2><b id="hTitle"></b></h2><span id="hSub"></span></div>
+        <div class="cols std" id="cols"></div>
+        <div class="wrap std">
+            <div class="list" id="list" tabindex="0" role="listbox" aria-label="List"></div>
+            <div class="sbar" aria-hidden="true"><div class="arr" id="sUp"></div><div class="trk" id="sTrk"><div class="thumb" id="sThumb"></div></div><div class="arr" id="sDn"></div></div>
+        </div>
+        <div class="detail std" id="detail"></div>
+        <div class="btns std"><button class="btn" id="bLeft" type="button"></button><button class="btn" id="bRight" type="button"></button></div>
+    </div>
+    <div class="tool" id="tool"></div>
+  </div>
+</div>
+<div class="sr" id="sr" role="status" aria-live="polite"></div>
+
+<!-- BrandonScript v3: the wordmark and section labels, drawn from the two photos.
+     Inlined so this page stays one file; if it fails, plain text stays. -->
+<script>
+'use strict';
+// BrandonScript v3: a classical serif typeface made of nothing but the two
+// photographs. Every stroke is a chain of WHOLE figures: his lying body
+// (paddle.webp, levelled, head to boots, nothing cropped) turned head-up along
+// the stroke and sized to its thickness, so a stem is a stack of standing
+// Brandons, each one with his head, torso, knee and boot, and a hairline is a
+// row of tiny ones. Each figure is toned from the photo itself (the shirt,
+// jeans and boots stay legible, the ink only unifies the letter), a share of
+// them are the raw photograph, and a dark outline round each keeps neighbours
+// apart. Dots and full stops are his head (ball.webp). No other shape is
+// drawn: the glyph definitions below are only paths that say where the figures
+// go. v2 (cropped blocks) is kept beside this as brandonscript-v2.js; set
+// whole: 0 to get its look back inside this file.
+//
+// Inlined from the lab copy in .claude/brandonscript/. Plain global `BrandonScript`; it wants the two images
+// at the paths given to load(). Nothing here reads an engine const.
+(function (G) {
+    // ---- the two pieces ------------------------------------------------------
+    // the same measurements engine.js uses to level the body (SHAPE, LEVEL)
+    const SHAPE = { SW: 800, SH: 602, RW: 1000, RH: 948, bx: 36, by: 382, bw: 896, bh: 316 };
+    const LEVEL = 34 * Math.PI / 180;
+    const BODY_ASPECT = SHAPE.bw / SHAPE.bh;
+    let headImg = null, bodyMips = null, headMips = null;
+
+    // a chain of half-size copies of the silhouette (alpha only), so a piece
+    // drawn tiny comes from a copy near its size rather than a 20x squash
+    function mipChain(draw, w0, h0) {
+        const out = [];
+        let w = w0, h = h0, c = document.createElement('canvas');
+        c.width = w; c.height = h; draw(c.getContext('2d'), w, h); out.push(c);
+        while (h > 6) {
+            const n = document.createElement('canvas');
+            n.width = Math.max(2, Math.round(w / 2)); n.height = Math.max(2, Math.round(h / 2));
+            const g = n.getContext('2d'); g.imageSmoothingQuality = 'high';
+            g.drawImage(c, 0, 0, n.width, n.height);
+            out.push(n); c = n; w = n.width; h = n.height;
+        }
+        return out;
+    }
+    function buildMips(bodyImg, hImg) {
+        const bh = 240, bw = Math.round(bh * BODY_ASPECT);
+        bodyMips = mipChain((g, w, h) => {
+            g.scale(w / SHAPE.bw, h / SHAPE.bh);
+            g.translate(-SHAPE.bx, -SHAPE.by);
+            g.translate(SHAPE.RW / 2, SHAPE.RH / 2);
+            g.rotate(LEVEL);
+            g.drawImage(bodyImg, -SHAPE.SW / 2, -SHAPE.SH / 2, SHAPE.SW, SHAPE.SH);
+        }, bw, bh);
+        const hh = 240, hw = Math.round(hh * hImg.naturalWidth / hImg.naturalHeight);
+        headMips = mipChain((g, w, h) => g.drawImage(hImg, 0, 0, w, h), hw, hh);
+    }
+    function mipFor(mips, h) {
+        let best = mips[0];
+        for (const m of mips) { if (m.height >= h) best = m; else break; }
+        return best;
+    }
+
+    // a tinted piece cached by ink, size (to the nearest quarter step of 1.19x) and crop
+    const cache = new Map();
+    // crop is the part of the body's length that shows, [a, b] in 0..1 from the
+    // boots to the head: the torso and thighs make the cleanest block
+    // photo: true draws the raw photograph; mix (0..1) lays that much photo detail
+    // over the flat tint (overlay, so the tint keeps its brightness)
+    function piece(kind, ink, h, crop, photo, mix, rnd) {
+        mix = Math.round((mix || 0) * 10) / 10; rnd = rnd || 0;
+        const q = Math.max(1, Math.round(Math.log(Math.max(1, h)) / Math.log(1.19)));
+        const k = kind + ink + q + (crop ? crop[0] + '_' + crop[1] : '') + (photo ? 'p' : '') + mix + 'r' + rnd;
+        if (cache.has(k)) return cache.get(k);
+        const hq = Math.pow(1.19, q) * 1.0;
+        const mips = kind === 'b' ? bodyMips : headMips;
+        const src = mipFor(mips, hq);
+        const sx = crop ? crop[0] * src.width : 0, sw = crop ? (crop[1] - crop[0]) * src.width : src.width;
+        const aspect = sw / src.height;
+        const c = document.createElement('canvas');
+        c.height = Math.max(2, Math.ceil(hq)); c.width = Math.max(2, Math.ceil(hq * aspect));
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        g.drawImage(src, sx, 0, sw, src.height, 0, 0, c.width, c.height);
+        if (!photo) {
+            g.globalCompositeOperation = 'source-in'; g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height);
+            if (mix > 0) {
+                g.globalCompositeOperation = 'overlay'; g.globalAlpha = Math.min(1, mix * 1.6);
+                g.drawImage(src, sx, 0, sw, src.height, 0, 0, c.width, c.height);
+                g.globalCompositeOperation = 'destination-in'; g.globalAlpha = 1;
+                g.drawImage(src, sx, 0, sw, src.height, 0, 0, c.width, c.height);
+            }
+        }
+        if (rnd > 0 && kind === 'b') {
+            // carve the cut ends round, so a piece is a pebble and not a block
+            const r = Math.min(c.height, c.width) / 2 * rnd * 1.6;
+            g.globalCompositeOperation = 'destination-in'; g.fillStyle = '#000'; g.beginPath();
+            g.roundRect(0, 0, c.width, c.height, r); g.fill();
+        }
+        c.aspect = aspect;
+        cache.set(k, c);
+        return c;
+    }
+    const aspectOf = crop => (crop ? crop[1] - crop[0] : 1) * BODY_ASPECT;
+
+    // ---- the proportions (em) ------------------------------------------------
+    const CAP = .72, XH = .45, ASC = .76, DESC = .22;
+
+    // ---- glyph helpers -------------------------------------------------------
+    // x right, y down, baseline 0. A(): an elliptical arc, degrees, 0 = right,
+    // 90 = down, a decreasing angle runs counter-clockwise.
+    function A(cx, cy, rx, ry, a0, a1) {
+        const n = Math.max(2, Math.ceil(Math.abs(a1 - a0) / 9)), p = [];
+        for (let i = 0; i <= n; i++) {
+            const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180;
+            p.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
+        }
+        return p;
+    }
+    function chaikin(pts, n) {
+        for (let k = 0; k < n; k++) {
+            if (pts.length < 3) return pts;
+            const o = [pts[0]];
+            for (let i = 0; i < pts.length - 1; i++) {
+                const a = pts[i], b = pts[i + 1];
+                o.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25], [a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]);
+            }
+            o.push(pts[pts.length - 1]);
+            pts = o;
+        }
+        return pts;
+    }
+    // stroke modes: 0 = hairline, 1 = full stem, in between = that fraction of
+    // the way from one to the other, 'a' = by direction (the tilted-pen model)
+    const stroke = (p, m, sm) => ({ p: sm ? chaikin(p, sm) : p, m: m === undefined ? 'a' : m });
+
+    const GL = {};
+    function def(chars, fn) { for (const ch of chars) GL[ch] = fn; }
+
+    // everything a glyph function needs, from the knobs
+    function metrics(o, sc) {
+        const k = sc || 1;
+        const t = o.weight * (sc ? .86 : 1), h = Math.max(.012, t * o.contrast * (sc ? 1.08 : 1)), S = o.serif * k;
+        return { t, h, S, e: t / 2 + S, half: t / 2, C: sc ? o.scHeight : CAP, X: XH, A: ASC, D: DESC,
+                 hh: h + (t - h) * .2, k, o, bracket: o.bracket };
+    }
+
+    // ---- the letters ---------------------------------------------------------
+    // serif: a hairline lying along the end of a stem. kind: b both sides,
+    // l left only (the flag), r right only, s short both
+    function ser(m, x, y, kind, top) {
+        const e = m.e, hf = m.half;
+        const a = kind === 'l' ? x - e : kind === 'r' ? x - hf - m.S * .15 : kind === 's' ? x - hf - m.S * .55 : x - e;
+        const b = kind === 'r' ? x + e : kind === 'l' ? x + hf + m.S * .15 : kind === 's' ? x + hf + m.S * .55 : x + e;
+        const yy = top ? y + m.h * .5 : y - m.h * .5;
+        const r = stroke([[a, yy], [b, yy]], 0); r.sf = true; return r;
+    }
+    // a stem with its serifs
+    function V(m, x, y0, y1, top, bot, mode) {
+        const it = [stroke([[x, y0], [x, y1]], mode === undefined ? 1 : mode)];
+        if (top) it.push(ser(m, x, y0, top, true));
+        if (bot) it.push(ser(m, x, y1, bot, false));
+        return it;
+    }
+    const L = (m, x0, x1, y, mode) => stroke([[x0, y], [x1, y]], mode === undefined ? 0 : mode);
+    // a beak: a short medium-weight vertical stub at the end of an arm
+    const beak = (m, x, y, len, mode) => stroke([[x, y], [x, y + len]], mode === undefined ? .55 : mode);
+    function oval(m, cx, cy, ow, oh, a0, a1) {
+        const rx = ow / 2 - m.t / 2, ry = oh / 2 - m.hh / 2;
+        return stroke(A(cx, cy, rx, ry, a0 === undefined ? -90 : a0, a1 === undefined ? 270 : a1), 'a');
+    }
+    // lowercase round letters share these
+    function bowlR(m, cx, rx) { return stroke(A(cx, -m.X / 2, rx, m.X / 2 - m.hh / 2 + .006, -112, 112), 'a'); }
+    function bowlL(m, cx, rx) { return stroke(A(cx, -m.X / 2, rx, m.X / 2 - m.hh / 2 + .006, -68, -292), 'a'); }
+    // an S spine in a unit box (x 0..1 left to right, y 0..1 top to bottom)
+    function spine(x0, y0, w, hgt) {
+        const u = [[.97, .22], [.9, .07], [.7, 0], [.42, 0], [.14, .08], [.04, .24], [.12, .39], [.36, .5], [.7, .6], [.93, .72], [.96, .88], [.8, .98], [.52, 1], [.24, .97], [.07, .86], [.03, .74]];
+        return chaikin(u.map(p => [x0 + p[0] * w, y0 + p[1] * hgt]), 2);
+    }
+
+    // ---- lower case ----
+    const SPN = .30;                                           // centre to centre of n's stems
+    def('n', m => { const s = SPN, X = m.X;
+        return { l: 's', r: 's', it: [].concat(V(m, 0, -X, 0, 'l', 'b'), V(m, s, -.27, 0, null, 'b'),
+            [stroke(A(s / 2, -.27, s / 2, X - .27 - m.hh / 2, 192, 360), 'a')]) }; });
+    def('h', m => { const s = SPN, X = m.X;
+        return { l: 's', r: 's', it: [].concat(V(m, 0, -m.A, 0, 'l', 'b'), V(m, s, -.27, 0, null, 'b'),
+            [stroke(A(s / 2, -.27, s / 2, X - .27 - m.hh / 2, 192, 360), 'a')]) }; });
+    def('m', m => { const s = SPN * .96, X = m.X;
+        return { l: 's', r: 's', it: [].concat(V(m, 0, -X, 0, 'l', 'b'), V(m, s, -.27, 0, null, 'b'), V(m, 2 * s, -.27, 0, null, 'b'),
+            [stroke(A(s / 2, -.27, s / 2, X - .27 - m.hh / 2, 192, 360), 'a'), stroke(A(s * 1.5, -.27, s / 2, X - .27 - m.hh / 2, 192, 360), 'a')]) }; });
+    def('u', m => { const s = SPN, X = m.X;
+        return { l: 's', r: 's', it: [].concat(V(m, 0, -X, -.19, 'l', null), V(m, s, -X, 0, 'l', 'r'),
+            [stroke(A(s / 2, -.19, s / 2, .19 - m.hh / 2 + .006, 180, 0), 'a')]) }; });
+    def('i', m => ({ l: 's', r: 's', it: V(m, 0, -m.X, 0, 'l', 'b'), hd: [[.003, -m.X - .125, 1]] }));
+    def('l', m => ({ l: 's', r: 's', it: V(m, 0, -m.A, 0, 'l', 'b') }));
+    def('j', m => ({ fh: [[-.12 + .12 * Math.cos(160 * Math.PI / 180), .06 + .15 * Math.sin(160 * Math.PI / 180), .72]], l: 'd', r: 's', it: [].concat(V(m, 0, -m.X, .06, 'l', null),
+        [stroke(A(-.12, .06, .12, .15, 0, 160), 'a')]), hd: [[.003, -m.X - .125, 1]] }));
+    def('o', m => ({ l: 'r', r: 'r', it: [oval(m, 0, -m.X / 2, .44, m.X + .016)] }));
+    def('c', m => { const ow = .40, rx = ow / 2 - m.t / 2, ex = rx * Math.cos(40 * Math.PI / 180);
+        return { fh: [[(.2 - m.t / 2) * Math.cos(40 * Math.PI / 180), -m.X / 2 - (m.X / 2 - m.hh / 2) * Math.sin(40 * Math.PI / 180) + .02, .72]], l: 'r', r: 'd', it: [oval(m, 0, -m.X / 2, ow, m.X + .016, -40, -322), beak(m, ex, -m.X / 2 - (m.X / 2 - m.hh / 2) * Math.sin(40 * Math.PI / 180), .08)] }; });
+    def('e', m => { const ow = .42, rx = ow / 2 - m.t / 2;
+        return { l: 'r', r: 'd', it: [oval(m, 0, -m.X / 2, ow, m.X + .016, -4, -322), L(m, -rx, rx * .995, -m.X / 2 - .012, 0)] }; });
+    def('b', m => ({ l: 's', r: 'r', it: [].concat(V(m, 0, -m.A, 0, 'l', 'b'), [bowlR(m, .085, .185)]) }));
+    def('p', m => ({ l: 's', r: 'r', it: [].concat(V(m, 0, -m.X, m.D, 'l', 'b'), [bowlR(m, .085, .185)]) }));
+    def('d', m => ({ l: 'r', r: 's', it: [].concat(V(m, 0, -m.A, 0, 'l', 'r'), [bowlL(m, -.085, .185)]) }));
+    def('q', m => ({ l: 'r', r: 's', it: [].concat(V(m, 0, -m.X, m.D, 'l', 'b'), [bowlL(m, -.085, .185)]) }));
+    def('a', m => { const X = m.X, xs = .30;
+        return { l: 'r', r: 's', it: [].concat(V(m, xs, -.29, 0, null, 'r'),
+            [stroke(A(.14, -.29, .16, X - .29 - m.hh / 2, 200, 360), 'a'), beak(m, .14 + .16 * Math.cos(200 * Math.PI / 180), -.29 + (X - .29 - m.hh / 2) * Math.sin(200 * Math.PI / 180), .07),
+             stroke(A(.155, -.113, .145, .113, -30, -330), 'a')]) }; });
+    def('g', m => { const xs = .30, X = m.X;
+        return { fh: [[.17 + .13 * Math.cos(162 * Math.PI / 180), .06 + .15 * Math.sin(162 * Math.PI / 180), .72]], l: 'r', r: 's', it: [].concat(V(m, xs, -X, .06, 'l', null),
+            [stroke(A(.155, -X / 2, .145, X / 2 - m.hh / 2 + .006, -30, -330), 'a'), stroke(A(xs - .13, .06, .13, .15, 0, 162), 'a')]) }; });
+    def('f', m => ({ fh: [[.115 + .115 * Math.cos(318 * Math.PI / 180), -.6 + (.14 - m.hh / 2 + .004) * Math.sin(318 * Math.PI / 180), .72]], l: 'd', r: 'd', it: [].concat(V(m, 0, -.6, 0, null, 'b'),
+        [stroke(A(.115, -.6, .115, .14 - m.hh / 2 + .004, 180, 318), 'a'), L(m, -.13, .21, -m.X, 0)]), hd: [] }));
+    def('k', m => { const X = m.X, xs = .0, ax = .30;
+        return { l: 's', r: 'd', it: [].concat(V(m, xs, -m.A, 0, 'l', 'b'),
+            [stroke([[xs + .03, -.14], [ax, -X + .01]], .1), stroke([[xs + .12, -.25], [ax + .02, 0]], 1),
+             ser(m, ax, -X, 'b', true), ser(m, ax + .02, 0, 'b', false)]) }; });
+    def('r', m => { const X = m.X; const ex = .15 + .15 * Math.cos(285 * Math.PI / 180), ey = -.27 + (X - .27 - m.hh / 2) * Math.sin(285 * Math.PI / 180);
+        return { fh: [[.15 + .15 * Math.cos(285 * Math.PI / 180), -.27 + (m.X - .27 - m.hh / 2) * Math.sin(285 * Math.PI / 180) + .02, .72]], l: 's', r: 'd', it: [].concat(V(m, 0, -X, 0, 'l', 'b'),
+            [stroke(A(.15, -.27, .15, X - .27 - m.hh / 2, 192, 285), 'a'), beak(m, ex, ey, .08)]) }; });
+    def('s', m => { const X = m.X; const pts = spine(0, -X - .004, .31, X + .008);
+        return { l: 'd', r: 'd', it: [stroke(pts, 'a')] }; });
+    def('t', m => ({ fh: [[.11 + .11 * Math.cos(40 * Math.PI / 180), -.12 + .13 * Math.sin(40 * Math.PI / 180) - .02, .72]], l: 'd', r: 'd', it: [].concat(V(m, 0, -.6, -.12, null, null),
+        [stroke(A(.11, -.12, .11, .13, 180, 40), 'a'), L(m, -.13, .19, -m.X, 0)]) }));
+    def('v', m => { const w = .46, X = m.X;
+        return { l: 'd', r: 'd', it: [stroke([[0, -X], [w / 2, 0]], 1), stroke([[w / 2, 0], [w, -X]], 0), ser(m, 0, -X, 'b', true), ser(m, w, -X, 'b', true)] }; });
+    def('w', m => { const w = .74, X = m.X;
+        return { l: 'd', r: 'd', it: [stroke([[0, -X], [w * .26, 0]], 1), stroke([[w * .26, 0], [w * .5, -X]], 0), stroke([[w * .5, -X], [w * .74, 0]], 1),
+            stroke([[w * .74, 0], [w, -X]], 0), ser(m, 0, -X, 'b', true), ser(m, w * .5, -X, 's', true), ser(m, w, -X, 'b', true)] }; });
+    def('x', m => { const w = .44, X = m.X;
+        return { l: 'd', r: 'd', it: [stroke([[0, -X], [w, 0]], 1), stroke([[w, -X], [0, 0]], 0), ser(m, 0, -X, 'b', true), ser(m, w, -X, 'b', true), ser(m, 0, 0, 'b', false), ser(m, w, 0, 'b', false)] }; });
+    def('y', m => { const X = m.X;
+        return { fh: [[.0 + .1 * Math.cos(100 * Math.PI / 180) , .17 + .06 * Math.sin(100 * Math.PI / 180) + .03, .72]], l: 'd', r: 'd', it: [stroke([[0, -X], [.22, -.03]], 1), stroke([[.44, -X], [.2, .0], [.1, .17]], 0), stroke(A(.0, .17, .1, .06, 0, 100), .5),
+            ser(m, 0, -X, 'b', true), ser(m, .44, -X, 'b', true)], hd: [] }; });
+    def('z', m => { const w = .38, X = m.X;
+        return { l: 'd', r: 'd', it: [L(m, 0, w, -X + m.h / 2, 0), stroke([[w - .03, -X], [.03, 0]], .85), L(m, 0, w, -m.h / 2, 0),
+            beak(m, 0, -X + m.h, .07, .5), beak(m, w, -.07 - m.h, .07, .5)] }; });
+
+    // ---- capitals (all in terms of m.C so small caps reuse them) ----
+    const SD = .62;                                            // default stem distance, in cap heights
+    def('A', m => { const C = m.C, e = m.e, W = .86 * C + 2 * e, xm = W / 2, xL = e, xR = W - e;
+        const f = .3, yb = -.3 * C;
+        return { l: 'd', r: 'd', it: [stroke([[xL, 0], [xm - .01, -C]], .12), stroke([[xm + .01, -C], [xR, 0]], 1),
+            L(m, xL + (xm - xL) * .3, xR - (xR - xm) * .3, yb, 0),
+            ser(m, xL, 0, 'b', false), ser(m, xR, 0, 'b', false), ser(m, xm - .03, -C, 'l', true)] }; });
+    def('B', m => { const C = m.C, e = m.e, xl = e, ym = -.53 * C, hh = m.hh;
+        const ru = (ym + (-C)) / 2, rl = (0 + ym) / 2, ryu = (ym + C) / 2 - hh / 2, ryl = (-ym) / 2 - hh / 2;
+        const cxu = xl + .43 * C - .04, cxl = xl + .47 * C - .04;
+        return { l: 's', r: 'r', it: [].concat(V(m, xl, -C, 0, 'l', 'l'),
+            [L(m, xl, cxu, -C + m.h / 2), L(m, xl, cxl, ym), L(m, xl, cxl, -m.h / 2),
+             stroke(A(cxu, ru, .21 * C, ryu, -90, 90), 'a'), stroke(A(cxl, rl, .245 * C, ryl, -90, 90), 'a')]) }; });
+    def('C', m => { const C = m.C, ow = .94 * C, a = 38 * Math.PI / 180, rx = ow / 2 - m.t / 2, ry = (C + .02) / 2 - m.hh / 2;
+        return { fh: [[(.47 * m.C - m.t / 2) * Math.cos(38 * Math.PI / 180), -m.C / 2 - ((m.C + .02) / 2 - m.hh / 2) * Math.sin(38 * Math.PI / 180) + .03, .8]], l: 'r', r: 'd', it: [oval(m, 0, -C / 2, ow, C + .02, -38, -322),
+            beak(m, rx * Math.cos(a), -C / 2 - ry * Math.sin(a), .1, .6), beak(m, rx * Math.cos(a), -C / 2 + ry * Math.sin(a) - .05, .05, .4)] }; });
+    def('D', m => { const C = m.C, e = m.e, xl = e, cx = xl + .17 * C;
+        return { l: 's', r: 'r', it: [].concat(V(m, xl, -C, 0, 'l', 'l'),
+            [L(m, xl, cx, -C + m.h / 2), L(m, xl, cx, -m.h / 2), stroke(A(cx, -C / 2, .47 * C - m.t / 2, C / 2 - m.hh / 2, -90, 90), 'a')]) }; });
+    def('E', m => { const C = m.C, e = m.e, xl = e, xe = xl + .5 * C, xm = xl + .42 * C, ym = -.52 * C;
+        return { l: 's', r: 'd', it: [].concat(V(m, xl, -C, 0, 'l', 'l'),
+            [L(m, xl, xe, -C + m.h / 2), L(m, xl, xm, ym), L(m, xl, xe, -m.h / 2),
+             beak(m, xe, -C + m.h, .1), beak(m, xe, -.1 - m.h, .1), stroke([[xm, ym - .05], [xm, ym + .05]], .4)]) }; });
+    def('F', m => { const C = m.C, e = m.e, xl = e, xe = xl + .5 * C, xm = xl + .42 * C, ym = -.52 * C;
+        return { l: 's', r: 'd', it: [].concat(V(m, xl, -C, 0, 'l', 'b'),
+            [L(m, xl, xe, -C + m.h / 2), L(m, xl, xm, ym), beak(m, xe, -C + m.h, .1), stroke([[xm, ym - .05], [xm, ym + .05]], .4)]) }; });
+    def('G', m => { const C = m.C, ow = .96 * C, rx = ow / 2 - m.t / 2, ry = (C + .02) / 2 - m.hh / 2, xs = rx * .88;
+        const a = 40 * Math.PI / 180, ye = -C / 2 + ry * Math.sin(a);
+        return { l: 'r', r: 's', it: [oval(m, 0, -C / 2, ow, C + .02, -38, -320), beak(m, rx * Math.cos(38 * Math.PI / 180), -C / 2 - ry * Math.sin(38 * Math.PI / 180), .1, .6),
+            stroke([[xs, -.5 * C], [xs, ye - .01]], 1), L(m, .0, xs, -.5 * C, 0)] }; });
+    def('H', m => { const C = m.C, e = m.e, xl = e, xr = xl + SD * C;
+        return { l: 's', r: 's', it: [].concat(V(m, xl, -C, 0, 'b', 'b'), V(m, xr, -C, 0, 'b', 'b'), [L(m, xl, xr, -.52 * C)]) }; });
+    def('I', m => ({ l: 's', r: 's', it: V(m, 0, -m.C, 0, 'b', 'b') }));
+    def('J', m => { const C = m.C, r = .15;
+        return { fh: [[-.15 + .15 * Math.cos(150 * Math.PI / 180), -.12 + .15 * Math.sin(150 * Math.PI / 180), .75]], l: 'd', r: 's', it: [].concat(V(m, 0, -C, -.12, 'b', null),
+            [stroke(A(-r, -.12, r, .15, 0, 150), 'a'), beak(m, -r + r * Math.cos(150 * Math.PI / 180), -.12 + .15 * Math.sin(150 * Math.PI / 180) - .1, .06, .5)]) }; });
+    def('K', m => { const C = m.C, e = m.e, xl = e, xR = xl + .62 * C, ax = xl + m.half * .3, f = .42;
+        const px = ax + f * (xR - ax), py = -.3 * C + f * (-.7 * C);
+        return { l: 's', r: 'd', it: [].concat(V(m, xl, -C, 0, 'b', 'b'),
+            [stroke([[ax, -.3 * C], [xR, -C]], .1), stroke([[px - .0, py + .0], [xR + .02, 0]], 1), ser(m, xR, -C, 'b', true), ser(m, xR + .02, 0, 'b', false)]) }; });
+    def('L', m => { const C = m.C, e = m.e, xl = e, xe = xl + .52 * C;
+        return { l: 's', r: 'd', it: [].concat(V(m, xl, -C, 0, 'b', 'l'), [L(m, xl, xe, -m.h / 2), beak(m, xe, -.1 - m.h, .1)]) }; });
+    def('M', m => { const C = m.C, e = m.e, xl = e, xr = xl + .92 * C, xm = (xl + xr) / 2;
+        return { l: 's', r: 's', it: [stroke([[xl, -C], [xl, 0]], .3), stroke([[xl, -C], [xm - .01, -m.h]], 1), stroke([[xm + .01, -m.h], [xr, -C]], .08), stroke([[xr, -C], [xr, 0]], 1),
+            ser(m, xl, -C, 'b', true), ser(m, xl, 0, 'b', false), ser(m, xr, -C, 'b', true), ser(m, xr, 0, 'b', false)] }; });
+    def('N', m => { const C = m.C, e = m.e, xl = e, xr = xl + .72 * C;
+        return { l: 's', r: 's', it: [stroke([[xl, -C], [xl, 0]], .35), stroke([[xl, -C], [xr, 0]], 1), stroke([[xr, -C], [xr, 0]], .35),
+            ser(m, xl, -C, 'b', true), ser(m, xl, 0, 'b', false), ser(m, xr, -C, 'b', true), ser(m, xr, 0, 'b', false)] }; });
+    def('O', m => ({ l: 'r', r: 'r', it: [oval(m, 0, -m.C / 2, .98 * m.C, m.C + .02)] }));
+    def('P', m => { const C = m.C, e = m.e, xl = e, ym = -.42 * C, cx = xl + .45 * C - .04;
+        return { l: 's', r: 'r', it: [].concat(V(m, xl, -C, 0, 'l', 'b'),
+            [L(m, xl, cx, -C + m.h / 2), L(m, xl, cx, ym), stroke(A(cx, (ym - C) / 2, .26 * C, (C + ym) / 2 - m.hh / 2, -90, 90), 'a')]) }; });
+    def('Q', m => { const C = m.C, W = .98 * C;
+        return { l: 'r', r: 'r', it: [oval(m, 0, -C / 2, W, C + .02), stroke([[.05 * C, -.16 * C], [.28 * C, .02], [.52 * C, .09]], .55, 1)] }; });
+    def('R', m => { const C = m.C, e = m.e, xl = e, ym = -.43 * C, cx = xl + .45 * C - .04, xR = xl + .6 * C;
+        return { l: 's', r: 'd', it: [].concat(V(m, xl, -C, 0, 'l', 'b'),
+            [L(m, xl, cx, -C + m.h / 2), L(m, xl, cx, ym), stroke(A(cx, (ym - C) / 2, .26 * C, (C + ym) / 2 - m.hh / 2, -90, 90), 'a'),
+             stroke([[cx - .04, ym], [xR, 0]], 1), ser(m, xR, 0, 'b', false)]) }; });
+    def('S', m => { const C = m.C, pts = spine(0, -C - .004, .5 * C, C + .008);
+        return { l: 'd', r: 'd', it: [stroke(pts, 'a')] }; });
+    def('T', m => { const C = m.C, w = .74 * C + .06;
+        return { l: 'd', r: 'd', it: [].concat(V(m, w / 2, -C, 0, null, 'b'),
+            [L(m, 0, w, -C + m.h / 2), beak(m, 0, -C + m.h, .1), beak(m, w, -C + m.h, .1)]) }; });
+    def('U', m => { const C = m.C, e = m.e, xl = e, xr = xl + .66 * C, cx = (xl + xr) / 2, ry = .36 * C;
+        return { l: 's', r: 's', it: [].concat(V(m, xl, -C, -ry, 'b', null), V(m, xr, -C, -ry, 'b', null).slice(0, 1).map(s => stroke(s.p, .35)), [ser(m, xr, -C, 'b', true)],
+            [stroke(A(cx, -ry, (xr - xl) / 2, ry - m.hh / 2 + .006, 180, 0), 'a')]) }; });
+    def('V', m => { const C = m.C, e = m.e, W = .9 * C + 2 * e;
+        return { l: 'd', r: 'd', it: [stroke([[e, -C], [W / 2, -m.h * .3]], 1), stroke([[W / 2, -m.h * .3], [W - e, -C]], 0), ser(m, e, -C, 'b', true), ser(m, W - e, -C, 'b', true)] }; });
+    def('W', m => { const C = m.C, e = m.e, W = 1.3 * C + 2 * e, xL = e, xR = W - e, s = xR - xL;
+        return { l: 'd', r: 'd', it: [stroke([[xL, -C], [xL + s * .27, 0]], 1), stroke([[xL + s * .27, 0], [xL + s * .5, -C]], 0),
+            stroke([[xL + s * .5, -C], [xL + s * .73, 0]], 1), stroke([[xL + s * .73, 0], [xR, -C]], 0),
+            ser(m, xL, -C, 'b', true), ser(m, xL + s * .5, -C, 'l', true), ser(m, xR, -C, 'b', true)] }; });
+    def('X', m => { const C = m.C, e = m.e, W = .86 * C + 2 * e, xL = e, xR = W - e;
+        return { l: 'd', r: 'd', it: [stroke([[xL, -C], [xR, 0]], 1), stroke([[xR, -C], [xL, 0]], 0),
+            ser(m, xL, -C, 'b', true), ser(m, xR, -C, 'b', true), ser(m, xL, 0, 'b', false), ser(m, xR, 0, 'b', false)] }; });
+    def('Y', m => { const C = m.C, e = m.e, W = .86 * C + 2 * e, xL = e, xR = W - e, xm = W / 2, yj = -.45 * C;
+        return { l: 'd', r: 'd', it: [].concat(V(m, xm, yj, 0, null, 'b'),
+            [stroke([[xL, -C], [xm, yj]], 1), stroke([[xm, yj], [xR, -C]], 0), ser(m, xL, -C, 'b', true), ser(m, xR, -C, 'b', true)]) }; });
+    def('Z', m => { const C = m.C, w = .66 * C;
+        return { l: 'd', r: 'd', it: [L(m, 0, w, -C + m.h / 2), stroke([[w - .03, -C], [.03, 0]], .9), L(m, 0, w, -m.h / 2),
+            beak(m, 0, -C + m.h, .1), beak(m, w, -.1 - m.h, .1)] }; });
+
+    // ---- figures (lining, cap height) ----
+    const FH = CAP * .98;
+    def('0', m => ({ l: 'r', r: 'r', it: [oval(m, 0, -FH / 2, .46, FH + .02)] }));
+    def('1', m => ({ l: 'd', r: 's', it: [].concat(V(m, .2, -FH, 0, null, 'b'), [stroke([[.02, -FH * .84], [.2, -FH + .005]], .1)]) }));
+    def('2', m => { const x = .22;
+        return { l: 'd', r: 'd', it: [stroke(A(x, -FH + .185, .19, .175, 196, 392), 'a'), stroke([[x + .18, -FH + .26], [.03, -m.h]], .8), L(m, .02, .46, -m.h / 2, .3)] }; });
+    def('3', m => { const r1 = .165, r2 = .2;
+        return { l: 'd', r: 'd', it: [stroke(A(.2, -FH + r1 + m.hh / 2, .18, r1, 200, 450), 'a'), stroke(A(.21, -r2 - m.hh / 2 + .005, .21, r2, 270, 520), 'a')] }; });
+    def('4', m => ({ l: 'd', r: 's', it: [].concat(V(m, .34, -FH, 0, null, 'b'), [stroke([[.34, -FH], [0, -.21]], .75), L(m, 0, .48, -.21, 0)]) }));
+    def('5', m => ({ l: 'd', r: 'd', it: [L(m, .06, .4, -FH + m.h / 2, 0), stroke([[.07, -FH + .01], [.04, -.34]], 1), stroke(A(.2, -.2, .21, .2, -128, 160), 'a')] }));
+    def('6', m => ({ l: 'r', r: 'r', it: [oval(m, 0, -.21, .44, .43), stroke([[-.18, -.2], [-.15, -.45], [.0, -.66], [.16, -FH + .0]], 'a', 2)] }));
+    def('7', m => ({ l: 'd', r: 'd', it: [L(m, 0, .46, -FH + m.h / 2, 0), stroke([[.44, -FH], [.12, 0]], .85), beak(m, 0, -FH + m.h, .09)] }));
+    def('8', m => ({ l: 'r', r: 'r', it: [oval(m, 0, -FH + .17, .36, .35), oval(m, 0, -.22, .44, .44)] }));
+    def('9', m => ({ l: 'r', r: 'r', it: [oval(m, 0, -FH + .21, .44, .43), stroke([[.18, -FH + .22], [.15, -.2], [.0, -.04], [-.16, -.0]], 'a', 2)] }));
+
+    // ---- marks ----
+    const DOT = 1;
+    def('.', m => ({ l: 's', r: 's', it: [], hd: [[0, -.055, DOT]] }));
+    def(',', m => ({ l: 's', r: 's', it: [stroke([[.0, -.02], [-.01, .06], [-.07, .13]], .55, 1)], hd: [[0, -.055, DOT]] }));
+    def(':', m => ({ l: 's', r: 's', it: [], hd: [[0, -.055, DOT], [0, -m.X + .06, DOT]] }));
+    def(';', m => ({ l: 's', r: 's', it: [stroke([[.0, -.02], [-.01, .06], [-.07, .13]], .55, 1)], hd: [[0, -.055, DOT], [0, -m.X + .06, DOT]] }));
+    def('!', m => ({ l: 's', r: 's', it: [stroke([[0, -m.C], [0, -.2]], 1)], hd: [[0, -.055, DOT]] }));
+    def('?', m => ({ l: 'd', r: 'd', it: [stroke([].concat(A(.2, -m.C + .17, .17, .165, 190, 410).slice(0), [[.22, -.26], [.2, -.2]]), 'a', 1)], hd: [[.2, -.055, DOT]] }));
+    def('-', m => ({ l: 'd', r: 'd', it: [L(m, 0, .22, -.24, .5)] }));
+    def("'", m => ({ l: 's', r: 's', it: [], hd: [[0, -m.C + .07, .7]] }));
+    def('/', m => ({ l: 'd', r: 'd', it: [stroke([[.3, -m.A], [0, .1]], .35)] }));
+    def('+', m => ({ l: 's', r: 's', it: [L(m, 0, .36, -.26, .5), stroke([[.18, -.44], [.18, -.08]], .8)] }));
+    def('&', m => ({ l: 'r', r: 'd', it: [stroke([[.44, -.02], [.3, 0], [.1, -.06], [.03, -.18], [.12, -.3], [.3, -.42], [.34, -.55], [.28, -.7], [.15, -.7], [.1, -.58], [.18, -.4], [.36, -.24], [.46, -.2]], 'a', 2)] }));
+    def('(', m => ({ l: 'd', r: 'd', it: [stroke(A(.34, -.27, .34, .52, 233, 127), 'a')] }));
+    def(')', m => ({ l: 'd', r: 'd', it: [stroke(A(-.0, -.27, .34, .52, -53, 53), 'a')] }));
+    def(' ', m => ({ l: 'd', r: 'd', it: [], blank: .26 }));
+
+    // ---- spacing ---------------------------------------------------------------
+    // side-bearing per side class, em (before the spacing knob)
+    const SB = { s: .03, r: .02, d: 0 };
+    // pair kerning, em, left letter then right letter
+    const KERN = {};
+    function kern(pairs, v) { pairs.split(' ').forEach(p => { KERN[p] = v; }); }
+    kern('AV AW AY AT VA WA YA TA', -.045);
+    kern('LT LV LW LY PA FA', -.07);
+    kern('AC AG AO AQ AU CA', -.012);
+    kern('TO TC TG TQ OA OV OY OT OX VO VC VG WO YO YC', -.018);
+    kern('Ty Tw Tv Ta Te To Tr Tu Ts Tc Tg Tj', -.06);
+    kern('Vo Va Ve Vr Vu Wo Wa We Yo Ya Ye Yu', -.04);
+    kern('P, P. F, F. T, T. V, V. W, W. Y, Y.', -.07);
+    kern('r, r. y, y. v, v. w, w.', -.04);
+    kern('LO LC LG LU LQ', -.0);
+    kern('rv rw ry rt', .0);
+
+    // ---- laying a string out ---------------------------------------------------
+    const DEF = { ink: '#e8c34a', weight: .085, contrast: .3, serif: .05, stress: -18, spacing: 1, track: .02,
+                  mortar: 0, mortarInk: '#000', photoHeads: false, photoBody: false, smallcaps: false,
+                  scHeight: .53, crop: .33, crop0: .55, lenK: 1, step: .4, fill: 1.0, optical: true, minThin: 1.1, minThick: 2.4,
+                  dotSize: 1.0, bracket: 0, headFill: 1.0, kerning: true, finials: true, photoMix: 0, rawEvery: 0,
+                  readable: .7, round: .5,
+                  whole: 1, figStep: .9, figTone: .85, figRaw: .2, figRing: .07, figScale: 1, figCurve: 1.2, figCurveMin: .55 };
+    // 'readable' (0..1) trades calm for evidence: bolder stems, pieces that touch
+    // instead of melting together, a dark ring round every piece, photo detail
+    // laid over the tint, and the whole torso-and-head body showing
+    function resolve(opts) {
+        const o = Object.assign({}, DEF, opts), r = o.readable || 0, lerp = (a, b) => a + (b - a) * r;
+        if (r > 0) {
+            o.weight *= 1 + .25 * r;
+            o.step = lerp(o.step, .55);
+            o.mortar = Math.max(o.mortar, .1 * r);
+            o.photoMix = Math.max(o.photoMix, .55 * r);
+            o.crop0 = lerp(o.crop0, .56); o.crop = lerp(o.crop, .34);
+            o.dotSize *= 1 + .3 * r;
+        }
+        // a whole figure needs a stem wide enough to show him: heavier than the cropped blocks of v2 unless the caller says otherwise
+        if (o.whole && !(opts && opts.weight !== undefined)) o.weight = .115;
+        if (o.whole) { o.step = o.figStep; o.crop = 0; o.fill = o.fill * o.figScale; }
+        return o;
+    }
+
+    const gcache = new Map();
+    const thickEm = (mode, theta, m, o) => {
+        if (mode === 'a') {
+            const s = Math.abs(Math.sin(theta - o.stress * Math.PI / 180));
+            return m.h + (m.t - m.h) * Math.pow(s, 1.4);
+        }
+        return m.h + (m.t - m.h) * mode;
+    };
+    function glyphFor(ch, o) {
+        const small = o.smallcaps && ch >= 'a' && ch <= 'z';
+        const c2 = small ? ch.toUpperCase() : ch;
+        const fn = GL[c2] || GL[c2.toUpperCase()] || GL[c2.toLowerCase()] || GL[' '];
+        const key = [c2, small ? 1 : 0, o.weight, o.contrast, o.serif, o.scHeight, o.stress, o.finials ? 1 : 0, o.dotSize].join('|');
+        if (gcache.has(key)) return gcache.get(key);
+        const m = metrics(o, small ? o.scHeight / CAP : 0);
+        const g = fn(m);
+        g.it = g.it || []; g.hd = (g.hd || []).concat(o.finials ? (g.fh || []) : []);
+        // ink extent from the points and the thickness at each
+        let x0 = Infinity, x1 = -Infinity;
+        for (const s of g.it) for (let i = 0; i < s.p.length; i++) {
+            const p = s.p[i], q = s.p[Math.min(i + 1, s.p.length - 1)], r = s.p[Math.max(i - 1, 0)];
+            const th = Math.atan2(q[1] - r[1], q[0] - r[0]);
+            const pad = thickEm(s.m, th, m, o) / 2;
+            x0 = Math.min(x0, p[0] - pad); x1 = Math.max(x1, p[0] + pad);
+        }
+        for (const hd of g.hd) { const w = headW(m, o) * hd[2] / 2; x0 = Math.min(x0, hd[0] - w); x1 = Math.max(x1, hd[0] + w); }
+        if (g.blank) { x0 = 0; x1 = g.blank; }
+        if (!isFinite(x0)) { x0 = 0; x1 = 0; }
+        g.x0 = x0; g.w = x1 - x0; g.m = m; g.small = small; g.ch = ch;
+        gcache.set(key, g);
+        return g;
+    }
+    const headH = (m, o) => Math.max(m.t * 1.9, .1) * o.dotSize;
+    const headW = (m, o) => headH(m, o) * (headImg ? headImg.naturalWidth / headImg.naturalHeight : .675);
+
+    function layout(text, o) {
+        const out = [];
+        let x = 0, prev = null;
+        for (const ch of text) {
+            const g = glyphFor(ch, o);
+            const sbl = SB[g.l || 's'] * o.spacing, sbr = SB[g.r || 's'] * o.spacing;
+            if (prev) {
+                let k = 0;
+                if (o.kerning) {
+                    const a = prev.small ? prev.ch.toUpperCase() : prev.ch, b = g.small ? g.ch.toUpperCase() : g.ch;
+                    k = KERN[a + b] || 0;
+                    if (prev.small || g.small) k *= .8;
+                }
+                x += k;
+            }
+            x += sbl;
+            out.push({ g, x: x - g.x0 });
+            x += g.w + sbr + o.track + (g.small ? o.track * .5 : 0) + (/[A-Z]/.test(ch) ? o.track * .5 : 0);
+            prev = g;
+        }
+        return { items: out, width: Math.max(0, x - o.track - SB.s * o.spacing) };
+    }
+
+    // ---- drawing --------------------------------------------------------------
+    function orient(theta) {
+        // bodies never lie upside down: head to the right, or up on a vertical
+        let a = theta % Math.PI;
+        if (a >= Math.PI / 2) a -= Math.PI;
+        if (a < -Math.PI / 2) a += Math.PI;
+        return a;
+    }
+    function pxThick(mode, theta, m, o, size) {
+        const t = thickEm(mode, theta, m, o) * size;
+        if (!o.optical) return Math.max(.6, t);
+        // pixel floors keep a hairline a hairline and a stem a stem at small sizes
+        const hmin = o.minThin, tmin = o.minThick;
+        const u = (t - m.h * size) / Math.max(1e-6, (m.t - m.h) * size);
+        const hp = Math.max(m.h * size, hmin), tp = Math.max(m.t * size, tmin, hp + 1);
+        return hp + (tp - hp) * Math.max(0, Math.min(1, u));
+    }
+
+    function collect(text, x, y, size, o) {
+        const L = layout(text, o), ops = [];
+        const crop = o.crop > 0 && !o.whole ? [o.crop0, Math.min(1, o.crop0 + o.crop)] : null;
+        const asp = aspectOf(crop) * o.lenK;
+        for (const it of L.items) {
+            const g = it.g, m = g.m, gx = x + it.x * size;
+            const PX = g.it.map(s => s.p.map(p => [gx + p[0] * size, y + p[1] * size]));
+            const isJoint = (self, q, e) => {
+                const tol = Math.max(.8, q.t * .5);
+                for (let j = 0; j < g.it.length; j++) {
+                    const s2 = g.it[j]; if (s2 === self || s2.sf) continue;
+                    const P2 = PX[j];
+                    for (let i = 0; i < P2.length - 1; i++) {
+                        const a = P2[i], b = P2[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy || 1;
+                        const u = Math.max(0, Math.min(1, ((q.x - a[0]) * dx + (q.y - a[1]) * dy) / l2));
+                        const d = Math.hypot(a[0] + dx * u - q.x, a[1] + dy * u - q.y);
+                        if (d < tol) {
+                            const th2 = pxThick(s2.m, Math.atan2(dy, dx), m, o, size);
+                            if (th2 >= q.t * .9) return true;
+                        }
+                    }
+                }
+                return false;
+            };
+            for (const s of g.it.slice().sort((a, b) => !!b.sf - !!a.sf)) {
+                // resample to pixels
+                const P = s.p.map(p => [gx + p[0] * size, y + p[1] * size]);
+                const cum = [0];
+                for (let i = 1; i < P.length; i++) cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
+                const total = cum[cum.length - 1];
+                if (total < 0.01) continue;
+                const at = d => {
+                    let i = 1; while (i < cum.length - 1 && cum[i] < d) i++;
+                    const a = P[i - 1], b = P[i], seg = cum[i] - cum[i - 1] || 1, u = Math.max(0, Math.min(1, (d - cum[i - 1]) / seg));
+                    return { x: a[0] + (b[0] - a[0]) * u, y: a[1] + (b[1] - a[1]) * u, th: Math.atan2(b[1] - a[1], b[0] - a[0]) };
+                };
+                const info = d => { const q = at(d); const th = orient(q.th); const t = pxThick(s.m, q.th, m, o, size) ; return { x: q.x, y: q.y, th, th0: q.th, t }; };
+                // the body's visible footprint: length along the stroke is t * asp
+                const first = info(0), last = info(total);
+                const trim = (q, e) => {
+                    // a free end stops flush; an end buried in a mass at least as thick as itself runs on into it
+                    const L = q.t * asp;
+                    if (isJoint(s, q, e)) return 0;
+                    const sn = Math.abs(Math.sin(q.th0));
+                    return L / 2 + (sn > .35 ? Math.min(1.5, Math.abs(Math.cos(q.th0)) / sn) * q.t / 2 : 0);
+                };
+                let cnt = 0;
+                const s0 = trim(first, 0), s1 = total - trim(last, 1);
+                // a figure is raw photograph on a golden-ratio rhythm, so the raw ones are spread evenly and never in a clump
+                const isRaw = q => o.photoBody || (o.rawEvery > 0 && q.t > 4 && (cnt++ % o.rawEvery) === o.rawEvery - 1) ||
+                    (o.whole && o.figRaw > 0 && q.t > 6 && ((cnt++ * .618034 + (s.p.length * .37)) % 1) < o.figRaw);
+                const first0 = ops.length, put = d => { const q = info(d); ops.push({ k: 'b', x: q.x, y: q.y, r: q.th, w: q.t * asp * o.fill, h: q.t * o.fill, raw: isRaw(q), dir: Math.cos(q.th0 - q.th) }); };
+                if (s1 <= s0) { put(total / 2); continue; }
+                if (o.whole) {
+                    // whole figures, evenly spaced so the last one lands on the end and none is squeezed
+                    let tl = 0; for (let i = 0; i <= 6; i++) tl += info(s0 + (s1 - s0) * i / 6).t;
+                    let turn = 0, pth = info(s0).th0;
+                    for (let i = 1; i <= 24; i++) { const th = info(s0 + (s1 - s0) * i / 24).th0; let dth = th - pth; dth -= Math.round(dth / (2 * Math.PI)) * 2 * Math.PI; turn += Math.abs(dth); pth = th; }
+                    // a whole figure is long and cannot bend, so on a curve it is drawn smaller (never below figCurveMin of its size)
+                    // and lies along the chord of the arc it covers: a bowl is a ring of whole bodies
+                    const Lfull = tl / 7 * asp * o.fill, curved = turn > .12;
+                    const kc = curved ? Math.max(o.figCurveMin, Math.min(1, (s1 - s0) / turn * o.figCurve / Lfull)) : 1;
+                    const Lf = Lfull * kc * o.step, n = Math.max(1, Math.ceil((s1 - s0) / Math.max(.5, Lf) - .12)) + 1;
+                    for (let i = 0; i < n; i++) {
+                        const d = s0 + (s1 - s0) * i / (n - 1), q = info(d), w = q.t * kc * asp * o.fill, hl = w / 2;
+                        if (!curved) { put(d); continue; }
+                        const pa = at(Math.max(0, d - hl)), pb = at(Math.min(total, d + hl)), th0 = Math.atan2(pb.y - pa.y, pb.x - pa.x), th = orient(th0);
+                        ops.push({ k: 'b', x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2, r: th, w, h: q.t * kc * o.fill, raw: isRaw(q), dir: Math.cos(th0 - th) });
+                    }
+                    // the head end of every figure lies over the boots of the one it meets
+                    for (let i = first0, j; i < ops.length; i = j) {
+                        for (j = i + 1; j < ops.length && (ops[j].dir > 0) === (ops[i].dir > 0); j++);
+                        if (ops[i].dir > 0) { const seg = ops.splice(i, j - i).reverse(); ops.splice(i, 0, ...seg); }
+                    }
+                } else {
+                    let d = s0;
+                    while (d < s1) { const q = info(d); put(d); d += Math.max(.5, q.t * asp * o.step); }
+                    put(s1);
+                }
+            }
+            for (const hd of g.hd) {
+                const hh = headH(m, o) * size;
+                ops.push({ k: 'h', x: gx + hd[0] * size, y: y + hd[1] * size, h: Math.max(3.2, hh * hd[2]) * o.headFill });
+            }
+        }
+        return { ops, width: L.width * size, crop };
+    }
+
+
+    // a whole figure: the levelled body, uncropped, toned from the photo and ringed.
+    // Tone 0 is flat ink; 1 is the photo's own light and dark carried into the ink's
+    // hue (the shirt stays darker than the skin, the jeans than the boots), so the
+    // form shows and the ink still unifies the letter. A raw figure is the photograph.
+    function figure(o, h, raw) {
+        const q = Math.max(1, Math.round(Math.log(Math.max(1, h)) / Math.log(1.12)));
+        const ringPx = h < 7 ? 0 : Math.max(1, Math.round(h * o.figRing * 1.19));
+        const k = 'F' + o.ink + o.mortarInk + q + (raw ? 'p' : '') + o.figTone + 'r' + ringPx;
+        if (cache.has(k)) return cache.get(k);
+        const hq = Math.pow(1.12, q), src = mipFor(bodyMips, hq);
+        const bw = Math.max(2, Math.ceil(hq * BODY_ASPECT)), bh = Math.max(2, Math.ceil(hq));
+        const pad = ringPx;
+        const c = document.createElement('canvas'); c.width = bw + 2 * pad; c.height = bh + 2 * pad;
+        const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+        if (pad > 0) {
+            // the outline is the figure's own silhouette, dark, laid round it
+            const sil = document.createElement('canvas'); sil.width = bw; sil.height = bh;
+            const sg = sil.getContext('2d'); sg.imageSmoothingQuality = 'high';
+            sg.drawImage(src, 0, 0, bw, bh); sg.globalCompositeOperation = 'source-in'; sg.fillStyle = raw ? o.ink : o.mortarInk; sg.fillRect(0, 0, bw, bh);
+            const n = pad > 2 ? 16 : 8;
+            for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; g.drawImage(sil, pad + Math.cos(a) * pad, pad + Math.sin(a) * pad); }
+        }
+        const b = document.createElement('canvas'); b.width = bw; b.height = bh;
+        const bg = b.getContext('2d'); bg.imageSmoothingQuality = 'high';
+        bg.drawImage(src, 0, 0, bw, bh);
+        {
+            // below about 16 px a figure's own light and dark would only make it muddy, so it fades to the flat ink
+            const tn = raw ? 0 : o.figTone * Math.max(0, Math.min(1, (hq - 5) / 14));
+            // the photograph is dark, so its light and dark are first stretched (added to itself, in light), then
+            // carried into the ink's hue by luminosity: shirt, jeans, skin and boots keep their own values
+            const gain = raw ? 1.9 : 1 + 2.2 * tn, cp = document.createElement('canvas'); cp.width = bw; cp.height = bh;
+            cp.getContext('2d').drawImage(b, 0, 0);
+            bg.globalCompositeOperation = 'lighter';
+            for (let a = gain - 1; a > 0; a -= 1) { bg.globalAlpha = Math.min(1, a); bg.drawImage(cp, 0, 0); }
+            bg.globalAlpha = 1;
+            if (!raw) { bg.globalCompositeOperation = 'color'; bg.fillStyle = o.ink; bg.fillRect(0, 0, bw, bh); }
+            if (!raw && tn < 1) { // toward flat ink
+                bg.globalCompositeOperation = 'source-over'; bg.globalAlpha = (1 - tn) * .9; bg.fillStyle = o.ink; bg.fillRect(0, 0, bw, bh); bg.globalAlpha = 1;
+            }
+            bg.globalCompositeOperation = 'destination-in'; bg.drawImage(src, 0, 0, bw, bh);
+        }
+        g.drawImage(b, pad, pad);
+        c.bw = bw; c.bh = bh; c.pad = pad;
+        cache.set(k, c);
+        return c;
+    }
+
+    function render(ctx, ops, o, crop) {
+        for (const p of ops) {
+            if (p.k === 'b' && o.whole) {
+                const raw = p.raw, fc = figure(o, p.h, raw);
+                const kx = p.w / fc.bw, ky = p.h / fc.bh;
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+                ctx.drawImage(fc, -p.w / 2 - fc.pad * kx, -p.h / 2 - fc.pad * ky, fc.width * kx, fc.height * ky);
+                ctx.restore();
+            } else if (p.k === 'b') {
+                const raw = p.raw || o.photoBody, mix = raw ? 0 : o.photoMix;
+                const ring = o.mortar * Math.max(0, Math.min(1, (p.h - 3.5) / 5));   // a hairline is too fine for a ring
+                if (ring > 0) {
+                    const hm = p.h * (1 + ring), wm = p.w * (1 + ring), pm = piece('b', o.mortarInk, hm, crop, false, 0, o.round);
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.drawImage(pm, -wm / 2, -hm / 2, wm, hm); ctx.restore();
+                }
+                const pc = piece('b', o.ink, p.h, crop, raw, mix, o.round);
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+                ctx.drawImage(pc, -p.w / 2, -p.h / 2, p.w, p.h);
+                ctx.restore();
+            } else {
+                // a head is a face: the photograph in a frame that is a flat-tinted head behind it
+                const face = o.photoHeads || o.readable > 0;
+                if (o.mortar > 0 || face) {
+                    const hm = p.h * (1 + (face ? Math.max(.2, o.mortar) : o.mortar)), pm = piece('h', face ? o.ink : o.mortarInk, hm, null, false, 0);
+                    ctx.drawImage(pm, p.x - hm * pm.aspect / 2, p.y - hm / 2, hm * pm.aspect, hm);
+                }
+                const pc = piece('h', o.ink, p.h, null, face, face ? 0 : o.photoMix);
+                ctx.drawImage(pc, p.x - p.h * pc.aspect / 2, p.y - p.h / 2, p.h * pc.aspect, p.h);
+            }
+        }
+    }
+
+    // draw `text` with its baseline at y and its left edge at x; returns its width
+    function drawR(ctx, text, x, y, size, o) {
+        const r = collect(text, x, y, size, o);
+        render(ctx, r.ops, o, r.crop);
+        return r.width;
+    }
+    function draw(ctx, text, x, y, size, opts) { return drawR(ctx, text, x, y, size, resolve(opts)); }
+    function measure(text, size, opts) { return layout(text, resolve(opts)).width * size; }
+
+    // a canvas of its own, sized to the string, at the page's pixel density
+    function canvas(text, size, opts) {
+        const o = resolve(opts), dpr = Math.max(1, window.devicePixelRatio || 1);
+        const pad = size * (.12 + o.weight), w = layout(text, o).width * size + pad * 2;
+        const c = document.createElement('canvas');
+        c.width = Math.ceil(w * dpr); c.height = Math.ceil(size * 1.5 * dpr);
+        c.style.width = w + 'px'; c.style.height = size * 1.5 + 'px';
+        const g = c.getContext('2d'); g.scale(dpr, dpr);
+        drawR(g, text, pad, size * 1.0, size, o);
+        c.setAttribute('role', 'img'); c.setAttribute('aria-label', text);
+        return c;
+    }
+
+    function load(headSrc, bodySrc) {
+        const ld = s => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = s; });
+        return Promise.all([ld(headSrc), ld(bodySrc)]).then(([h, b]) => { headImg = h; buildMips(b, h); cache.clear(); gcache.clear(); });
+    }
+    const glyphs = Object.keys(GL);
+    G.BrandonScript = { load, draw, measure, canvas, glyphs, defaults: DEF };
+})(window);
+
+</script>
+<script>
+'use strict';
+(function () {
+    // =======================================================================
+    // THE FEED: the one place to edit.
+    // Newest first in every list. Plain text only (no HTML). `g` is the game:
+    // 'BRANDON', 'BRANDON 2' or 'Brand-On'. Dates are written out as you want them shown.
+    // news   : { id, date, g, t: headline, d: body }   (id must be unique and never reused:
+    //          it is what remembers a post as read)
+    // patches: { id, v: version label (leave '' for BRANDON, which has none), date, g, t: the note }
+    // coming : how many '???' rows to show. Nothing about them is ever said.
+    // =======================================================================
+    const FEED = {
+        news: [
+            { id: 'n3', date: '15 Dec 2026', g: 'Brand-On', t: 'Placeholder: Brand-On is open', d: 'Placeholder post. The real news goes here, written by Paul.' },
+            { id: 'n2', date: '15 Dec 2026', g: 'BRANDON 2', t: 'Placeholder: a note about BRANDON 2', d: 'Placeholder post. Replace it with something real.' },
+            { id: 'n1', date: '14 Dec 2026', g: 'Brand-On', t: 'Placeholder: how the ideas board will work', d: 'Placeholder post. Players will be able to propose ideas and vote on them.' }
+        ],
+        patches: [
+            { id: 'p20', v: 'v 183', date: '15 Dec 2026', g: 'BRANDON 2', t: 'The STATUE paddle is now called JOHN STONE.' },
+            { id: 'p19', v: 'v 182', date: '9 Dec 2026', g: 'BRANDON 2', t: 'The grey head draws correctly on iPhone and iPad.' },
+            { id: 'p18', v: 'v 181', date: '6 Dec 2026', g: 'BRANDON 2', t: 'ISOMETRIC heads are smooth again.' },
+            { id: 'p17', v: 'v 150', date: '19 Nov 2026', g: 'BRANDON 2', t: 'The town stays dark until you have dealt with the score entry after a run.' },
+            { id: 'p16', v: 'v 144', date: '17 Nov 2026', g: 'BRANDON 2', t: 'Paddle icons are alive: flakes on CRYSTALLINE, sparks on MAGMA.' },
+            { id: 'p15', v: 'v 142', date: '17 Nov 2026', g: 'BRANDON 2', t: 'MAGMA is 25% shorter, not 30%.' },
+            { id: 'p14', v: 'v 138', date: '5 Nov 2026', g: 'BRANDON 2', t: 'The MIRROR, CROWD and LUCKY capsules are gone.' },
+            { id: 'p13', v: 'v 136', date: '4 Nov 2026', g: 'BRANDON 2', t: 'Every level has a fourth screen: the easiest wall, between the mini-boss and the boss.' },
+            { id: 'p12', v: 'v 122', date: '2 Oct 2026', g: 'BRANDON 2', t: 'Scores have thousands separators.' },
+            { id: 'p3', v: '', date: '7 Dec 2026', g: 'BRANDON', t: 'BRANDON now points the way to BRANDON 2.' },
+            { id: 'p2', v: '', date: '29 Sep 2026', g: 'BRANDON', t: 'On an upright phone the field is pinned to the top of the screen.' },
+            { id: 'p1', v: '', date: '28 Sep 2026', g: 'BRANDON', t: 'Play upright on a phone, with a thumb pad.' }
+        ],
+        coming: 4
+    };
+
+    // =======================================================================
+    // THE IDEAS BOARD
+    // API_URL: the voting and login Worker, no trailing slash. Empty until it is deployed:
+    // then the Ideas tab shows a read-only sample board. `?mock` forces the in-page fake
+    // (with a working login: the ID test-word) even when API_URL is set.
+    // =======================================================================
+    const API_URL = '';
+    const TOKEN_KEY = 'brandon-on-token';
+    // must match the Worker
+    const TITLE_MAX = 60;
+    const BODY_MAX = 400;
+    const GAME_LIST = ['BRANDON', 'BRANDON 2', 'BRAND-ON'];
+    // the fake's own limits (the real Worker has its own)
+    const FAKE_ID = 'test-word', FAKE_PROPOSALS = 3;
+
+    const MOCK = /[?&]mock(&|=|$)/.test(location.search);
+    const LIVE = !!API_URL && !MOCK;          // talking to the Worker
+    const BOARD_ON = LIVE || MOCK;            // voting and login work (for real, or against the fake)
+
+    // =======================================================================
+    // where each game keeps the player's best (read only; never written here)
+    // =======================================================================
+    const BRANDON_BEST_KEY = 'brandon.best';                  // brandon.html: BEST_KEY
+    const BRANDON2_SAVE_KEY = 'brandon-metalab.progress';     // brandon2: MENU_KEY in js/fourkeys/menu.js
+    const BRANDON2_STAGES = [1, 2, 3, 4, 5, 6];               // the six stages whose bests make up its TOTAL
+    function brandonBest() {
+        try { return parseInt(localStorage.getItem(BRANDON_BEST_KEY), 10) || 0; } catch (e) { return 0; }
+    }
+    function brandon2Best() {
+        // the sum of the six stage bests, and only once every one has a best:
+        // a total with a stage missing is not the number it says it is (menuBestTotal)
+        try {
+            const best = (JSON.parse(localStorage.getItem(BRANDON2_SAVE_KEY) || 'null') || {}).best || {};
+            if (!BRANDON2_STAGES.every(n => best[n] > 0)) return 0;
+            return BRANDON2_STAGES.reduce((s, n) => s + best[n], 0);
+        } catch (e) { return 0; }
+    }
+
+    const HEAD_SRC = 'images/brandon/ball.webp', BODY_SRC = 'images/brandon/paddle.webp';
+    const SHAPE = { SW: 800, SH: 602, RW: 1000, RH: 948, bx: 36, by: 382, bw: 896, bh: 316 };
+    const LEVEL = 34 * Math.PI / 180, BODY_AR = SHAPE.bw / SHAPE.bh, HEAD_AR = 209 / 141;
+    const C = { text: '#e9ecdf', gold: '#c4b550', dim: '#98a38b', mid: '#7f8d72', dark: '#2f3629', olive: '#6f7d62', grey: '#5d6a53', black: '#262c20' };
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const $ = id => document.getElementById(id);
+    let headImg = null, bodyImg = null;
+
+    // ---- the two pieces, cut and tinted -----------------------------------
+    // no pixel is ever read back and no ctx.filter is used (iOS has none): tinting is source-in
+    const cache = new Map();
+    function piece(kind, size, ink) {
+        const key = kind + size + ink;
+        if (cache.has(key)) return cache.get(key);
+        const w = kind === 'head' ? size : size * BODY_AR, h = kind === 'head' ? size * HEAD_AR : size;
+        const c = document.createElement('canvas');
+        c.width = Math.max(1, Math.ceil(w * dpr)); c.height = Math.max(1, Math.ceil(h * dpr));
+        const g = c.getContext('2d');
+        if (kind === 'head') {
+            g.drawImage(headImg, 0, 0, c.width, c.height);
+        } else {
+            g.scale(c.width / SHAPE.bw, c.height / SHAPE.bh);
+            g.translate(-SHAPE.bx, -SHAPE.by);
+            g.translate(SHAPE.RW / 2, SHAPE.RH / 2);
+            g.rotate(LEVEL);
+            g.drawImage(bodyImg, -SHAPE.SW / 2, -SHAPE.SH / 2, SHAPE.SW, SHAPE.SH);
+        }
+        if (ink) {
+            g.setTransform(1, 0, 0, 1, 0, 0);
+            g.globalCompositeOperation = 'source-in';
+            g.fillStyle = ink; g.fillRect(0, 0, c.width, c.height);
+        }
+        const p = { c, w, h };
+        cache.set(key, p);
+        return p;
+    }
+    function mk(w, h) {
+        const c = document.createElement('canvas');
+        c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr);
+        c.style.width = w + 'px'; c.style.height = h + 'px';
+        c.setAttribute('aria-hidden', 'true');
+        const g = c.getContext('2d'); g.scale(dpr, dpr);
+        return { c, g };
+    }
+    function put(g, p, x, y, rot, flip) {
+        g.save(); g.translate(x, y); g.rotate(rot || 0); if (flip) g.scale(-1, 1);
+        g.drawImage(p.c, -p.w / 2, -p.h / 2, p.w, p.h); g.restore();
+    }
+    const head = (s, ink) => piece('head', s, ink || null);
+    const body = (s, ink) => piece('body', s, ink || null);
+
+    // ---- every icon, from heads and bodies --------------------------------
+    const ICONS = {
+        titleHead: () => { const { c, g } = mk(12, 16); put(g, head(11, C.gold), 6, 8); return c; },
+        close: () => { const { c, g } = mk(12, 11); put(g, body(3.4, C.text), 6, 5.5, .74); put(g, body(3.4, C.text), 6, 5.5, -.74); return c; },
+        min: () => { const { c, g } = mk(12, 11); put(g, body(3.4, C.text), 6, 8); return c; },
+        minus: () => { const { c, g } = mk(9, 9); put(g, body(3, C.gold), 4.5, 4.5); return c; },
+        plus: () => { const { c, g } = mk(9, 9); put(g, body(3, C.gold), 4.5, 4.5); put(g, body(3, C.gold), 4.5, 4.5, Math.PI / 2); return c; },
+        sortDown: () => { const { c, g } = mk(8, 11); put(g, head(7, C.gold), 4, 5.5, Math.PI); return c; },
+        sortUp: () => { const { c, g } = mk(8, 11); put(g, head(7, C.gold), 4, 5.5); return c; },
+        up: () => { const { c, g } = mk(9, 11); put(g, head(6, C.text), 4.5, 5.5); return c; },
+        down: () => { const { c, g } = mk(9, 11); put(g, head(6, C.text), 4.5, 5.5, Math.PI); return c; },
+        grip: () => { const { c, g } = mk(11, 11); for (let i = 0; i < 3; i++) put(g, body(2.6, C.text), 5.5, 2.4 + i * 3.3); return c; },
+        tick: () => { const { c, g } = mk(11, 13); put(g, head(9, C.gold), 5.5, 6.5); return c; },
+        // five tiny heads round a point: the status star
+        star: () => {
+            const { c, g } = mk(15, 15);
+            for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / 5; put(g, head(4.6, C.gold), 7.5 + Math.cos(a) * 4.3, 7.5 + Math.sin(a) * 4.3, a + Math.PI / 2); }
+            return c;
+        },
+        // row icons -------------------------------------------------------
+        brandon: () => { const { c, g } = mk(26, 28); put(g, head(17, C.dark), 14, 15); put(g, head(17), 13, 14); return c; },
+        brandon2: () => {
+            const { c, g } = mk(36, 28);
+            put(g, body(10, C.dark), 20, 19.5); put(g, body(10, C.gold), 19, 18.5, -.04);
+            put(g, head(11, C.dark), 8.5, 11); put(g, head(11), 8, 10); return c;
+        },
+        unknown: () => { const { c, g } = mk(26, 28); put(g, head(17, '#394232'), 13, 14); return c; },
+        unknown2: () => { const { c, g } = mk(36, 28); put(g, body(10, '#394232'), 18, 15); return c; },
+        unknown3: () => { const { c, g } = mk(26, 28); put(g, head(11, '#394232'), 8, 15, -.2); put(g, head(11, '#394232'), 18, 14, .2); return c; },
+        paper: () => { const { c, g } = mk(26, 28); put(g, body(7, C.mid), 13, 22); put(g, body(7, C.gold), 13, 15, .03); put(g, body(7, C.text), 13, 8, -.03); return c; },
+        notes: () => { const { c, g } = mk(26, 28); put(g, body(8, C.text), 13, 14, -.5); put(g, body(8, C.gold), 13, 14, .5); return c; },
+        idea: () => { const { c, g } = mk(26, 28); put(g, head(16, C.gold), 13, 14); put(g, head(8, C.dark), 13, 9); return c; },
+        // the toolbar: 44 x 44 --------------------------------------------
+        tNews: () => {
+            const { c, g } = mk(44, 44);
+            put(g, body(12, C.olive), 22, 36, .02); put(g, body(12, C.gold), 23, 24, -.03); put(g, body(12), 21, 12, .03);
+            return c;
+        },
+        tFriends: () => {
+            const { c, g } = mk(44, 44);
+            put(g, head(19, C.gold), 11, 25, -.12); put(g, head(19, C.olive), 33, 25, .12); put(g, head(21), 22, 23);
+            return c;
+        },
+        tServers: () => {
+            const { c, g } = mk(44, 44);
+            const n = 7;
+            for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / n; put(g, head(11, i % 2 ? C.gold : C.text), 22 + Math.cos(a) * 14, 22 + Math.sin(a) * 14, a + Math.PI / 2); }
+            return c;
+        },
+        tSettings: () => {
+            const { c, g } = mk(44, 44);
+            const { c: h, g: hg } = mk(26, 38);
+            hg.drawImage(head(26).c, 0, 0, 26, 38);
+            hg.globalCompositeOperation = 'destination-out';
+            hg.beginPath(); hg.arc(24, 12, 9, 0, 7); hg.fill();
+            g.drawImage(h, 6, 4, 26, 38);
+            put(g, head(10, C.gold), 36, 11, .5);
+            return c;
+        },
+        tSupport: () => {
+            const { c, g } = mk(44, 44);
+            put(g, head(19), 12, 24);
+            const pts = [[27, 9], [33, 7], [38, 11], [36, 17], [31, 22], [30, 27]];
+            pts.forEach((p, i) => put(g, head(7, C.gold), p[0], p[1], i * .3 - .4));
+            put(g, head(7, C.gold), 30, 36);
+            return c;
+        }
+    };
+    // before the photos arrive (or if they never do) an icon is an empty space of the right size
+    const icon = n => {
+        if (headImg && bodyImg) { try { return ICONS[n](); } catch (e) { /* fall through */ } }
+        const s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); return s;
+    };
+
+    // ---- wordmark and labels: BrandonScript when it works ------------------
+    let script = false;
+    function scripted(text, size, opts) {
+        if (!script) return null;
+        try {
+            const ok = BrandonScript.glyphs;
+            if (ok && ![...text.toUpperCase()].every(ch => ch === ' ' || ok.indexOf(ch) >= 0 || ok.indexOf(ch.toLowerCase()) >= 0)) return null;
+            return BrandonScript.canvas(text, size, opts);   // sets role=img and aria-label
+        } catch (e) { return null; }
+    }
+    // a drawn label, or the plain text until it exists
+    function label(text, size, ink) {
+        const c = scripted(text, size, { ink: ink || C.gold, weight: .1, mortar: 0, readable: .3, finials: false });
+        if (c) { c.style.marginTop = (-size * .12) + 'px'; return c; }
+        return document.createTextNode(text);
+    }
+
+    // ---- small helpers ---------------------------------------------------------
+    // server and feed text only ever goes in through textContent
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const fmt = n => n ? n.toLocaleString('en-US') : '--';
+    function when(at) {
+        if (at == null || at === '') return '';
+        const d = new Date(typeof at === 'number' && at < 1e12 ? at * 1000 : at);
+        return isNaN(d) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    }
+    const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+    const load = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const drop = k => { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } };
+    // the ID as it is read out: two words, lower case, one hyphen (display only; the server gets what was typed)
+    const readId = s => String(s || '').trim().toLowerCase().split(/[\s\-_]+/).filter(Boolean).join('-');
+
+    // =======================================================================
+    // the Worker, and the in-page fake that stands in for it under ?mock
+    // =======================================================================
+    function fakeWorker() {
+        const NOW = Math.floor(Date.now() / 1000);
+        const ideas = [
+            { id: 'f1', title: 'Daily seed: one run a day, same bricks for everyone', body: 'Everyone plays the same board once a day.', game: 'BRANDON', by: 'amber-otter', votes: 41, mine: false, status: 'OPEN', at: NOW - 12 * 86400 },
+            { id: 'f2', title: 'More paddles', body: 'Always more paddles.', game: 'BRANDON 2', by: 'quiet-heron', votes: 28, mine: false, status: 'OPEN', at: NOW - 10 * 86400 },
+            { id: 'f3', title: 'Ghost of your best run', body: 'A faint copy of your best run, to race.', game: 'BRANDON', by: 'swift-newt', votes: 19, mine: false, status: 'OPEN', at: NOW - 8 * 86400 },
+            { id: 'f4', title: 'A colour-blind palette', body: 'An option for the capsule colours.', game: 'BRAND-ON', by: 'plain-finch', votes: 12, mine: false, status: 'PLANNED', at: NOW - 6 * 86400 },
+            { id: 'f5', title: 'Practice mode for single levels', body: 'Pick a level and just play it.', game: 'BRANDON 2', by: 'dusty-wren', votes: 7, mine: false, status: 'OPEN', at: NOW - 4 * 86400 },
+            { id: 'f6', title: 'Show best scores on this page', body: 'Done: see the Best column.', game: 'BRAND-ON', by: 'amber-otter', votes: 5, mine: false, status: 'DONE', at: NOW - 2 * 86400 }
+        ];
+        const voted = new Set();     // ids the signed-in fake player has voted for
+        let made = 0, seq = 0;
+        const view = i => Object.assign({}, i, { mine: voted.has(i.id) });
+        const authed = h => h && h.Authorization === 'Bearer tok-' + FAKE_ID;
+        const res = (status, data) => ({ status, data });
+        return function (path, o) {
+            const m = (o.method || 'GET').toUpperCase(), h = o.headers || {};
+            let b = {}; try { b = o.body ? JSON.parse(o.body) : {}; } catch (e) { /* none */ }
+            if (path === '/ideas' && m === 'GET') return res(200, { ideas: ideas.map(i => authed(h) ? view(i) : Object.assign({}, i, { mine: false })) });
+            if (path === '/login' && m === 'POST') {
+                return readId(b.phrase) === FAKE_ID ? res(200, { token: 'tok-' + FAKE_ID, name: FAKE_ID, exp: Date.now() / 1000 + 86400 })
+                                                    : res(401, { error: 'That ID is not on the list.' });
+            }
+            if (!authed(h)) return res(401, { error: 'Sign in first.' });
+            if (path === '/me') return res(200, { name: FAKE_ID });
+            if (path === '/ideas' && m === 'POST') {
+                if (made >= FAKE_PROPOSALS) return res(429, { error: 'That is enough ideas for now. Try again later.' });
+                const t = String(b.title || '').trim(), d = String(b.body || '').trim();
+                if (!t || t.length > TITLE_MAX || d.length > BODY_MAX || GAME_LIST.indexOf(b.game) < 0) return res(400, { error: 'That idea did not look right.' });
+                made++;
+                const i = { id: 'u' + (++seq), title: t, body: d, game: b.game, by: FAKE_ID, votes: 0, mine: false, status: 'OPEN', at: Math.floor(Date.now() / 1000) };
+                ideas.push(i); return res(200, view(i));
+            }
+            const v = /^\/ideas\/([^/]+)\/vote$/.exec(path);
+            if (v && m === 'POST') {
+                const i = ideas.find(x => x.id === decodeURIComponent(v[1]));
+                if (!i) return res(404, { error: 'No such idea.' });
+                if (voted.has(i.id)) { voted.delete(i.id); i.votes--; } else { voted.add(i.id); i.votes++; }
+                return res(200, { votes: i.votes, mine: voted.has(i.id) });
+            }
+            return res(404, { error: 'Not found.' });
+        };
+    }
+    const fake = MOCK ? fakeWorker() : null;
+    let token = load(TOKEN_KEY) || '';
+
+    // every call comes back as { ok, status, data }; status 0 means the network failed
+    async function api(path, o) {
+        o = o || {};
+        const headers = {};
+        if (o.body) headers['Content-Type'] = 'application/json';
+        if (token && o.auth !== false) headers.Authorization = 'Bearer ' + token;
+        const init = { method: o.method || 'GET', headers, body: o.body ? JSON.stringify(o.body) : undefined };
+        try {
+            if (fake) {
+                await new Promise(r => setTimeout(r, 120));
+                const r = fake(path, init);
+                return { ok: r.status >= 200 && r.status < 300, status: r.status, data: r.data };
+            }
+            const r = await fetch(API_URL + path, init);
+            let data = null; try { data = await r.json(); } catch (e) { /* not JSON */ }
+            return { ok: r.ok, status: r.status, data: data || {} };
+        } catch (e) { return { ok: false, status: 0, data: {} }; }
+    }
+    // one plain line for whatever went wrong
+    function why(r, fallback) {
+        if (r.status === 0) return 'Cannot reach the board right now. Try again in a moment.';
+        if (r.status === 401) return r.data && r.data.error ? String(r.data.error) : 'Your sign-in has run out. Sign in again.';
+        if (r.status === 429) return r.data && r.data.error ? String(r.data.error) : 'Slow down a little, then try again.';
+        return r.data && r.data.error ? String(r.data.error) : fallback;
+    }
+
+    // =======================================================================
+    // state
+    // =======================================================================
+    const TABS = [['play', 'Play'], ['news', 'News'], ['patch', 'Patch notes'], ['ideas', 'Ideas'], ['coming', 'Coming']];
+    const TOOLS = [['news', 'News', 'tNews'], ['ideas', 'Ideas', 'tFriends'], ['boards', 'Boards', 'tServers'], ['settings', 'Settings', 'tSettings'], ['support', 'Support', 'tSupport']];
+    const STATUS_ORDER = ['OPEN', 'PLANNED', 'DONE', 'NOT NOW'];
+    const COMING_ICONS = ['unknown', 'unknown2', 'unknown3'];
+    const OPTS_KEY = 'brandon-on-opts', READ_KEY = 'brandon-on-read';
+
+    const GAMES = [
+        { id: 'brandon', name: 'BRANDON', icon: 'brandon', href: 'brandon.html', best: () => fmt(brandonBest()) },
+        { id: 'brandon2', name: 'BRANDON 2', icon: 'brandon2', href: 'brandon2.html', best: () => fmt(brandon2Best()) }
+    ];
+    const gameOf = name => GAMES.find(g => g.name === name);
+    const latest = name => FEED.patches.find(p => p.g === name);
+    const hidden = Array.from({ length: FEED.coming }, (_, i) => ({ id: 'x' + (i + 1), icon: COMING_ICONS[i % COMING_ICONS.length] }));
+    const BOARDS = [
+        { id: 'b1', g: GAMES[0], t: 'Top ten', who: 'Open the game to see it.' },
+        { id: 'b2', g: GAMES[1], t: 'One table per stage, and a total', who: 'Open the game to see it.' }
+    ];
+
+    let opts = {}; try { opts = JSON.parse(load(OPTS_KEY) || '{}') || {}; } catch (e) { opts = {}; }
+    let readIds = {}; try { (JSON.parse(load(READ_KEY) || '[]') || []).forEach(k => { readIds[k] = 1; }); } catch (e) { readIds = {}; }
+    const state = { view: 'play', sel: null, fold: {}, sort: { ideas: 1 }, msg: '', refocus: null };
+    let user = null;                  // { name } once signed in
+    let ideas = [], ideasState = BOARD_ON ? 'loading' : 'sample';   // loading | ok | error | sample
+    const busy = {};                  // idea ids with a vote in flight
+
+    // ---- ideas -------------------------------------------------------------------
+    async function loadIdeas() {
+        if (!BOARD_ON) { ideas = SAMPLE_IDEAS(); ideasState = 'sample'; return; }
+        const r = await api('/ideas');
+        if (r.ok && r.data && Array.isArray(r.data.ideas)) {
+            ideas = r.data.ideas.filter(i => i && i.id != null); ideasState = 'ok';
+        } else {
+            if (r.status === 401 && token) { dropToken(); }
+            ideasState = ideas.length ? 'ok' : 'error';
+            if (ideas.length) say(why(r, 'Could not refresh the ideas.'));
+        }
+        render();
+    }
+    // the read-only board shown until the Worker is live
+    function SAMPLE_IDEAS() {
+        return [
+            { id: 's1', title: 'Daily seed: one run a day, same bricks for everyone', body: 'Everyone plays the same board once a day.', game: 'BRANDON', by: 'sample', votes: 41, mine: false, status: 'OPEN' },
+            { id: 's2', title: 'More paddles', body: 'Always more paddles.', game: 'BRANDON 2', by: 'sample', votes: 28, mine: false, status: 'OPEN' },
+            { id: 's3', title: 'Ghost of your best run', body: 'A faint copy of your best run, to race.', game: 'BRANDON', by: 'sample', votes: 19, mine: false, status: 'OPEN' },
+            { id: 's4', title: 'A colour-blind palette', body: 'An option for the capsule colours.', game: 'BRAND-ON', by: 'sample', votes: 12, mine: false, status: 'PLANNED' },
+            { id: 's5', title: 'Practice mode for single levels', body: 'Pick a level and just play it.', game: 'BRANDON 2', by: 'sample', votes: 7, mine: false, status: 'OPEN' }
+        ];
+    }
+
+    // ---- sign in -------------------------------------------------------------------
+    function setUser(u) {
+        user = u;
+        $('who').hidden = !u; $('who').textContent = u ? u.name : '';
+        $('bSign').textContent = u ? 'Sign out' : 'Sign in';
+    }
+    function dropToken() { token = ''; drop(TOKEN_KEY); setUser(null); }
+    async function checkToken() {
+        if (!token || !BOARD_ON) return;
+        const r = await api('/me');
+        if (r.ok && r.data && r.data.name) setUser({ name: String(r.data.name) });
+        else if (r.status === 401) dropToken();
+        // a network failure keeps the token, and the next call tries it again
+    }
+    function signOut() {
+        dropToken(); say('Signed out.');
+        ideas.forEach(i => { i.mine = false; });
+        render(); if (BOARD_ON) loadIdeas();
+    }
+    function signInDialog(why0, then) {
+        const f = el('div');
+        if (!BOARD_ON) {
+            f.appendChild(el('p', '', 'Signing in opens soon, together with voting.'));
+            modal('Sign in', f, [{ t: 'Close', primary: true }]);
+            return;
+        }
+        if (why0) f.appendChild(el('p', '', why0));
+        f.appendChild(el('p', '', 'Type your ID: two words, like amber-otter. IDs are handed out by Paul, so there is nothing to sign up for and no password.'));
+        const lab = el('label', '', 'Your ID'); lab.htmlFor = 'idIn'; f.appendChild(lab);
+        const inp = el('input'); inp.id = 'idIn'; inp.type = 'text'; inp.autocomplete = 'off'; inp.spellcheck = false; inp.maxLength = 60;
+        inp.setAttribute('autocapitalize', 'off'); inp.setAttribute('autocorrect', 'off'); inp.setAttribute('aria-describedby', 'idHint idErr');
+        f.appendChild(inp);
+        const hint = el('p', 'hint'); hint.id = 'idHint'; f.appendChild(hint);
+        const err = el('p', 'err'); err.id = 'idErr'; err.setAttribute('role', 'alert'); f.appendChild(err);
+        inp.oninput = () => { const r = readId(inp.value); hint.textContent = r ? 'Reads as: ' + r : ''; };
+        modal('Sign in', f, [{ t: 'Cancel' }, { t: 'Sign in', primary: true, keep: true }], {
+            focus: inp,
+            submit: async (close, setBusy) => {
+                const typed = inp.value;
+                if (!readId(typed)) { err.textContent = 'Type your ID first.'; inp.focus(); return; }
+                err.textContent = ''; setBusy(true);
+                const r = await api('/login', { method: 'POST', body: { phrase: typed }, auth: false });
+                setBusy(false);
+                if (r.ok && r.data && r.data.token) {
+                    token = String(r.data.token); save(TOKEN_KEY, token);
+                    setUser({ name: String(r.data.name || readId(typed)) });
+                    close(); say('Signed in as ' + user.name + '.');
+                    loadIdeas();
+                    if (then) then();
+                } else {
+                    err.textContent = r.status === 401 ? (r.data && r.data.error ? String(r.data.error) : 'That ID is not on the list.') : why(r, 'Could not sign in.');
+                    inp.focus(); inp.select();
+                }
+            }
+        });
+    }
+
+    // ---- vote and propose ------------------------------------------------------------
+    function needSignIn(msg, then) {
+        if (!BOARD_ON) { say('Voting opens soon.'); return true; }
+        if (!user) { signInDialog(msg, then); return true; }
+        return false;
+    }
+    async function vote(i) {
+        if (needSignIn('Sign in to vote.', () => vote(i))) return;
+        if (busy[i.id]) return;
+        busy[i.id] = 1; state.refocus = i.id; render();
+        const r = await api('/ideas/' + encodeURIComponent(i.id) + '/vote', { method: 'POST' });
+        delete busy[i.id];
+        if (r.ok && r.data && typeof r.data.votes === 'number') {
+            i.votes = r.data.votes; i.mine = !!r.data.mine; say(i.mine ? 'Voted.' : 'Vote removed.');
+        } else {
+            if (r.status === 401) { dropToken(); say('Your sign-in has run out. Sign in again to vote.'); }
+            else say(why(r, 'Could not record that vote.'));
+        }
+        state.refocus = i.id; render();
+    }
+    function propose() {
+        if (needSignIn('Sign in to propose an idea.', propose)) return;
+        const f = el('div');
+        const l1 = el('label', '', 'Idea'); l1.htmlFor = 'pT'; const c1 = el('span', 'cnt'); l1.appendChild(c1); f.appendChild(l1);
+        const t = el('input'); t.id = 'pT'; t.type = 'text'; t.maxLength = TITLE_MAX; t.autocomplete = 'off'; f.appendChild(t);
+        const l2 = el('label', '', 'More detail (optional)'); l2.htmlFor = 'pB'; const c2 = el('span', 'cnt'); l2.appendChild(c2); f.appendChild(l2);
+        const b = el('textarea'); b.id = 'pB'; b.maxLength = BODY_MAX; f.appendChild(b);
+        const l3 = el('label', '', 'About'); l3.htmlFor = 'pG'; f.appendChild(l3);
+        const g = el('select'); g.id = 'pG';
+        GAME_LIST.forEach(n => { const o = el('option', '', n); o.value = n; g.appendChild(o); });
+        f.appendChild(g);
+        const err = el('p', 'err'); err.setAttribute('role', 'alert'); f.appendChild(err);
+        const count = () => { c1.textContent = t.value.length + '/' + TITLE_MAX; c2.textContent = b.value.length + '/' + BODY_MAX; };
+        t.oninput = b.oninput = count; count();
+        modal('Propose an idea', f, [{ t: 'Cancel' }, { t: 'Send', primary: true, keep: true }], {
+            focus: t,
+            submit: async (close, setBusy) => {
+                const title = t.value.trim();
+                if (!title) { err.textContent = 'Give the idea a title first.'; t.focus(); return; }
+                err.textContent = ''; setBusy(true);
+                const r = await api('/ideas', { method: 'POST', body: { title, body: b.value.trim(), game: g.value } });
+                setBusy(false);
+                if (r.ok && r.data && r.data.id != null) {
+                    ideas.push(r.data); state.sel = String(r.data.id); state.fold.OPEN = false; state.view = 'ideas';
+                    close(); say('Idea sent. Thank you.'); render();
+                } else {
+                    if (r.status === 401) { dropToken(); close(); say('Your sign-in has run out. Sign in again to propose.'); return; }
+                    err.textContent = why(r, 'Could not send that idea.');
+                }
+            }
+        });
+    }
+
+    // =======================================================================
+    // views
+    // =======================================================================
+    function nameCell(ic, title, sub) {
+        const d = el('div', 'nm'); const i = el('span', 'ic'); i.appendChild(icon(ic)); d.appendChild(i);
+        const t = el('span', 'tx'); t.appendChild(document.createTextNode(title));
+        if (sub) t.appendChild(el('span', 'sub', sub)); d.appendChild(t); return d;
+    }
+    const cell = (c, cls) => { const d = el('div', cls || ''); if (typeof c === 'string') d.textContent = c; else if (c) d.appendChild(c); return d; };
+    const ready = () => { const d = el('div', 'st'); d.appendChild(icon('star')); d.appendChild(document.createTextNode('100% - Ready')); return d; };
+    function linkTo(text, view) {
+        const b = el('button', 'lnk', text); b.type = 'button';
+        b.onclick = e => { e.stopPropagation(); go(view); };
+        return b;
+    }
+    function voteBtn(i) {
+        const b = el('button', 'btn small' + (i.mine ? ' got' : ''), i.mine ? 'Voted' : 'Vote');
+        b.type = 'button'; b.dataset.vote = i.id; b.disabled = !!busy[i.id];
+        b.setAttribute('aria-pressed', i.mine ? 'true' : 'false');
+        b.setAttribute('aria-label', (i.mine ? 'Remove your vote for ' : 'Vote for ') + i.title);
+        b.onclick = e => { e.stopPropagation(); state.sel = String(i.id); vote(i); };
+        return b;
+    }
+    const newsIcon = g => g === 'Brand-On' ? 'paper' : g === 'BRANDON' ? 'brandon' : 'brandon2';
+    const ideaStatus = i => STATUS_ORDER.indexOf(i.status) >= 0 ? i.status : 'OPEN';
+
+    function ideasSub() {
+        if (ideasState === 'sample') return 'Sample board. Voting opens soon.';
+        if (MOCK) return 'Sample board (test mode). Sign in with the ID ' + FAKE_ID + '.';
+        return 'Propose something, vote for what you want next';
+    }
+
+    const VIEWS = {
+        news: {
+            title: 'News', sub: () => 'Newest first',
+            cols: [{ h: 'Headline', w: '1fr' }, { h: 'Game', w: '96px', o: 1 }, { h: 'Date', w: '96px' }],
+            left: 'Mark all read', right: () => 'Read',
+            build() { return FEED.news.map(n => ({ id: n.id, news: n, name: n.t, unread: !readIds[n.id], cells: [nameCell(newsIcon(n.g), n.t), cell(n.g, 'o'), n.date], d: [n.t, n.d] })); }
+        },
+        patch: {
+            title: 'Patch notes', sub: () => 'What changed, and when',
+            cols: [{ h: 'Version', w: '1fr' }, { h: 'Game', w: '96px', o: 1 }, { h: 'Date', w: '96px' }],
+            left: 'Copy', right: () => 'Open game',
+            build() {
+                const out = [];
+                ['BRANDON 2', 'BRANDON'].forEach(g => {
+                    const list = FEED.patches.filter(p => p.g === g);
+                    out.push({ sec: g, n: list.length });
+                    if (!state.fold[g]) list.forEach(p => out.push({ id: p.id, game: gameOf(g), name: g + ' ' + (p.v || 'update'), cells: [nameCell('notes', p.v || 'Update', p.t), cell(p.g, 'o'), p.date], d: [p.g + ' ' + (p.v || 'update') + ', ' + p.date, p.t] }));
+                });
+                return out;
+            }
+        },
+        ideas: {
+            title: 'Ideas', sub: ideasSub,
+            cols: [{ h: 'Idea', w: '1fr' }, { h: 'From', w: '96px', o: 1 }, { h: 'Votes', w: '60px', sort: 1 }, { h: '', w: '66px' }],
+            left: 'Propose...', right: () => { const r = cur(); return r && r.idea && r.idea.mine ? 'Remove vote' : 'Vote'; },
+            build() {
+                if (ideasState === 'loading') return [{ note: 'Loading ideas...' }];
+                if (ideasState === 'error') return [{ note: 'Cannot reach the board right now. Open this tab again in a moment.' }];
+                const out = [];
+                STATUS_ORDER.forEach(s => {
+                    const list = ideas.filter(i => ideaStatus(i) === s);
+                    if (!list.length && s !== 'OPEN') return;
+                    out.push({ sec: s, n: list.length });
+                    if (state.fold[s]) return;
+                    list.slice().sort((a, b) => (b.votes - a.votes) * state.sort.ideas).forEach(i => {
+                        const id = String(i.id);
+                        out.push({ id, idea: i, name: i.title, cells: [nameCell('idea', i.title, i.game), cell(String(i.by), 'o'), cell(String(i.votes), 'num'), cell(voteBtn(i))], d: ideaDetail(i) });
+                    });
+                });
+                if (!out.some(r => r.id)) out.push({ note: 'No ideas yet. Be the first: press Propose.' });
+                return out;
+            }
+        },
+        boards: {
+            title: 'Boards', sub: () => 'Public leaderboards, one per game',
+            cols: [{ h: 'Board', w: '1fr' }, { h: 'Where', w: '200px', o: 1 }],
+            left: 'Properties', right: () => 'Open game',
+            build() { return BOARDS.map(b => ({ id: b.id, game: b.g, name: b.g.name + ' board', cells: [nameCell(b.g.icon, b.g.name, b.t), cell(b.who, 'o')], d: [b.g.name, b.t + '. Boards live inside the game.'] })); }
+        },
+        coming: {
+            title: 'Coming', sub: () => 'Nothing here is announced',
+            cols: [{ h: 'Title', w: '1fr' }, { h: 'Status', w: '110px' }, { h: 'Release', w: '70px', o: 1 }],
+            left: 'Properties', right: null,
+            build() { return [{ sec: 'NOT INSTALLED', n: hidden.length }].concat(state.fold['NOT INSTALLED'] ? [] : hidden.map(x => ({ id: x.id, grey: 1, x, name: '???', cells: [nameCell(x.icon, '???'), 'Not announced', cell('???', 'o')], d: ['???', 'Not announced.'] }))); }
+        }
+    };
+    function ideaDetail(i) {
+        const n = i.votes, line = n + ' vote' + (n === 1 ? '' : 's') + (i.mine ? ', one of them yours' : '') + '. ' + ideaStatus(i) + '. ' + i.game + '. From ' + i.by + (when(i.at) ? ', ' + when(i.at) : '') + '.';
+        return [i.title, line, i.body || ''];
+    }
+
+
+    // =======================================================================
+    // the Play tab: a hero that rotates through four slides, the same four as a strip beside it,
+    // a Discover row of tiles, and My games with the real Launch buttons and Best scores
+    // =======================================================================
+    const SLIDE_MS = 7000;                 // how long a slide stays; paused while hovered or focused
+    const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let slide = 0, slideTimer = 0, slideHold = false;
+    const homeEl = {};                     // persistent hero parts, so a rotation never drops keyboard focus
+
+    function slides() {
+        const n = FEED.news[0], p = FEED.patches[0];
+        const open = (view, id) => () => { state.sel = id; go(view); };
+        return [
+            { name: 'BRANDON 2', sub: 'Play', ic: 'brandon2', art: 'brandon2', head: 'BRANDON 2', line: 'The sequel is here.', act: 'PLAY', run: () => { location.href = gameOf('BRANDON 2').href; } },
+            { name: 'BRANDON', sub: 'Play', ic: 'brandon', art: 'brandon', head: 'BRANDON', line: 'Where it all started.', act: 'PLAY', run: () => { location.href = gameOf('BRANDON').href; } },
+            n && { name: 'News', sub: n.date, ic: 'paper', art: 'news', head: 'NEWS', line: n.t, act: 'READ', run: open('news', n.id) },
+            p && { name: 'Patch notes', sub: p.g + (p.v ? ' ' + p.v : ''), ic: 'notes', art: 'patch', head: 'PATCH NOTES', line: p.g + (p.v ? ' ' + p.v : '') + ': ' + p.t, act: 'READ', run: open('patch', p.id) }
+        ].filter(Boolean);
+    }
+
+    // one big flat device per slide, only ever the two photos, tinted
+    function drawArt(kind, W, H) {
+        const { c, g } = mk(W, H), cx = W / 2, cy = H / 2;
+        if (kind === 'brandon') {
+            const s = H * .8 / HEAD_AR;
+            put(g, head(s, C.dark), cx + 7, cy + 7, -.05); put(g, head(s), cx, cy, -.05);
+        } else if (kind === 'brandon2') {
+            const R = Math.min(W * .47, H * .42), n = 9;
+            for (let i = 0; i < n; i++) { const a = -Math.PI / 2 + i * Math.PI * 2 / n; put(g, head(H * .12, i % 2 ? C.gold : C.olive), cx + Math.cos(a) * R, cy + Math.sin(a) * R, a + Math.PI / 2); }
+            const bs = Math.min(W * .6 / BODY_AR, H * .34);
+            put(g, body(bs, C.dark), cx + 3, cy + 3); put(g, body(bs, C.gold), cx, cy, -.04);
+        } else if (kind === 'news') {
+            const s = H * .55 / HEAD_AR;
+            put(g, head(s, C.gold), cx, cy - H * .06, .1);
+            put(g, head(s * .42, C.olive), cx - s * 1.05, cy + H * .24, -.15); put(g, head(s * .42, C.mid), cx + s * 1.05, cy + H * .24, .15);
+        } else {
+            const s = Math.min(W * .7 / BODY_AR, H * .2), inks = [C.olive, C.mid, C.gold, C.text];
+            inks.forEach((ink, i) => put(g, body(s, ink), cx + (i % 2 ? 7 : -7), cy + (i - 1.5) * s * 1.18, (i % 2 ? .05 : -.05)));
+        }
+        return c;
+    }
+    // the headline: BrandonScript at the biggest size that fits, plain bold text until it exists
+    function headline(text, avail) {
+        for (let size = 54; size >= 18; size -= 4) {
+            size = Math.max(size, 20);
+            const c = scripted(text, size, { ink: C.text, weight: .105, mortar: .2, mortarInk: '#35290a', readable: 1 });
+            if (!c) break;
+            if (parseFloat(c.style.width) <= avail || size === 20) { c.style.marginTop = (-size * .1) + 'px'; return c; }
+        }
+        return el('span', 'plain', text);
+    }
+    function paintHero() {
+        const S = slides(); if (slide >= S.length) slide = 0;
+        const s = S[slide], h = homeEl;
+        h.hd.textContent = ''; h.hd.appendChild(headline(s.head, h.txt.clientWidth - 30));
+        h.line.textContent = s.line;
+        h.go.textContent = s.act; h.go.setAttribute('aria-label', s.act + ': ' + s.name);
+        h.go.onclick = s.run;
+        h.hero.setAttribute('aria-label', s.name);
+        const W = Math.round(h.hero.clientWidth * (innerWidth <= 600 ? .4 : .46)), H = h.hero.clientHeight;
+        h.art.textContent = '';
+        if (headImg && bodyImg && W > 0) { try { h.art.appendChild(drawArt(s.art, W, H)); } catch (e) { /* no art */ } }
+        h.side.forEach((b, i) => { b.classList.toggle('on', i === slide); b.setAttribute('aria-pressed', i === slide ? 'true' : 'false'); });
+    }
+    function startRot() {
+        stopRot();
+        if (reduceMotion || slideHold || state.view !== 'play' || openModal) return;
+        slideTimer = setTimeout(() => { slide = (slide + 1) % slides().length; paintHero(); startRot(); }, SLIDE_MS);
+    }
+    function stopRot() { clearTimeout(slideTimer); slideTimer = 0; }
+
+    function tile(kind, o) {
+        const t = el(o.go ? 'button' : 'div', 'tile' + (o.dark ? ' dark' : ''));
+        if (o.go) { t.type = 'button'; t.onclick = o.go; }
+        const th = el('div', 'th'); th.appendChild(icon(o.ic)); if (o.title) th.appendChild(label(o.title, 14)); t.appendChild(th);
+        if (o.text) t.appendChild(el('div', 'tt', o.text));
+        if (o.when) t.appendChild(el('div', 'td', o.when));
+        if (o.aria) t.setAttribute('aria-label', o.aria);
+        return t;
+    }
+    function updateHome() {
+        const h = homeEl;
+        if (!h.hero) buildHome();
+        paintHero();
+        // Discover
+        const n = FEED.news[0], p = FEED.patches[0], d = h.tiles; d.textContent = '';
+        if (n) d.appendChild(tile('news', { ic: 'paper', title: 'NEWS', text: n.t, when: n.date, go: () => { state.sel = n.id; go('news'); }, aria: 'News: ' + n.t }));
+        if (p) d.appendChild(tile('patch', { ic: 'notes', title: 'PATCHES', text: p.g + ': ' + p.t, when: p.date, go: () => { state.sel = p.id; go('patch'); }, aria: 'Patch note: ' + p.t }));
+        const top = ideas.slice().sort((a, b) => b.votes - a.votes)[0];
+        const it = ideasState === 'loading' ? 'Loading ideas...' : top ? top.title : 'Be the first to propose something.';
+        d.appendChild(tile('ideas', { ic: 'idea', title: 'IDEAS', text: it, when: top ? top.votes + ' vote' + (top.votes === 1 ? '' : 's') + (ideasState === 'sample' ? ' (sample)' : '') : '', go: () => { if (top) state.sel = String(top.id); go('ideas'); }, aria: 'Ideas board' }));
+        hidden.slice(0, 2).forEach(x => d.appendChild(tile('x', { ic: x.icon, text: '???', dark: 1, aria: 'Not announced' })));
+        // My games
+        const m = h.mine; m.textContent = '';
+        GAMES.forEach(g => {
+            const r = el('div', 'mg'); const ic = el('span', 'ic'); ic.appendChild(icon(g.icon)); r.appendChild(ic);
+            const nm = el('div', 'nm2', g.name); nm.appendChild(el('span', '', 'Best: ' + g.best())); r.appendChild(nm);
+            const b = el('button', 'btn small', 'Launch'); b.type = 'button'; b.setAttribute('aria-label', 'Launch ' + g.name);
+            b.onclick = () => { location.href = g.href; }; r.appendChild(b);
+            m.appendChild(r);
+        });
+        h.dl.textContent = ''; h.dl.appendChild(label('DISCOVER', 16)); h.ml.textContent = ''; h.ml.appendChild(label('MY GAMES', 16));
+    }
+    function buildHome() {
+        const home = $('home'), h = homeEl; home.textContent = '';
+        const feat = el('div', 'feat'); h.feat = feat;
+        h.hero = el('section', 'hero'); h.art = el('div', 'art'); h.art.setAttribute('aria-hidden', 'true'); h.art.style.cssText = 'position:absolute;right:0;top:0;bottom:0;';
+        h.txt = el('div', 'txt'); h.hd = el('h2', 'hd'); h.line = el('div', 'line'); h.go = el('button', 'btn big'); h.go.type = 'button';
+        h.txt.appendChild(h.hd); h.txt.appendChild(h.line); h.txt.appendChild(h.go);
+        h.hero.appendChild(h.art); h.hero.appendChild(h.txt);
+        const side = el('div', 'side'); side.setAttribute('role', 'group'); side.setAttribute('aria-label', 'Featured');
+        h.side = slides().map((s, i) => {
+            const b = el('button', 'sl'); b.type = 'button'; b.setAttribute('aria-label', s.name);
+            const ic = el('span', 'ic'); ic.appendChild(icon(s.ic)); b.appendChild(ic);
+            const tx = el('span', 'nm3', s.name); tx.appendChild(el('span', 'sub', s.sub)); b.appendChild(tx);
+            b.onclick = () => { slide = i; paintHero(); startRot(); };
+            side.appendChild(b); return b;
+        });
+        feat.appendChild(h.hero); feat.appendChild(side);
+        // paused while the pointer or focus is anywhere on it
+        feat.addEventListener('mouseenter', () => { slideHold = true; stopRot(); });
+        feat.addEventListener('mouseleave', () => { slideHold = feat.contains(document.activeElement); startRot(); });
+        feat.addEventListener('focusin', () => { slideHold = true; stopRot(); });
+        feat.addEventListener('focusout', () => { slideHold = false; startRot(); });
+        h.dl = el('div', 'hsec'); h.tiles = el('div', 'tiles'); h.ml = el('div', 'hsec'); h.mine = el('div', 'mine');
+        [feat, h.dl, h.tiles, h.ml, h.mine].forEach(e => home.appendChild(e));
+    }
+
+    // ---- render --------------------------------------------------------------
+    let rows = [];
+    const cur = () => rows.find(r => r.id === state.sel);
+    function syncTabs() {
+        document.querySelectorAll('.tab').forEach(t => { const on = t.dataset.v === state.view; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+        document.querySelectorAll('.ti').forEach(t => t.classList.toggle('on', t.dataset.v === state.view));
+        const tab = document.querySelector('.tab.on'); if (tab) $('panel').setAttribute('aria-labelledby', tab.id); else $('panel').removeAttribute('aria-labelledby');
+    }
+    function render() {
+        const isHome = state.view === 'play';
+        document.querySelectorAll('.std').forEach(e => { e.hidden = isHome; });
+        $('home').hidden = !isHome;
+        if (isHome) { syncTabs(); updateHome(); startRot(); return; }
+        stopRot();
+        const v = VIEWS[state.view];
+        $('hTitle').textContent = v.title; $('hSub').textContent = v.sub();
+        const full = v.cols.map(c => c.w).join(' '), small = v.cols.filter(c => !c.o).map(c => c.w).join(' ');
+        const win = $('win'); win.style.setProperty('--cols', full); win.style.setProperty('--colsm', small);
+        const ch = $('cols'); ch.textContent = '';
+        v.cols.forEach(c => {
+            const d = el(c.sort ? 'button' : 'div', c.o ? 'o' : '');
+            d.appendChild(document.createTextNode(c.h));
+            if (c.sort) {
+                d.type = 'button'; d.setAttribute('aria-label', 'Sort by ' + c.h);
+                d.appendChild(icon(state.sort[state.view] > 0 ? 'sortDown' : 'sortUp'));
+                d.onclick = () => { state.sort[state.view] = -state.sort[state.view]; render(); };
+            }
+            ch.appendChild(d);
+        });
+        rows = v.build();
+        const L = $('list'), keep = L.scrollTop; L.textContent = '';
+        L.setAttribute('aria-label', v.title);
+        const real = rows.filter(r => r.id);
+        if (!real.some(r => r.id === state.sel)) state.sel = real.length ? real[0].id : null;
+        rows.forEach(r => {
+            if (r.sec) { L.appendChild(secEl(r)); return; }
+            if (r.note) { L.appendChild(el('div', 'note', r.note)); return; }
+            const e = el('div', 'row' + (r.grey ? ' grey' : '') + (r.unread ? ' unread' : '') + (r.id === state.sel ? ' sel' : ''));
+            e.id = 'row-' + r.id; e.setAttribute('role', 'option'); e.setAttribute('aria-selected', r.id === state.sel ? 'true' : 'false');
+            e.setAttribute('aria-label', r.name + (r.unread ? ', unread' : ''));
+            r.cells.forEach((c, i) => { const cl = v.cols[i] && v.cols[i].o; const n = typeof c === 'string' ? el('div', '', c) : c; if (cl) n.classList.add('o'); e.appendChild(n); });
+            e.onclick = () => { state.sel = r.id; state.msg = ''; render(); };
+            e.ondblclick = () => primary();
+            L.appendChild(e);
+        });
+        if (state.sel) L.setAttribute('aria-activedescendant', 'row-' + state.sel); else L.removeAttribute('aria-activedescendant');
+        L.scrollTop = keep;
+        const sel = L.querySelector('.row.sel');
+        if (sel && state.keyNav) { const top = sel.offsetTop, bot = top + sel.offsetHeight; if (top < L.scrollTop) L.scrollTop = top; else if (bot > L.scrollTop + L.clientHeight) L.scrollTop = bot - L.clientHeight; }
+        state.keyNav = false;
+        $('bLeft').textContent = v.left;
+        const rl = v.right ? v.right() : '';
+        $('bRight').textContent = rl; $('bRight').classList.toggle('hide', !v.right);
+        const can = canPrimary();
+        $('bRight').classList.toggle('dis', !can); $('bRight').setAttribute('aria-disabled', can ? 'false' : 'true');
+        detail();
+        syncTabs();
+        if (state.refocus != null) {
+            const b = L.querySelector('[data-vote="' + String(state.refocus).replace(/"/g, '') + '"]');
+            if (b && !b.disabled) b.focus();
+            state.refocus = null;
+        }
+        sync();
+    }
+    function secEl(r) {
+        const folded = state.fold[r.sec];
+        const s = el('button', 'sec'); s.type = 'button'; s.setAttribute('aria-expanded', folded ? 'false' : 'true'); s.setAttribute('aria-label', r.sec + ', ' + r.n);
+        const b = el('div', 'box'); b.appendChild(icon(folded ? 'plus' : 'minus')); s.appendChild(b);
+        const l = el('span', 'lab'); l.appendChild(label(r.sec, 16)); s.appendChild(l);
+        s.onclick = () => { state.fold[r.sec] = !state.fold[r.sec]; render(); };
+        return s;
+    }
+    function canPrimary() {
+        const r = cur(); if (!r) return false;
+        if (state.view === 'patch' || state.view === 'boards') return !!r.game;
+        if (state.view === 'coming') return false;
+        return true;
+    }
+    function detail() {
+        const r = cur(), d = $('detail'); d.textContent = '';
+        if (state.msg) d.appendChild(el('div', 'say', state.msg));
+        if (!r || !r.d) return;
+        d.appendChild(el('b', '', r.d[0]));
+        r.d.slice(1).forEach(t => { if (t) { d.appendChild(el('br')); d.appendChild(document.createTextNode(t)); } });
+    }
+    let sayTimer = 0;
+    function say(msg) {
+        state.msg = msg; $('sr').textContent = ''; setTimeout(() => { $('sr').textContent = msg; }, 30);
+        clearTimeout(sayTimer); sayTimer = setTimeout(() => { state.msg = ''; detail(); }, 6000);
+        detail();
+    }
+    function go(view) {
+        state.view = view; state.msg = '';
+        if (view === 'ideas') { if (BOARD_ON && ideasState !== 'loading') { if (ideasState === 'error') ideasState = 'loading'; loadIdeas(); } }
+        render();
+    }
+
+    function primary() {
+        const r = cur(); if (!r || !canPrimary()) return;
+        if (state.view === 'patch' || state.view === 'boards') { location.href = r.game.href; return; }
+        if (state.view === 'ideas') { vote(r.idea); return; }
+        if (state.view === 'news') {
+            readIds[r.id] = 1; save(READ_KEY, JSON.stringify(Object.keys(readIds)));
+            const body = el('div'); body.appendChild(el('p', '', r.news.g + ', ' + r.news.date)); body.appendChild(el('p', '', r.news.d));
+            modal(r.news.t, body, [{ t: 'Close', primary: true }]); render();
+        }
+    }
+    function secondary() {
+        const r = cur(), v = state.view;
+        if (v === 'ideas') { propose(); return; }
+        if (v === 'news') { FEED.news.forEach(n => { readIds[n.id] = 1; }); save(READ_KEY, JSON.stringify(Object.keys(readIds))); render(); return; }
+        if (v === 'patch') {
+            if (r && r.d) {
+                const text = r.d.join('\n');
+                const done = ok => say(ok ? 'Copied.' : 'Could not copy that.');
+                try { navigator.clipboard.writeText(text).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+            }
+            return;
+        }
+        if (r && r.game) {
+            const g = r.game, p = latest(g.name), f = el('div');
+            f.appendChild(el('p', '', g.name));
+            if (p && p.v) f.appendChild(el('p', '', 'Version ' + p.v.replace(/^v /, '')));
+            if (p) f.appendChild(el('p', '', 'Last update: ' + p.date));
+            f.appendChild(el('p', '', 'Best: ' + g.best()));
+            f.appendChild(el('p', '', 'Developer: Paul Brinnel'));
+            modal('Properties', f, [{ t: 'OK', primary: true }]);
+        } else if (r && r.x) {
+            const f = el('div'); f.appendChild(el('p', '', '???')); f.appendChild(el('p', '', 'Not announced.'));
+            modal('Properties', f, [{ t: 'OK', primary: true }]);
+        }
+    }
+
+    // ---- dialogs: focus kept inside, Escape closes, focus returns ------------------------
+    let openModal = null;
+    function modal(title, content, btns, o) {
+        o = o || {};
+        if (openModal) openModal.close();
+        const back = document.activeElement;
+        const m = el('div', 'modal'); const w = el('form', 'dlg');
+        w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.noValidate = true;
+        const tid = 'dlgT' + Date.now(); w.setAttribute('aria-labelledby', tid);
+        const t = el('div', 'title'); const ts = el('span', '', title); ts.id = tid; t.appendChild(ts); w.appendChild(t);
+        const body = el('div', 'body'); body.appendChild(content); w.appendChild(body);
+        const bw = el('div', 'btns'); w.appendChild(bw);
+        let pending = false;
+        const all = [];
+        const close = () => {
+            if (openModal !== h) return;
+            openModal = null; m.remove(); $('app').inert = false; document.removeEventListener('keydown', onKey, true);
+            if (back && back.focus && document.contains(back)) back.focus();
+        };
+        const setBusy = on => { pending = on; all.forEach(b => { b.disabled = on; }); };
+        btns.forEach(b => {
+            const e = el('button', 'btn', b.t); e.type = b.primary ? 'submit' : 'button'; all.push(e);
+            if (!b.primary) e.onclick = () => { if (!pending) close(); };
+            bw.appendChild(e);
+        });
+        w.onsubmit = ev => {
+            ev.preventDefault();
+            if (pending) return;
+            if (o.submit) o.submit(close, setBusy); else close();
+        };
+        const onKey = ev => {
+            if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); if (!pending) close(); return; }
+            if (ev.key !== 'Tab') return;
+            const f = [...w.querySelectorAll('input, textarea, select, button')].filter(x => !x.disabled);
+            if (!f.length) return;
+            const first = f[0], last = f[f.length - 1];
+            if (!w.contains(document.activeElement)) { ev.preventDefault(); first.focus(); }
+            else if (ev.shiftKey && document.activeElement === first) { ev.preventDefault(); last.focus(); }
+            else if (!ev.shiftKey && document.activeElement === last) { ev.preventDefault(); first.focus(); }
+        };
+        const h = { close };
+        m.onmousedown = e => { if (e.target === m && !pending) close(); };
+        m.appendChild(w); $('win').appendChild(m);
+        $('app').inert = true; document.addEventListener('keydown', onKey, true);
+        openModal = h;
+        (o.focus || bw.querySelector('button[type=submit]') || bw.querySelector('button')).focus();
+        return h;
+    }
+    function settings() {
+        const so = el('div');
+        const o = el('div', 'opt'); o.setAttribute('role', 'checkbox'); o.tabIndex = 0;
+        const cb = el('div', 'cb'); const draw = () => { cb.textContent = ''; if (opts.noBanner) cb.appendChild(icon('tick')); o.setAttribute('aria-checked', opts.noBanner ? 'true' : 'false'); };
+        o.appendChild(cb); o.appendChild(document.createTextNode('Hide the banner'));
+        const flip = () => { opts.noBanner = !opts.noBanner; save(OPTS_KEY, JSON.stringify(opts)); draw(); applyOpts(); };
+        o.onclick = flip; o.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); flip(); } };
+        draw(); so.appendChild(o);
+        modal('Settings', so, [{ t: 'OK', primary: true }]);
+    }
+    function support() {
+        const f = el('div');
+        f.appendChild(el('p', '', 'Something broken? Placeholder: a contact line goes here.'));
+        f.appendChild(el('p', '', 'Say which game, and what you were doing.'));
+        modal('Support', f, [{ t: 'Close', primary: true }]);
+    }
+    function applyOpts() { $('banner').style.display = opts.noBanner ? 'none' : ''; sync(); }
+
+    // ---- custom scrollbar (the list's native one is hidden) --------------------------------
+    function sync() {
+        const L = $('list'), trk = $('sTrk'), th = $('sThumb');
+        const r = L.scrollHeight - L.clientHeight, H = trk.clientHeight;
+        if (r <= 0 || !H) { th.style.display = 'none'; return; }
+        th.style.display = 'flex';
+        const tl = Math.max(26, H * L.clientHeight / L.scrollHeight);
+        th.style.height = tl + 'px'; th.style.top = (L.scrollTop / r) * (H - tl) + 'px';
+    }
+    function scrollbar() {
+        const L = $('list'), th = $('sThumb');
+        $('sUp').onclick = () => L.scrollBy(0, -40); $('sDn').onclick = () => L.scrollBy(0, 40);
+        L.addEventListener('scroll', sync); addEventListener('resize', () => { sync(); bond(); wordmark(); if (state.view === 'play' && homeEl.hero) paintHero(); });
+        let y0 = 0, s0 = 0;
+        th.onpointerdown = e => { y0 = e.clientY; s0 = L.scrollTop; th.setPointerCapture(e.pointerId); };
+        th.onpointermove = e => {
+            if (!th.hasPointerCapture(e.pointerId)) return;
+            const H = $('sTrk').clientHeight - th.offsetHeight; if (H <= 0) return;
+            L.scrollTop = s0 + (e.clientY - y0) * (L.scrollHeight - L.clientHeight) / H;
+        };
+        $('sTrk').onpointerdown = e => { if (e.target === $('sTrk')) L.scrollBy(0, (e.offsetY < th.offsetTop ? -1 : 1) * L.clientHeight * .8); };
+    }
+    // ---- keys on the list -------------------------------------------------------------------
+    function listKeys(e) {
+        const real = rows.filter(r => r.id), i = real.findIndex(r => r.id === state.sel);
+        let n = -1;
+        if (e.key === 'ArrowDown') n = Math.min(real.length - 1, i + 1);
+        else if (e.key === 'ArrowUp') n = Math.max(0, i - 1);
+        else if (e.key === 'Home') n = 0;
+        else if (e.key === 'End') n = real.length - 1;
+        else if (e.key === 'Enter') { e.preventDefault(); primary(); return; }
+        else return;
+        e.preventDefault();
+        if (n >= 0 && real[n]) { state.sel = real[n].id; state.msg = ''; state.keyNav = true; render(); }
+    }
+
+    // ---- the banner's brick-bond of heads, and the wordmark ------------------------------------
+    function bond() {
+        if (!headImg) return;
+        const b = $('banner'), c = $('bond'), W = b.clientWidth, H = b.clientHeight;
+        if (!W) return;
+        c.width = W * dpr; c.height = H * dpr; c.style.width = W + 'px'; c.style.height = H + 'px';
+        const g = c.getContext('2d'); g.scale(dpr, dpr);
+        const s = 16, hh = s * HEAD_AR, stepX = s * 1.18, stepY = hh * .62;
+        const p1 = head(s, '#434d3b'), p2 = head(s, '#485340');
+        for (let r = 0, y = 0; y < H + hh; r++, y += stepY) for (let x = (r % 2) * stepX / 2; x < W + s; x += stepX) put(g, (r + Math.round(x / stepX)) % 3 ? p1 : p2, x, y);
+        // one head lit, off to the right, in the one place the wordmark isn't
+        if (W > 520) put(g, head(s * 1.7, C.gold), W - 52, H / 2 + 2, .12);
+    }
+    function wordmark() {
+        const m = $('mark');
+        const small = innerWidth <= 600, size = small ? 30 : 46;
+        const c = scripted('BRAND-ON', size, { ink: C.text, weight: .105, mortar: .2, mortarInk: '#35290a', readable: 1 });
+        if (c) { m.textContent = ''; m.appendChild(c); m.style.top = small ? '2px' : '4px'; }
+        else { m.textContent = ''; const f = el('span', 'fallback', 'BRAND-ON'); m.appendChild(f); m.style.top = ''; }
+    }
+
+    // ---- boot -----------------------------------------------------------------------------------
+    // the page works as plain text first; the art is added when the photos arrive
+    function paintStatic() {
+        const put1 = (id, n) => { const e = $(id); e.textContent = ''; e.appendChild(icon(n)); };
+        put1('tIcon', 'titleHead'); put1('bMin', 'min'); put1('bClose', 'close'); put1('sUp', 'up'); put1('sDn', 'down'); put1('sThumb', 'grip');
+        document.querySelectorAll('.ti').forEach(t => { const c = t.querySelector('canvas, span[aria-hidden]'); if (c) c.replaceWith(icon(t.dataset.ic)); });
+        bond(); wordmark(); homeEl.hero = null; $('home').textContent = ''; render();
+    }
+    function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+    function boot() {
+        TABS.forEach(([k, t]) => {
+            const e = el('button', 'tab', t); e.type = 'button'; e.id = 'tab-' + k; e.dataset.v = k; e.setAttribute('role', 'tab'); e.setAttribute('aria-controls', 'panel');
+            e.onclick = () => go(k);
+            e.onkeydown = ev => {
+                const ks = TABS.map(x => x[0]), i = ks.indexOf(k);
+                const n = ev.key === 'ArrowRight' ? (i + 1) % ks.length : ev.key === 'ArrowLeft' ? (i + ks.length - 1) % ks.length : ev.key === 'Home' ? 0 : ev.key === 'End' ? ks.length - 1 : -1;
+                if (n < 0) return;
+                ev.preventDefault(); go(ks[n]); $('tab-' + ks[n]).focus();
+            };
+            $('tabs').appendChild(e);
+        });
+        TOOLS.forEach(([k, t, ic]) => {
+            const e = el('button', 'ti'); e.type = 'button'; e.dataset.v = k; e.dataset.ic = ic; e.appendChild(icon(ic)); e.appendChild(el('span', '', t));
+            e.onclick = () => { if (k === 'settings') settings(); else if (k === 'support') support(); else go(k); };
+            $('tool').appendChild(e);
+        });
+        $('bRight').onclick = () => primary(); $('bLeft').onclick = () => secondary();
+        $('bSign').onclick = () => { if (user) signOut(); else signInDialog(); };
+        $('list').addEventListener('keydown', listKeys);
+        applyOpts(); scrollbar(); render();
+        if (BOARD_ON) { checkToken(); loadIdeas(); } else { ideas = SAMPLE_IDEAS(); }
+        Promise.all([loadImg(HEAD_SRC), loadImg(BODY_SRC)]).then(([h, b]) => {
+            headImg = h; bodyImg = b; paintStatic();
+            if (window.BrandonScript && BrandonScript.load) {
+                BrandonScript.load(HEAD_SRC, BODY_SRC).then(() => { script = true; wordmark(); homeEl.hero = null; render(); }).catch(() => { /* plain text stays */ });
+            }
+        }).catch(() => { /* photos missing: plain text, no art */ });
+    }
+    boot();
+})();
+</script>
+</body>
+</html>
