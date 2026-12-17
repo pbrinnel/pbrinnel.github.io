@@ -1,5 +1,5 @@
 {
- "version": "20261216.0416+153c1f0f",
+ "version": "20261217.1410+0b63a683",
  "files": [
   {
    "path": "LICENSE.txt",
@@ -843,13 +843,13 @@
   },
   {
    "path": "game/singleplayer/arealayout.js",
-   "size": 6542,
-   "sha256": "20028db23f2920ebfada627b0430eb54b6c1614d4254ad4d8ca9fa1c1b7f9ee3"
+   "size": 6533,
+   "sha256": "45bc7997b930e0a9fa0086a39a7b998e3e957d0eb8073c2f8d153895dfe208a4"
   },
   {
    "path": "game/singleplayer/areamap.js",
-   "size": 19162,
-   "sha256": "9ed16e5fa62c553db14ce62decbdc2ea44f561ed00a3f2378502e9c626dc1d57"
+   "size": 19416,
+   "sha256": "bf6a5905758f371b66c5085c47ae8cfaee75e532f001fa58354c713bf903ee72"
   },
   {
    "path": "game/singleplayer/arearoads.js",
@@ -1028,8 +1028,13 @@
   },
   {
    "path": "game/singleplayer/mapcam.js",
-   "size": 7495,
-   "sha256": "fca52e0117f6e57ae3aac1931b3291303fcb3372e2fd383cb5b054fb4766be1a"
+   "size": 7557,
+   "sha256": "79c0785a5420e16966c2fb26ce864243656921045f34a1ca361a0a7c0c76b930"
+  },
+  {
+   "path": "game/singleplayer/maplayers.js",
+   "size": 3800,
+   "sha256": "97f024fc1a359cdba0fcdbe4aeb5f2cc1df14ca17f24d37d1821a429f99c2a81"
   },
   {
    "path": "game/singleplayer/mapui.css",
@@ -1198,13 +1203,23 @@
   },
   {
    "path": "game/singleplayer/world.js",
-   "size": 15620,
-   "sha256": "7095b0a71ab9520549d8152b4d89b74ba29d544a1e52cd81f5dd45b8831c0776"
+   "size": 15854,
+   "sha256": "d92dde5eecd7184209f5db6a908d6e6d4a571e08cbea97ccf955a479ee47fa24"
   },
   {
    "path": "game/singleplayer/worldgate.js",
    "size": 1295,
    "sha256": "9fdc417e1d77869db8b3561b1c012e551347c4dcc447068dab541ed9023fd32d"
+  },
+  {
+   "path": "game/singleplayer/worldlanes.js",
+   "size": 12095,
+   "sha256": "5ba570d5ee90e6e66baf545c4f26ba1948ea59f4ab037d71b2eb1515fd58dbfd"
+  },
+  {
+   "path": "game/singleplayer/worldtrace.js",
+   "size": 749,
+   "sha256": "7939e437a3df3929ce39c00d3e8f5fc188b1551ffcac7193eecbcb983b678c86"
   },
   {
    "path": "game/skirmish/armies.js",
