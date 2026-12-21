@@ -3660,9 +3660,9 @@
             : paddle.tx;
         const unclamped = paddle.x;
         paddle.x = padLimit(paddle.x);
-        // Only a limit that has just closed in on him moves him here: PORTAL
-        // wearing off with him through a wall. He snaps back in, and a snap
-        // is neither a swipe nor a sweep across whatever he snapped past.
+        // Only a limit that has just closed in on him moves him here: PORTAL's
+        // shutter easing him back inside a wall. That is neither a swipe nor a
+        // sweep across whatever he was moved past.
         if (paddle.x !== unclamped) padFrom = paddle.prevX = paddle.x;
         paddle.vx = (paddle.x - paddle.prevX) / Math.max(rdt, 1e-4);
         paddle.prevX = paddle.x;
@@ -3682,6 +3682,7 @@
         // timed effects
         for (const k of TIMED) {
             if (fx[k] <= 0) continue;
+            if (k === 'T' && ptExpiring(rdt)) continue;     // PORTAL waits for heads to clear the edges
             // LASER's clock is lzUpdate's, which ends the capsule itself on its last
             // launch: running it down to 0 here first would cancel that launch
             fx[k] = Math.max(k === 'L' ? 1e-3 : 0, fx[k] - rdt);

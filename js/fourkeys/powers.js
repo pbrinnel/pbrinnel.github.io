@@ -297,6 +297,7 @@
         CAPS.K.secs = KAT_SECS;
         CAPS.T.secs = PT_SECS;
         CAPS.A.secs = MD_SECS;
+        if (ptShut > 0) ptShut = Math.max(0, ptShut - dt);
 
         // a new stage: nothing carries over
         if (bricks !== katField) { katField = bricks; katLoose = []; katOn.clear(); }
@@ -606,10 +607,62 @@
     let PT_CATCH = 360;
     LAB_KNOBS.push('PT_NEAR', 'PT_CATCH');
 
-    // On while the capsule lasts, and all the time in CHELL's hands -- bosses
-    // included: the capsule never drops on a boss (CAPS.T.noBoss), but it is
-    // her paddle's own, not a capsule
-    const ptOn = () => fx.T > 0 || labPadPortal();
+    // On while the capsule lasts (and through its shutter, below), and all the
+    // time in CHELL's hands -- bosses included: the capsule never drops on a
+    // boss (CAPS.T.noBoss), but it is her paddle's own, not a capsule
+    const ptOn = () => fx.T > 0 || ptShut > 0 || labPadPortal();
+
+    // Closing. The walls come back the very next frame the timer ends, and a
+    // head on the seam then goes back or carries on by one frame of luck --
+    // half a screen apart, with nothing to tell the player which side to be
+    // under. So the timer waits while a head is heading for a side, is on the
+    // seam, or has just come out of one (ptHeadAtEdge), for at most PT_HOLD_MAX
+    // seconds in all, flickering PT_WARN seconds ahead of the end so the
+    // player sees it coming. Then the walls shut over PT_SHUTTER seconds,
+    // visibly, rather than in a frame. PT_NEAR and PT_CATCH are the other
+    // levers if saves still feel tight: PT_CATCH is the speed a head eases to
+    // near a side, and PT_NEAR how far from it the easing starts.
+    let PT_HOLD_MAX    = 2.5;   // s the timer may wait for heads to clear the edges, per capsule
+    let PT_WARN        = 2;     // s before the end that the edge glow starts to flicker
+    let PT_FLICKER_HZ  = 2;     // glow pulses a second while it flickers: soft, never an on/off strobe
+    let PT_SHUTTER     = 0.3;   // s the walls take to come back
+    LAB_KNOBS.push('PT_HOLD_MAX', 'PT_WARN', 'PT_FLICKER_HZ', 'PT_SHUTTER');
+    let ptHeld = 0;             // seconds this capsule has been held open
+    let ptPrevT = 0;            // fx.T last frame, to see a new pickup
+    let ptShut = 0;             // seconds of shutter left; 0 when the walls are not closing
+
+    const PT_JUST_OUT = 1;      // s after a wrap a head still counts as coming out of the portal
+    function ptHeadAtEdge() {
+        for (const b of balls) {
+            if (b.stuck) continue;
+            const d0 = b.x, d1 = LW - b.x, r = extX(b);
+            if (d0 < r || d1 < r) return true;                                      // on the seam
+            if (d0 < PT_NEAR && b.vx < 0) return true;                              // heading for a side
+            if (d1 < PT_NEAR && b.vx > 0) return true;
+            if (clock - (b.ptWrapT || -9) < PT_JUST_OUT && Math.min(d0, d1) < PT_NEAR) return true;   // just out
+        }
+        return false;
+    }
+
+    // from the engine's timer loop, where T would count down by dt. True when
+    // this frame's countdown is not to run: the capsule is held open, or it
+    // has ended here and the shutter starts.
+    function ptExpiring(dt) {
+        if (fx.T > ptPrevT + 1e-6) { ptHeld = 0; ptShut = 0; }      // a new pickup
+        ptPrevT = fx.T;
+        if (fx.T > dt) return false;
+        if (ptHeld < PT_HOLD_MAX && !labPadPortal() && ptHeadAtEdge()) {
+            ptHeld += dt;
+            return true;
+        }
+        fx.T = 0;
+        ptPrevT = 0;
+        ptShut = labPadPortal() ? 0 : PT_SHUTTER;    // CHELL's portal does not close
+        return true;
+    }
+    // is the capsule on its last PT_WARN seconds, or held past them
+    // (never in CHELL's hands: for her it does not end)
+    const ptWarning = () => fx.T > 0 && !labPadPortal() && (fx.T <= PT_WARN || ptHeld > 0);
 
     // what stepBall multiplies this head's speed by, near a portal
     function powSlow(b, s) {
@@ -626,6 +679,7 @@
         if (!ptOn()) return false;
         if (b.x < 0 || b.x > LW) {
             b.x += b.x < 0 ? LW : -LW;
+            b.ptWrapT = clock;
             if (round) round.portaled++;
         }
         return true;
@@ -638,8 +692,12 @@
 
     // how far past a wall his middle may go (padLimit). Never in the town,
     // where leaning on a wall is how a paddle is changed.
+    // While the shutter closes it eases in with it, so his middle is never
+    // moved but by the limit it follows.
     function ptReach() {
-        return ptOn() && !(typeof menuUp === 'function' && menuUp()) ? PT_THROUGH * 2 * halfSpan() : 0;
+        if (!ptOn() || (typeof menuUp === 'function' && menuUp())) return 0;
+        const k = fx.T > 0 || labPadPortal() ? 1 : ptShut / Math.max(PT_SHUTTER, 1e-3);
+        return PT_THROUGH * 2 * halfSpan() * k;
     }
     // An absolute pointer stops at the field's edge, which only puts his
     // middle on the wall. So within half his span of a wall it carries him
@@ -663,10 +721,16 @@
         return out;
     }
 
-    // not in the town, where there is no head to go through them
+    // not in the town, where there is no head to go through them. The glow
+    // pulses softly (a sine on its alpha, PT_FLICKER_HZ a second at most)
+    // through the warning; the shutter is two flat bars in the portals' colours
+    // that grow in from each edge to the wall line while the glow fades out.
     function ptDraw() {
         if (!ptOn() || (typeof menuUp === 'function' && menuUp())) return;
-        const a = (fx.T > 0 ? Math.min(1, fx.T / 0.6) : 1) * (0.75 + 0.25 * Math.sin(clock * 5));
+        const shut = fx.T > 0 || ptShut <= 0 ? 0 : 1 - ptShut / Math.max(PT_SHUTTER, 1e-3);
+        let a = 0.75 + 0.25 * Math.sin(clock * 5);
+        if (ptWarning()) a = 0.65 + 0.35 * Math.sin(clock * Math.PI * 2 * PT_FLICKER_HZ);
+        if (shut) a *= 1 - shut;
         for (const [x0, ink, dir] of [[0, PT_IN, 1], [LW, PT_OUT, -1]]) {
             const g = ctx.createLinearGradient(x0, 0, x0 + dir * PT_GLOW, 0);
             g.addColorStop(0, ink);
@@ -674,6 +738,12 @@
             ctx.globalAlpha = a;
             ctx.fillStyle = g;
             ctx.fillRect(Math.min(x0, x0 + dir * PT_GLOW), 0, PT_GLOW, LH);
+            if (shut) {
+                const w = PT_GLOW * Math.min(1, shut * 1.4);
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = ink;
+                ctx.fillRect(dir > 0 ? 0 : LW - w, 0, w, LH);
+            }
         }
         ctx.globalAlpha = 1;
     }
