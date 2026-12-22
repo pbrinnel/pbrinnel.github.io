@@ -92,25 +92,26 @@
     // CHU (Episode 1): his heads charge and discharge (CHU's lightning, below)
     let CHU_LEN    = 0.9;    // CHU: a little shorter
     let CHU_BUMP   = 1.012;  // ...times the usual speed-up on every brick bounce, up to MAX_SPEED
-    let CHU_FILL   = 0.3;    // charge a second a head gains going flat out and spinning flat out (full is 1)
-    let CHU_LIN    = 0.6;    // ...the share of that from its speed
-    let CHU_SPIN   = 0.4;    // ...and from its spin
-    let CHU_SLOW   = 250;    // px/s at or under which speed puts nothing in
-    let CHU_ODDS   = 0.5;    // chance a brick contact sets off a full charge...
-    let CHU_CURVE  = 2;      // ...falling off as the charge to this power
-    let CHU_MIN    = 0.25;   // ...and never under this much charge
+    let CHU_FILL   = 0.08;   // charge a second a head gains going flat out and spinning flat out (full is 1)...
+    let CHU_JOLT   = 0.6;    // ...and the charge a hit off him gives one leaving flat out and spinning flat out
+    let CHU_LIN    = 0.4;    // ...the share of each of those from its speed
+    let CHU_SPIN   = 0.6;    // ...and from its spin
+    let CHU_SLOW   = 200;    // px/s at or under which speed puts nothing in
+    let CHU_MIN    = 0.2;    // charge at or under which a brick contact never sets it off...
+    let CHU_CURVE  = 1;      // ...the chance climbing from there to certain at full, to this power
     let CHU_KEEP   = 0;      // charge a head keeps after a discharge
-    let CHU_LO     = 2;      // bricks a discharge takes at no charge...
-    let CHU_HI     = 5;      // ...and at full
-    let CHU_REACH  = 2.1;    // how far one link jumps, in bricks
-    let CHU_HOP    = 0.07;   // seconds between one link and the next
+    let CHU_LO     = 1;      // bricks near the one touched that a discharge takes at no charge...
+    let CHU_HI     = 3;      // ...and at full
+    let CHU_REACH  = 2.1;    // how far from the one touched it jumps, in bricks
+    let CHU_HOP    = 0.05;   // seconds between one bolt and the next
+    let CHU_BURST  = 1.1;    // the burst's radius at the brick touched, in bricks' widths
     let CHU_RATE   = 2;      // most discharges in any one second, over every head (never past CHU_RATE_MAX)
     let CHU_BITE   = 2;      // a discharge on a boss makes that wound this many times over
     let CHU_BOLT   = 0.35;   // seconds a bolt takes to fade
     let CHU_JAG    = 9;      // px a bolt strays either side of its line
     let CHU_CRACKLE = 5;     // times a second the sparks round a charged head move
-    LAB_KNOBS.push('CHU_LEN', 'CHU_BUMP', 'CHU_FILL', 'CHU_LIN', 'CHU_SPIN', 'CHU_SLOW', 'CHU_ODDS', 'CHU_CURVE',
-                   'CHU_MIN', 'CHU_KEEP', 'CHU_LO', 'CHU_HI', 'CHU_REACH', 'CHU_HOP', 'CHU_RATE', 'CHU_BITE',
+    LAB_KNOBS.push('CHU_LEN', 'CHU_BUMP', 'CHU_FILL', 'CHU_JOLT', 'CHU_LIN', 'CHU_SPIN', 'CHU_SLOW', 'CHU_CURVE',
+                   'CHU_MIN', 'CHU_BURST', 'CHU_KEEP', 'CHU_LO', 'CHU_HI', 'CHU_REACH', 'CHU_HOP', 'CHU_RATE', 'CHU_BITE',
                    'CHU_BOLT', 'CHU_JAG', 'CHU_CRACKLE');
     LAB_KNOBS.push('PAD_FAVOUR', 'MULTI_LEN', 'MULTI_SLIP', 'MULTI_PRINT',
                    'BLUR_LEN', 'BLUR_SPIN', 'BLUR_SPIN_X', 'BLUR_TRAIL', 'BLUR_GAP', 'BLUR_KICK', 'BLUR_UP', 'BLUR_RAMP', 'BLUR_SETTLE', 'BLUR_BAND', 'BLUR_FLIP');
@@ -259,11 +260,11 @@
         padBoth('over', []);
         for (const x of magmaBlasts) {
             const k = x.t / MAGMA_BLAST, r = x.r * (0.3 + 0.7 * Math.sqrt(k));
-            // fire glows; JOHN STONE's thud (x.ink) is only the ring
-            if (!x.ink) {
+            // fire and CHU's burst glow; JOHN STONE's thud is only the ring
+            if (!x.ink || x.glow) {
                 ctx.globalCompositeOperation = 'lighter';
                 ctx.globalAlpha = (1 - k) * 0.8;
-                ctx.drawImage(padGlow(MAGMA_INK), x.x - r * 1.2, x.y - r * 1.2, r * 2.4, r * 2.4);
+                ctx.drawImage(padGlow(x.glow || MAGMA_INK), x.x - r * 1.2, x.y - r * 1.2, r * 2.4, r * 2.4);
                 ctx.globalCompositeOperation = 'source-over';
             }
             ctx.globalAlpha = 1 - k;
@@ -441,6 +442,7 @@
     // paddle hit it, and a thing to watch as it goes.
     function labPadHit(ball) {
         if (labP && labP.mark) ball.mark = { key: labP.mark, t: PAD_MARK };
+        chuJolt(ball);
     }
 
     function padMarkStep(dt) {
@@ -570,40 +572,46 @@
     }
 
     // ---- CHU's lightning ----------------------------------------------------------
-    // With CHU in hand every head in play carries a charge, 0 to 1, that fills
-    // with how fast it is going and how hard it is spinning (chuStep). A head
-    // that touches a brick may let it go (labPadStruck): the odds climb with
-    // the charge, and a discharge jumps from that brick to the ones near it,
-    // one link every CHU_HOP, hitting each once and reaching further through
-    // the wall the fuller the head was. Bricks only: never stone, a boss or a
-    // mini-boss. A boss has nothing to jump to, so a discharge there makes the
-    // wound CHU_BITE times over (labBite), as MAGMA's crit does. Either way the
-    // head is emptied to CHU_KEEP.
+    // With CHU in hand every head in play carries a charge, 0 to 1. It takes
+    // most of it as a jolt off him (chuJolt), more the faster and spinnier it
+    // leaves, so a swipe counts for more than waiting; a little trickles in
+    // as it flies (chuStep). A head that touches a brick may let it go
+    // (labPadStruck): the chance climbs with the charge and is certain when
+    // full. A discharge bursts at that brick and throws a bolt to each of
+    // CHU_LO to CHU_HI near it, the fuller the more, hitting each once. Bricks
+    // only: never stone, a boss or a mini-boss. A boss has nothing to jump to,
+    // so a discharge there makes the wound CHU_BITE times over (labBite), as
+    // MAGMA's crit does. Either way the head is emptied to CHU_KEEP.
     //
     // Discharges are rationed over all heads together (chuMay), whatever the
-    // sliders say: a bolt is small and fades, but a fistful of heads must not
+    // sliders say: a burst is small and fades, but a fistful of heads must not
     // turn the wall into a strobe.
     const CHU_RATE_MAX = 3;       // the most flashes a second WCAG 2.3.1 allows
     let chuLinks = [], chuBolts = [], chuSpent = [], chuNow = 0;
     function chuClear() { chuLinks = []; chuBolts = []; chuSpent = []; }
 
     const chuCharge = b => b.chg || 0;
-    const chuOdds = c => c < CHU_MIN ? 0 : CHU_ODDS * Math.pow(c, CHU_CURVE);
+    const chuOdds = c => c >= 1 ? 1 : c <= CHU_MIN ? 0 : Math.pow((c - CHU_MIN) / (1 - CHU_MIN), CHU_CURVE);
 
-    // how fast a head is taking on charge, a second
-    function chuFill(b) {
+    // how charged up a head's motion is, 0 to 1, from its speed and its spin
+    function chuVigor(b) {
         const v = Math.hypot(b.vx, b.vy);
         const lin = Math.max(0, Math.min(1, (v - CHU_SLOW) / Math.max(1, MAX_SPEED - CHU_SLOW)));
         const spin = Math.min(1, Math.abs(turnOf(b)) / SPIN_MAX);
-        return CHU_FILL * (CHU_LIN * lin + CHU_SPIN * spin);
+        return CHU_LIN * lin + CHU_SPIN * spin;
     }
+    // how fast a head is taking on charge in flight, a second
+    const chuFill = b => CHU_FILL * chuVigor(b);
+    const chuAdd = (b, n) => { b.chg = Math.min(1, chuCharge(b) + n); };
+    // ...and what a hit off him puts in at once, asked as it leaves (labPadHit)
+    function chuJolt(b) { if (labPadChu()) chuAdd(b, CHU_JOLT * chuVigor(b)); }
 
     function chuStep(dt) {
         chuNow += dt;
         for (const z of chuBolts) z.t += dt;
         chuBolts = chuBolts.filter(z => z.t < CHU_BOLT);
         if (phase !== 'play' || !balls) { chuLinks = []; return; }
-        if (labPadChu()) for (const b of balls) if (!b.stuck) b.chg = Math.min(1, chuCharge(b) + chuFill(b) * dt);
+        if (labPadChu()) for (const b of balls) if (!b.stuck) chuAdd(b, chuFill(b) * dt);
         for (const l of chuLinks) {
             l.t -= dt;
             if (l.t > 0) continue;
@@ -633,28 +641,14 @@
     }
 
     const chuZappable = o => o.alive && !o.lab && 'YGORSA'.includes(o.kind);
-    // The bricks a discharge from `src` takes, in order: each the nearest to
-    // the last one that it has not been to, or failing that to any it has.
-    function chuChain(src, n) {
-        const px = bw + GAP, py = bh + GAP;
-        const far = (a, o) => Math.hypot((a.x - o.x) / px, (a.y - o.y) / py);
-        const seen = [src], out = [];
-        const open = bricks.filter(o => o !== src && chuZappable(o));
-        while (out.length < n) {
-            let best = null, from = null, d = CHU_REACH;
-            for (const a of [seen[seen.length - 1], ...seen]) {
-                for (const o of open) {
-                    if (seen.includes(o)) continue;
-                    const k = far(a, o) + Math.random() * 0.1;     // ties go either way
-                    if (k <= d) { d = k; best = o; from = a; }
-                }
-                if (best) break;
-            }
-            if (!best) break;
-            seen.push(best);
-            out.push([from, best]);
-        }
-        return out;
+    // the bricks a discharge at `src` jumps to: the `n` nearest within reach
+    function chuNear(src, n) {
+        const far = o => Math.hypot((src.x - o.x) / (bw + GAP), (src.y - o.y) / (bh + GAP));
+        return bricks.filter(o => o !== src && chuZappable(o))
+            .map(o => ({ o, d: far(o) + Math.random() * 0.1 }))        // ties go either way
+            .filter(c => c.d <= CHU_REACH)
+            .sort((a, b) => a.d - b.d)
+            .slice(0, n).map(c => c.o);
     }
 
     // hitBrick asks this of every brick a head touches that is not a boss's
@@ -662,11 +656,11 @@
         if (b.kind === 'Z') return;
         const c = chuRoll(ball);
         if (!c) return;
-        const n = Math.round(CHU_LO + (CHU_HI - CHU_LO) * c);
-        chuBoltAdd(ball.x, ball.y, b.x + bw / 2, b.y + bh / 2);
-        chuSparks(b.x + bw / 2, b.y + bh / 2);
-        chuChain(b, n).forEach(([from, to], i) => chuLinks.push(
-            { t: (i + 1) * CHU_HOP, to, x: from.x + bw / 2, y: from.y + bh / 2 }));
+        const x = b.x + bw / 2, y = b.y + bh / 2;
+        chuBoltAdd(ball.x, ball.y, x, y);
+        chuBurst(x, y);
+        chuNear(b, Math.round(CHU_LO + (CHU_HI - CHU_LO) * c)).forEach((to, i) => chuLinks.push(
+            { t: (i + 1) * CHU_HOP, to, x, y }));
     }
     // ...and a wound on a boss asks this
     function chuBossZap(cx, cy) {
@@ -677,10 +671,15 @@
             const a = Math.random() * Math.PI * 2;
             chuBoltAdd(cx, cy, cx + Math.cos(a) * 70, cy + Math.sin(a) * 70);
         }
-        chuSparks(cx, cy);
+        chuBurst(cx, cy);
         return true;
     }
 
+    // MAGMA's burst in his yellow: a glowing ring thrown out, and a spray
+    function chuBurst(x, y) {
+        magmaBlasts.push({ x, y, t: 0, r: (bw + GAP) * CHU_BURST, ink: CHU_INK, glow: CHU_INK });
+        chuSparks(x, y, 30);
+    }
     function chuSparks(x, y, count) {
         for (let n = 0; n < (count || 14); n++) {
             const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140;
