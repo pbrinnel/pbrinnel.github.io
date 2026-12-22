@@ -94,7 +94,8 @@ paddle can't break old saves.
 | stage | `FARM` `RUINS` `CITY` `VOLCANO` `CASTLE` `VOID` | 1 2 3 4 5 6 |
 | stage | `BOSS RUSH` | `rush` |
 | stage | `NUZLOCKE` (`BEST` only: it has no key, no `VISITED`, no `GAVE`) | `nuzlocke` |
-| paddle | `PAIR` `CLASSIC` `MULTI` `PRINCE` `CHELL` | same id, lowercase |
+| paddle | `CLASSIC` `MULTI` `PRINCE` `CHELL` | same id, lowercase |
+| paddle | `PAIR` (shown as TWINS since 22 Dec 2026) | `pair` |
 | paddle | `STATUE` (shown as JOHN STONE since 15 Dec 2026) | `statue` |
 | paddle | `GILT` (shown as GILDED since 1 Oct 2026) | `gilded` |
 | paddle | `FROST` (shown as CRYSTALLINE since 1 Oct 2026) | `crystalline` |

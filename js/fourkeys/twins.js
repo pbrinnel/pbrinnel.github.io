@@ -1,6 +1,6 @@
 'use strict';
 
-    // ---- TWINS (boss) -----------------------------------------------------------------
+    // ---- DOUBLES (boss) ---------------------------------------------------------------
     // Two of him, facing each other across the top: a big slow one who throws
     // the original's phantom heads, and a small quick one who fights the way
     // the original does after his second wind -- as a head comes up at him he
@@ -159,7 +159,7 @@
         state(b) {
             const says = t => t.key + (t.alive ? ' ' + t.hp + '/' + t.maxHp + ' ' +
                          [t.throws && 'throws', t.slams && 'slams'].filter(Boolean).join(' + ') : ' down');
-            return { name: 'TWINS', hp: b.hp, max: b.maxHp, w: bw,
+            return { name: 'DOUBLES', hp: b.hp, max: b.maxHp, w: bw,
                      line: tw.twins.map(says).join(' · ') + (tw.order.length ? ' · ' + tw.order[0] + ' went first' : '') };
         }
     };

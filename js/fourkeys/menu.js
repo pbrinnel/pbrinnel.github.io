@@ -473,7 +473,7 @@
         return paddle.x >= l && paddle.x <= r;
     }
     // BRANDONS' door is against the left wall, so a paddle wide enough that his
-    // middle cannot get as far left as the lane is long (THE PAIR: halfSpan()
+    // middle cannot get as far left as the lane is long (TWINS: halfSpan()
     // is past the lane's end) could never line up with it. Its lane reaches as
     // far as he can.
     function menuLaneOf(c) {
@@ -514,7 +514,7 @@
     // bottom of the highest doors (SETTINGS' and BOSS RUSH's), which is where
     // an empty lane ends. Worked out from the paddle he is holding, since a
     // shorter one is less tall and needs further to go: a fixed limit sized
-    // for MODERN left THE PAIR's top short of those two doors.
+    // for MODERN left TWINS' top short of those two doors.
     const MARCH_PAST = 4;
     function menuMarchMax() {
         const doors = Math.min(...M_SIDES.map(s => s.at.y + s.at.h / 2));
@@ -577,7 +577,7 @@
     }
 
     // his walk, read by drawPaddle: a bob in jig units and a roll in radians.
-    // The two halves of THE PAIR are half a pace apart, so they take turns.
+    // The two halves of TWINS are half a pace apart, so they take turns.
     function menuStep(i) {
         if (!menuUp() || menu.gait <= 0) return 0;
         return Math.sin(menu.walk * WALK_HZ * Math.PI * 2 + i * Math.PI) * WALK_BOB * menu.gait;
@@ -1511,7 +1511,7 @@
                 if (!menu.rackHop.some(h => h.key === LAB.pad && !h.enter)) s.beat += dt;
                 if (s.beat >= SWAP_BEAT) {
                     s.wait = false; s.t = 0;
-                    // where he has been is the parking spot: THE PAIR's echo of him
+                    // where he has been is the parking spot: TWINS' echo of him
                     // is drawn from it, so start him with no past
                     padTrail.length = 0;
                 }
@@ -2005,7 +2005,7 @@
                 menuPutHead(menuHead(STONE_RIM, 'flat'), x, y, s * 0.52 + Math.max(2, s * 0.05));
                 menuPutHead(menuIdolHead(), x, y, s * 0.52);
                 break;
-            case 3:     // TWINS: a big one and a small one, feet level
+            case 3:     // DOUBLES: a big one and a small one, feet level
                 menuPutHead(h, x - s * 0.17, y - s * 0.03, s * 0.4);
                 menuPutHead(h, x + s * 0.23, y + s * 0.09, s * 0.28);
                 break;
@@ -3378,7 +3378,7 @@
 
     // The credits, after the VOID: one card at a time out of the black and
     // back into it. Placeholders, all three.
-    const CREDITS = [['STARRING', 'BRANDON'], ['BY', 'PAUL'], ['STORY HELP BY', 'DAVE']];
+    const CREDITS = [['STARRING', 'BRANDON'], ['BY', 'PAUL'], ['STORY HELP BY', 'DAVE'], ['EDITING BY', 'DEAN']];
     const CREDITS_LEAD = 1;          // black before the first
     const CREDITS_IN = 0.8, CREDITS_HOLD = 2.2, CREDITS_OUT = 0.8;
     const creditsCard = () => CREDITS_IN + CREDITS_HOLD + CREDITS_OUT;

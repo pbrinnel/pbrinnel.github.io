@@ -391,7 +391,7 @@
 
     // A head standing at each outer end of him: where its base sits, on his own drawn
     // top there turned with him, which way it points (`a`, 0 straight up) and which
-    // end it is. Outermost of whatever pieces he is in, so PAIR has one on each outer
+    // end it is. Outermost of whatever pieces he is in, so TWINS has one on each outer
     // end and a short paddle has them closer together.
     function lzHeads() {
         const sgs = segs();

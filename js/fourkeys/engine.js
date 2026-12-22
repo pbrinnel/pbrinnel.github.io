@@ -1310,7 +1310,7 @@
     // two are exactly on top of each other, which is indistinguishable from
     // the single brandon -- so there is no pop at either end.
     //
-    // THE PAIR is already two, held apart for good, so DOUBLE doubles them:
+    // TWINS is already two, held apart for good, so DOUBLE doubles them:
     // `spread4T` runs the same way and each of the two slides a third and
     // fourth out from under himself, one pitch further out, until there are
     // four in a row with the same gap between every one -- each of them

@@ -1901,7 +1901,7 @@
     // then the black, and the town. The takeover never runs.
     //
     // You do it as the standard paddle with no capsule running: every paddle
-    // and capsule has looks of its own that fight Odin's, and THE PAIR and
+    // and capsule has looks of its own that fight Odin's, and TWINS and
     // DOUBLE are more than one of you to stand up. Your paddle fades into the
     // standard one over LU_END_SWAP, halves sliding together and capsules
     // running out rather than stopping. The paddle you chose (LAB.pad) is

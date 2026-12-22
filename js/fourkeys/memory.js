@@ -2024,7 +2024,7 @@
     // his garden, each flower a head with brandons for petals on a stem as
     // long as it hangs from the top of the field, the middle one hung lower --
     // drawn closer together and smaller than the field has them (MC_GARDEN),
-    // or the garden would fill the hall; IDOL one enormous head, TWINS a big
+    // or the garden would fill the hall; IDOL one enormous head, DOUBLES a big
     // one and a small one facing each other, LAMPS him alone, burning, and
     // GLEEOK the headless body leant up off his collar with a wing on either
     // shoulder and three maned heads on necks of heads. MC_REACH is roughly how far each reaches
@@ -2071,7 +2071,7 @@
             }
         },
         2: (g) => memMcHead(g, 0, -90, IDOL_W),      // IDOL
-        3: (g) => {                                  // TWINS
+        3: (g) => {                                  // DOUBLES
             memMcBody(g, -95, -70, TW_W_BIG, 0, false);
             memMcBody(g, 150, 10, TW_W_SMALL, 0, true);
         },

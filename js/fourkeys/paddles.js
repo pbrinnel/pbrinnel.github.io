@@ -99,7 +99,7 @@
     const CRYST_INK = '#8fe3f2', CRYST_RIM = '#dff6ff';
     const MAGMA_INK = '#e2683a', MAGMA_RIM = '#ffb072';
     const PAIR_INK  = '#8f7fc4';      // DOUBLE's own color, since he is two of him
-    // MULTI's own color, as PAIR has DOUBLE's, and a blue to print against it
+    // MULTI's own color, as TWINS has DOUBLE's, and a blue to print against it
     const MULTI_INK = '#e0c060', MULTI_BLUE = '#5b8cc4';
     // PRINCE and CHELL are dressed rather than washed (padDress): a color
     // for his shirt and one for his jeans, after who each is named for
@@ -1018,11 +1018,11 @@
         }
     };
 
-    // THE PAIR: two of him, always, in DOUBLE's own color, each one shorter
+    // TWINS: two of him, always, in DOUBLE's own color, each one shorter
     // than standard. Wider reach than anybody and a hole down the middle of
     // it -- and DOUBLE, when it drops, makes four of him, smaller again.
     LAB_PAD.pair = {
-        name: 'THE PAIR',
+        name: 'TWINS',
         ink: PAIR_INK, twin: true, tint: [PAIR_INK, 0.62],
         blurb: 'two of him, each 38% shorter · a hole down the middle',
         lore: 'Soldiers. Brandons. How much longer?',
