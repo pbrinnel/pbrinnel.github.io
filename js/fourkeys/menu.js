@@ -1279,7 +1279,6 @@
         if (end) menu.shows.push(...end);
         const flawless = MENU_FLAWLESS_PADS[run.n];
         if (flawless && !run.cont && !run.lost && menuGive(flawless)) menuSave();
-        if (epOn() && run.n === EP_Q_FLAWLESS && !run.cont && !run.lost && menuGive('q')) menuSave();
         if (boss) menuSlew();
     }
 
@@ -3679,7 +3678,7 @@
     // Some keep the token of the name they had when they shipped.
     const M_SAVE_PADS = { gilded: 'GILT', statue: 'STATUE', crystalline: 'FROST', magma: 'EMBER', pair: 'PAIR',
                           classic: 'CLASSIC', multi: 'MULTI', prince: 'PRINCE', chell: 'CHELL',
-                          blur: 'BLUE BLUR', q: 'Q' };
+                          blur: 'BLUE BLUR', q: 'Q', chu: 'CHU' };
     const M_SAVE_MEMS = { exhortation: 'EXHORTATION', reckoning: 'RECKONING', cycle: 'CYCLE',
                           counsel: 'COUNSEL', fall: 'FALL', consolidation: 'CONSOLIDATION' };
     // Episode 1's Brands (episode.js BRANDS), by id. A Brand is written only while it is on.
@@ -4032,7 +4031,6 @@
         const slain = MENU_SLAIN_PADS.find(s => s[1] === k);
         if (lv) return 'win the ' + lv.name + ' without a continue' + (slain ? ', or beat ' + slain[0] + ' bosses' : '');
         if (k === MENU_SOUVENIR) return 'win any level';
-        if (EP_PADS.includes(k)) { const q = MENU_ALL.find(l => l.n === EP_Q_FLAWLESS); return q ? 'win the ' + q.name + ' without losing a head' : ''; }
         if (!slain) return '';
         const n = Object.keys(MENU_FLAWLESS_PADS).find(n => MENU_FLAWLESS_PADS[n] === k);
         const clean = n && MENU_ALL.find(l => l.n === +n);

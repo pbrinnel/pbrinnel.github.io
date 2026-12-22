@@ -50,10 +50,9 @@
 
     // Paddles the episode adds (their art and rules are in paddles.js). They are
     // in the town's rack, the debug menu and the save only while epOn(): see
-    // menuPadList and menuPadOk in menu.js. Q is handed over by a flawless win
-    // of stage EP_Q_FLAWLESS (menuBeatSlew), the way CHELL is by the CITY's.
-    const EP_PADS = ['q'];
-    const EP_Q_FLAWLESS = 5;
+    // menuPadList and menuPadOk in menu.js. Nothing in play hands one over yet:
+    // the debug menu is the only way to own them.
+    const EP_PADS = ['q', 'chu'];
 
     // ---- Brands ---------------------------------------------------------------------
     // A Brand is a switch in the BRANDS menu that changes the run while it is

@@ -2621,6 +2621,7 @@
         // give it, or the game is telling you to keep swinging at something
         // that will never break.
         if (labHit(b, cx, cy)) return;
+        if (labHitBy) labPadStruck(labHitBy, b);      // CHU's charge, which may jump from here
         if (powHit(b)) return;         // MIDAS turned it to gold instead
         if (b.kind === 'X') return;
         // he still BOUNCES it -- that happens in the physics, before this --
@@ -3437,7 +3438,7 @@
             // winds you up as much as breaking a red does. PIERCE is the one
             // contact that does not, because it does not turn you -- and a
             // whole row taken in one step would otherwise compound at once.
-            bumpSpeed(BRICK_BUMP);
+            bumpSpeed(BRICK_BUMP * labPadBump());
             // he came forward into this one: it goes back off the angle he turned
             // to, square off his face, at the rally's speed. on a fake he only
             // catches it -- see caught()
@@ -5959,6 +5960,7 @@
                 });
             }
         }
+        isoWith(ISO_THINGS, labPadBolts);      // CHU's lightning
         labDrawLight();
 
         for (const p of popups) {

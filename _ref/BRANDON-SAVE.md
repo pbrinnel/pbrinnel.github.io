@@ -102,6 +102,7 @@ paddle can't break old saves.
 | paddle | `EMBER` (shown as MAGMA since 1 Oct 2026) | `magma` |
 | paddle | `BLUE BLUR` (shown as BLUR since 1 Oct 2026) | `blur` |
 | paddle | `Q` (Episode 1's) | `q` |
+| paddle | `CHU` (Episode 1's) | `chu` |
 | brand | `TIME AND SPACE` (the Brand of Time & Space) | `time` |
 | memory | `EXHORTATION` `RECKONING` `CYCLE` `COUNSEL` `FALL` `CONSOLIDATION` | same id, lowercase |
 
@@ -197,3 +198,6 @@ the IMPORT screen shows a summary and needs its own press to go ahead.
   an older reader skips the unknown token (rule 2). A save carrying it loads the paddle whatever
   the reader's Episode 1 state, but the game shows and lets you hold Q only while Episode 1 is on
   (`menuPadList`, `menuPadOk` in `menu.js`); with it dark Q is in the file and nowhere else.
+- **v1** (22 Dec 2026): the paddle token `CHU` (internal id `chu`), an Episode 1 paddle. No version
+  bump: an older reader skips the unknown token (rule 2). Like `Q`, a save carrying it loads the
+  paddle whatever the reader's Episode 1 state, and it shows only while Episode 1 is on.

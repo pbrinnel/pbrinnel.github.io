@@ -14,6 +14,8 @@
     //   split  two of him, with a hole down the middle
     //   favour a capsule he is partial to     portal  PORTAL on for as long as he is
     //   heavy  hits a head of his lands on silver and gold at once
+    //   bump   how much more each brick bounce speeds the heads up
+    //   chu    heads charge up and throw lightning
     //
     // Nothing here touches how fast he answers the pointer: on a phone the
     // finger IS the paddle, and a paddle that lagged would read as the game
@@ -66,7 +68,7 @@
     let MAGMA_ASH  = 6;      // wisps of smoke a second: ambiance, never something to look at...
     let MAGMA_ASH_S = 2.5;   // ...so each only about this many px either side of its middle...
     let MAGMA_ASH_A = 0.3;   // ...and at most this solid
-    let PAIR_LEN   = 0.62;   // the pair: two of him, each this much of one
+    let PAIR_LEN   = 0.62;   // TWINS: two of him, each this much of one
     let PAIR_QUAD  = 0.7;    // ...and under DOUBLE, four, each this much of one of the two
     let PAD_MARK   = 3;      // seconds a head CRYSTALLINE or MAGMA hits wears his frost or fire
     let V2_GLOSS   = 0.22;   // MODERN: how bright the gloss along his top is...
@@ -87,6 +89,29 @@
     let BLUR_SETTLE = 0.25;  // ...and seconds he takes to lie flat again when no head is in play
     let BLUR_BAND  = 40;     // ...px either side of the middle where he keeps the way he is turning
     let BLUR_FLIP  = 0.4;    // ...and seconds to swing from full one way to full the other
+    // CHU (Episode 1): his heads charge and discharge (CHU's lightning, below)
+    let CHU_LEN    = 0.9;    // CHU: a little shorter
+    let CHU_BUMP   = 1.012;  // ...times the usual speed-up on every brick bounce, up to MAX_SPEED
+    let CHU_FILL   = 0.3;    // charge a second a head gains going flat out and spinning flat out (full is 1)
+    let CHU_LIN    = 0.6;    // ...the share of that from its speed
+    let CHU_SPIN   = 0.4;    // ...and from its spin
+    let CHU_SLOW   = 250;    // px/s at or under which speed puts nothing in
+    let CHU_ODDS   = 0.5;    // chance a brick contact sets off a full charge...
+    let CHU_CURVE  = 2;      // ...falling off as the charge to this power
+    let CHU_MIN    = 0.25;   // ...and never under this much charge
+    let CHU_KEEP   = 0;      // charge a head keeps after a discharge
+    let CHU_LO     = 2;      // bricks a discharge takes at no charge...
+    let CHU_HI     = 5;      // ...and at full
+    let CHU_REACH  = 2.1;    // how far one link jumps, in bricks
+    let CHU_HOP    = 0.07;   // seconds between one link and the next
+    let CHU_RATE   = 2;      // most discharges in any one second, over every head (never past CHU_RATE_MAX)
+    let CHU_BITE   = 2;      // a discharge on a boss makes that wound this many times over
+    let CHU_BOLT   = 0.35;   // seconds a bolt takes to fade
+    let CHU_JAG    = 9;      // px a bolt strays either side of its line
+    let CHU_CRACKLE = 5;     // times a second the sparks round a charged head move
+    LAB_KNOBS.push('CHU_LEN', 'CHU_BUMP', 'CHU_FILL', 'CHU_LIN', 'CHU_SPIN', 'CHU_SLOW', 'CHU_ODDS', 'CHU_CURVE',
+                   'CHU_MIN', 'CHU_KEEP', 'CHU_LO', 'CHU_HI', 'CHU_REACH', 'CHU_HOP', 'CHU_RATE', 'CHU_BITE',
+                   'CHU_BOLT', 'CHU_JAG', 'CHU_CRACKLE');
     LAB_KNOBS.push('PAD_FAVOUR', 'MULTI_LEN', 'MULTI_SLIP', 'MULTI_PRINT',
                    'BLUR_LEN', 'BLUR_SPIN', 'BLUR_SPIN_X', 'BLUR_TRAIL', 'BLUR_GAP', 'BLUR_KICK', 'BLUR_UP', 'BLUR_RAMP', 'BLUR_SETTLE', 'BLUR_BAND', 'BLUR_FLIP');
     LAB_KNOBS.push('GILDED_LEN', 'GILDED_CAPS', 'GILDED_SHINE', 'STAT_LEN', 'STAT_ANGLE', 'STAT_SPIN',
@@ -109,6 +134,7 @@
     // orange side, split where the others' shirts and jeans are
     const Q_TOP = '#ff8a1f', Q_SIDE = '#b8400e', Q_RIM = '#ffc457';
     const BLUR_INK = '#3a6fe0', BLUR_RIM = '#a9c8ff';
+    const CHU_INK = '#ffd21f', CHU_RIM = '#fff19a', CHU_BOOT = '#9a6418', CHU_CHEEK = '#e8231f', CHU_CORE = '#fffbe0';
     // BLUR is dressed as Sonic (blurLook): his blue, his peach and his shoes' red
     const BLUR_BLUE = '#2b7cf5', BLUR_PEACH = '#f6c99b', BLUR_RED = '#e3242b';
 
@@ -118,6 +144,7 @@
         labPFrom = null;
         deckAtW = -1;                 // his flat may be a different width now
         padBits = [];
+        chuClear();
     }
     // The same, but over `secs`: the one in hand fades as the new one comes in,
     // and his length goes from one to the other. What he does is the new one's
@@ -155,6 +182,8 @@
     // ISOMETRIC always on (Q, Episode 1): the capsule's own view, held while he is in hand
     const labPadIso = () => !!(labP && labP.iso) && typeof epOn === 'function' && epOn();
     const labPadBlur = () => !!(labP && labP.blur);
+    const labPadChu  = () => !!(labP && labP.chu);
+    const labPadBump = () => labP && labP.bump ? labP.bump() : 1;
     const labPadHeavy = () => labP && labP.heavy ? labP.heavy() : 1;
     const padQuadOf = v => v && v.quad ? v.quad() : 1;
     const labPadQuad  = () => labPFrom ? padQuadOf(labPFrom) + (padQuadOf(labP) - padQuadOf(labPFrom)) * labPadFadeK() : padQuadOf(labP);
@@ -175,6 +204,7 @@
         if (labPadPortal()) say.push('PORTAL always');
         if (labPadIso()) say.push('ISOMETRIC always');
         if (labPadBlur()) say.push('spinning ' + BLUR_SPIN + '/s');
+        if (labPadChu()) say.push('heads charge up');
         if (labPadHeavy() > 1) say.push('×' + labPadHeavy() + ' on silver and gold');
         return { name: (labP && labP.name) || LAB_PAD.standard.name, line: say.join(' · ') || 'as the game has him' };
     }
@@ -187,6 +217,7 @@
         padMarkStep(dt);
         padBurnStep(dt);
         padIceStep(dt);
+        chuStep(dt);
         for (const b of padBits) {
             b.t += dt;
             b.x += b.vx * dt;
@@ -427,6 +458,7 @@
 
     // his tint over the head, turned with it, as strong as the mark has left
     function labPadBall(b, rx) {
+        chuBall(b, rx);
         const m = b.mark;
         const p = m && LAB_PAD[m.key];
         if (!p) return;
@@ -507,6 +539,7 @@
     // catching makes, and the wound counts double. Every boss asks this for
     // what a wound takes off him; anything else is n as it was.
     function labBite(n, cx, cy) {
+        if (chuBossZap(cx, cy)) return n * CHU_BITE;
         if (!magmaLit() || Math.random() >= MAGMA_CRIT) return n;
         if (cx !== undefined) magmaBurst(cx, cy);
         return n * 2;
@@ -534,6 +567,189 @@
                 }
             }
         }
+    }
+
+    // ---- CHU's lightning ----------------------------------------------------------
+    // With CHU in hand every head in play carries a charge, 0 to 1, that fills
+    // with how fast it is going and how hard it is spinning (chuStep). A head
+    // that touches a brick may let it go (labPadStruck): the odds climb with
+    // the charge, and a discharge jumps from that brick to the ones near it,
+    // one link every CHU_HOP, hitting each once and reaching further through
+    // the wall the fuller the head was. Bricks only: never stone, a boss or a
+    // mini-boss. A boss has nothing to jump to, so a discharge there makes the
+    // wound CHU_BITE times over (labBite), as MAGMA's crit does. Either way the
+    // head is emptied to CHU_KEEP.
+    //
+    // Discharges are rationed over all heads together (chuMay), whatever the
+    // sliders say: a bolt is small and fades, but a fistful of heads must not
+    // turn the wall into a strobe.
+    const CHU_RATE_MAX = 3;       // the most flashes a second WCAG 2.3.1 allows
+    let chuLinks = [], chuBolts = [], chuSpent = [], chuNow = 0;
+    function chuClear() { chuLinks = []; chuBolts = []; chuSpent = []; }
+
+    const chuCharge = b => b.chg || 0;
+    const chuOdds = c => c < CHU_MIN ? 0 : CHU_ODDS * Math.pow(c, CHU_CURVE);
+
+    // how fast a head is taking on charge, a second
+    function chuFill(b) {
+        const v = Math.hypot(b.vx, b.vy);
+        const lin = Math.max(0, Math.min(1, (v - CHU_SLOW) / Math.max(1, MAX_SPEED - CHU_SLOW)));
+        const spin = Math.min(1, Math.abs(turnOf(b)) / SPIN_MAX);
+        return CHU_FILL * (CHU_LIN * lin + CHU_SPIN * spin);
+    }
+
+    function chuStep(dt) {
+        chuNow += dt;
+        for (const z of chuBolts) z.t += dt;
+        chuBolts = chuBolts.filter(z => z.t < CHU_BOLT);
+        if (phase !== 'play' || !balls) { chuLinks = []; return; }
+        if (labPadChu()) for (const b of balls) if (!b.stuck) b.chg = Math.min(1, chuCharge(b) + chuFill(b) * dt);
+        for (const l of chuLinks) {
+            l.t -= dt;
+            if (l.t > 0) continue;
+            const o = l.to;
+            // gone already, or a new wall since it was aimed
+            if (phase !== 'play' || !o.alive || !bricks.includes(o)) continue;
+            const x = o.x + bw / 2, y = o.y + bh / 2;
+            chuBoltAdd(l.x, l.y, x, y);
+            chuSparks(x, y, 6);
+            hitBrick(o, x, y);
+        }
+        chuLinks = chuLinks.filter(l => l.t > 0);
+    }
+
+    // one more discharge this second? (and if so, it is counted)
+    function chuMay() {
+        chuSpent = chuSpent.filter(t => chuNow - t < 1);
+        if (chuSpent.length >= Math.min(CHU_RATE, CHU_RATE_MAX)) return false;
+        chuSpent.push(chuNow);
+        return true;
+    }
+    function chuRoll(ball) {
+        if (!labPadChu() || !ball || Math.random() >= chuOdds(chuCharge(ball)) || !chuMay()) return 0;
+        const c = chuCharge(ball);
+        ball.chg = CHU_KEEP;
+        return c;
+    }
+
+    const chuZappable = o => o.alive && !o.lab && 'YGORSA'.includes(o.kind);
+    // The bricks a discharge from `src` takes, in order: each the nearest to
+    // the last one that it has not been to, or failing that to any it has.
+    function chuChain(src, n) {
+        const px = bw + GAP, py = bh + GAP;
+        const far = (a, o) => Math.hypot((a.x - o.x) / px, (a.y - o.y) / py);
+        const seen = [src], out = [];
+        const open = bricks.filter(o => o !== src && chuZappable(o));
+        while (out.length < n) {
+            let best = null, from = null, d = CHU_REACH;
+            for (const a of [seen[seen.length - 1], ...seen]) {
+                for (const o of open) {
+                    if (seen.includes(o)) continue;
+                    const k = far(a, o) + Math.random() * 0.1;     // ties go either way
+                    if (k <= d) { d = k; best = o; from = a; }
+                }
+                if (best) break;
+            }
+            if (!best) break;
+            seen.push(best);
+            out.push([from, best]);
+        }
+        return out;
+    }
+
+    // hitBrick asks this of every brick a head touches that is not a boss's
+    function labPadStruck(ball, b) {
+        if (b.kind === 'Z') return;
+        const c = chuRoll(ball);
+        if (!c) return;
+        const n = Math.round(CHU_LO + (CHU_HI - CHU_LO) * c);
+        chuBoltAdd(ball.x, ball.y, b.x + bw / 2, b.y + bh / 2);
+        chuSparks(b.x + bw / 2, b.y + bh / 2);
+        chuChain(b, n).forEach(([from, to], i) => chuLinks.push(
+            { t: (i + 1) * CHU_HOP, to, x: from.x + bw / 2, y: from.y + bh / 2 }));
+    }
+    // ...and a wound on a boss asks this
+    function chuBossZap(cx, cy) {
+        const ball = labHitBy;
+        if (!chuRoll(ball) || cx === undefined) return false;
+        chuBoltAdd(ball.x, ball.y, cx, cy);
+        for (let k = 0; k < 3; k++) {
+            const a = Math.random() * Math.PI * 2;
+            chuBoltAdd(cx, cy, cx + Math.cos(a) * 70, cy + Math.sin(a) * 70);
+        }
+        chuSparks(cx, cy);
+        return true;
+    }
+
+    function chuSparks(x, y, count) {
+        for (let n = 0; n < (count || 14); n++) {
+            const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 140;
+            padBit(x, y, CHU_INK, 0.3 + Math.random() * 0.3, Math.cos(a) * v, Math.sin(a) * v, 120,
+                   1.5 + Math.random() * 1.5, 0.9, 'glow');
+        }
+    }
+
+    function chuBoltAdd(x1, y1, x2, y2) { chuBolts.push({ x1, y1, x2, y2, t: 0, seed: Math.random() * 1000 }); }
+
+    // a bolt is a string of his heads, flat yellow and drawn long, along a
+    // jagged line; the same seed gives the same line, so it holds still
+    const chuHash = n => { const h = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return h - Math.floor(h); };
+    function chuString(x1, y1, x2, y2, seed, wide, jag, alpha) {
+        const sp = headSprite2('flat', CHU_INK), core = headSprite2('flat', CHU_CORE);
+        if (!sp || !core) return;
+        const len = Math.hypot(x2 - x1, y2 - y1) || 1, n = Math.max(2, Math.round(len / 16));
+        const nx = -(y2 - y1) / len, ny = (x2 - x1) / len;
+        let ax = x1, ay = y1;
+        for (let i = 1; i <= n; i++) {
+            const k = i === n ? 0 : (chuHash(seed + i * 7.31) - 0.5) * 2 * jag;
+            const bx = x1 + (x2 - x1) * i / n + nx * k, by = y1 + (y2 - y1) * i / n + ny * k;
+            const seg = Math.hypot(bx - ax, by - ay) * 1.3;
+            ctx.save();
+            ctx.translate((ax + bx) / 2, (ay + by) / 2);
+            ctx.rotate(Math.atan2(by - ay, bx - ax) - Math.PI / 2);
+            ctx.globalAlpha = alpha;
+            ctx.drawImage(sp, -wide / 2, -seg / 2, wide, seg);
+            ctx.drawImage(core, -wide / 5, -seg * 0.45, wide / 2.5, seg * 0.9);
+            ctx.restore();
+            ax = bx; ay = by;
+        }
+    }
+    // the bolts, over the field
+    function labPadBolts() {
+        for (const z of chuBolts) {
+            const fade = 1 - z.t / CHU_BOLT;
+            chuString(z.x1, z.y1, z.x2, z.y2, z.seed, 4 + 4 * fade, CHU_JAG, Math.min(1, fade * 1.5));
+        }
+        ctx.globalAlpha = 1;
+    }
+    // A charged head: yellow coming up through it, a glow round it, and little
+    // bolts off it, more and longer the fuller it is. Steady light, and the
+    // bolts only move CHU_CRACKLE times a second.
+    function chuBall(b, rx) {
+        const c = labPadChu() ? chuCharge(b) : 0;
+        if (c < 0.05) return;
+        const ry = rx * (BALL_RY / BALL_RX);
+        const sp = headSprite2('flat', CHU_INK);
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.globalAlpha = 0.45 * c * c;
+        ctx.drawImage(padGlow(CHU_INK), b.x - ry * 2, b.y - ry * 2, ry * 4, ry * 4);
+        ctx.globalCompositeOperation = 'source-over';
+        if (sp) {
+            ctx.translate(b.x, b.y);
+            ctx.rotate(b.angle);
+            ctx.globalAlpha = 0.4 * c;
+            ctx.drawImage(sp, -rx, -ry, rx * 2, ry * 2);
+        }
+        ctx.restore();
+        const n = Math.floor(c * 4), tick = Math.floor(clock * CHU_CRACKLE);
+        for (let i = 0; i < n; i++) {
+            const seed = tick * 17.3 + i * 101.7, a = (i + chuHash(seed)) / n * Math.PI * 2;
+            const r0 = ry * 0.9, r1 = ry * (1.25 + 0.55 * c * chuHash(seed + 3));
+            chuString(b.x + Math.cos(a) * r0, b.y + Math.sin(a) * r0,
+                      b.x + Math.cos(a + 0.45) * r1, b.y + Math.sin(a + 0.45) * r1, seed, 2.5, 5, 0.9);
+        }
+        ctx.globalAlpha = 1;
     }
 
     // ---- CRYSTALLINE's ice -----------------------------------------------------------------
@@ -1415,11 +1631,14 @@
     // take a solid white over it; the eyes and face take their color with
     // his own features multiplied back through.
     function blurDress() {
+        return partsDress([BLUR_BLUE, BLUR_PEACH, '#ffffff', BLUR_RED, '#ffffff', '#ffffff', BLUR_PEACH],
+                          { [BL_WHITE]: 0.7 }, { [BL_EYE]: BLUR_SHOW, [BL_FACE]: BLUR_MUZZLE_SHOW });
+    }
+    // him in one color a part (`ink`, in BLUR_PARTS's order); `solid` lays that
+    // much flat color over a part, `show` brings that much of himself back
+    function partsDress(ink, solid, show) {
         const raw = shapeSprite('padBlurRaw', null, PAD_BAKE, PAD_BAKE / SHAPE_ASPECT, false);
         const W = raw.width, H = raw.height, part = blurParts(W, H);
-        const ink = [BLUR_BLUE, BLUR_PEACH, '#ffffff', BLUR_RED, '#ffffff', '#ffffff', BLUR_PEACH];
-        const solid = { [BL_WHITE]: 0.7 };
-        const show = { [BL_EYE]: BLUR_SHOW, [BL_FACE]: BLUR_MUZZLE_SHOW };
         const canvas = () => Object.assign(document.createElement('canvas'), { width: W, height: H });
         const c = canvas(), g = c.getContext('2d');
         g.drawImage(raw, 0, 0);
@@ -1574,5 +1793,66 @@
         skin(sg, o) {
             if (blurSonic()) padLay(sg, o, blurLook.dress, 1);
             else padLay(sg, o, padTint('padBlur', BLUR_INK), this.tint[1]);
+        }
+    };
+
+    // ---- CHU: yellow, red cheeks ---------------------------------------------------
+    // BLUR's parts in his own colors: yellow all over with his face coming
+    // back through it, a brown boot, and two red cheeks. The cheeks are the one
+    // drawn shape, flat discs laid along the lean of his face, placed by eye as
+    // shares of his levelled box.
+    const CHU_COAT = 0.3;
+    const CHU_SHOW = 0.7;                             // how much of his own face comes back through
+    const CHU_CHEEKS = [[0.884, 0.292], [0.940, 0.372]];
+    const CHU_CHEEK_R = [0.016, 0.014];               // of his length, along his eyes and down his face
+    let chuLook = null;
+    function chuDress() {
+        if (chuLook !== null || !blurIn(paddleImg) || !blurIn(blurPartsImg)) return chuLook;
+        try {
+            const c = partsDress([CHU_INK, CHU_INK, CHU_INK, CHU_BOOT, CHU_BOOT, CHU_INK, CHU_INK], {},
+                                 { 1: CHU_SHOW, [BL_EYE]: CHU_SHOW, [BL_FACE]: CHU_SHOW });
+            const g = c.getContext('2d'), W = c.width, H = c.height;
+            g.globalCompositeOperation = 'source-atop';
+            // one more thin coat, to brighten the yellow and take in the odd
+            // pixel along his legs that no part claims
+            g.globalAlpha = CHU_COAT;
+            g.fillStyle = CHU_INK;
+            g.fillRect(0, 0, W, H);
+            g.globalAlpha = 0.9;
+            g.fillStyle = CHU_CHEEK;
+            for (const [x, y] of CHU_CHEEKS) {
+                g.beginPath();
+                g.ellipse(x * W, y * H, CHU_CHEEK_R[0] * W, CHU_CHEEK_R[1] * W, PADDLE_LEVEL, 0, Math.PI * 2);
+                g.fill();
+            }
+            chuLook = c;
+        } catch (e) {
+            chuLook = false;
+        }
+        return chuLook;
+    }
+
+    // CHU: Episode 1's; the town shows him only while epOn() (menuPadList).
+    LAB_PAD.chu = {
+        name: 'CHU',
+        ink: CHU_INK, rim: CHU_RIM, tint: [CHU_INK, 0.75],
+        chu: true,
+        len: () => CHU_LEN,
+        bump: () => CHU_BUMP,
+        dress: () => chuDress() || null,
+        dressA: 1,
+        blurb: '10% shorter · fast, spinning heads charge and arc lightning · speeds up faster',
+        lore: 'Brandon',
+        under() { padRim('padRimH', CHU_RIM, 2.5, 0.5); },
+        skin(sg, o) {
+            if (chuDress()) padLay(sg, o, chuLook, 1);
+            else padLay(sg, o, padTint('padChu', CHU_INK), this.tint[1]);
+        },
+        step(dt) {
+            // a stray spark off him now and then
+            if (Math.random() > dt * 4) return;
+            const p = padSomewhere(0.9);
+            padBit(p.x, padY() - padH() * 0.3, CHU_INK, 0.3 + Math.random() * 0.2, (Math.random() - 0.5) * 80,
+                   -40 - Math.random() * 40, 100, 1.5 + Math.random(), 0.9, 'glow');
         }
     };
