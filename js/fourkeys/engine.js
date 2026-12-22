@@ -944,11 +944,14 @@
         T: { name: 'PORTAL BRANDON',    short: 'PORTAL',  color: '#ff9a3c', secs: 10, noBoss: true },
         A: { name: 'MIDAS BRANDON',     short: 'MIDAS',   color: '#efb920', secs: 8, noBoss: true },
         '?': { name: 'WILD BRANDON',    short: 'WILD',    color: '#f2efe9', secs: 0 },
-        // Episode 1's, which live in ep1powers.js and are named in EP_CAP_KEYS; a Brand swaps them in.
+        // The RARE ones, Episode 1's, which live in ep1powers.js. `rare` keeps a
+        // capsule out of capsulePool, so only WILD hands it out (wdUpdate), on
+        // boss screens too: none of these needs bricks. A new one is an entry
+        // here with `rare` on it, and its letter in TIMED if it runs out.
         // Letters taken, so H for the hot in SUPERHOT. Kept in step with SH_*.
-        H: { name: 'SUPERHOT BRANDON',  short: 'SUPERHOT', color: '#9ad7ee', secs: 8 },
-        I: { name: 'ISOMETRIC BRANDON', short: 'ISOMETRIC', color: '#c9a2f0', secs: 10 },
-        N: { name: 'TENET BRANDON',      short: 'TENET',   color: '#6fa8ff', secs: 15 }
+        H: { name: 'SUPERHOT BRANDON',  short: 'SUPERHOT', color: '#9ad7ee', secs: 8, rare: true },
+        I: { name: 'ISOMETRIC BRANDON', short: 'ISOMETRIC', color: '#c9a2f0', secs: 10, rare: true },
+        N: { name: 'TENET BRANDON',      short: 'TENET',   color: '#6fa8ff', secs: 15, rare: true }
     };
     const TIMED = ['B', 'D', 'S', 'R', 'P', 'W', 'E', 'K', 'L', 'T', 'A', 'H', 'I', 'N'];     // M and WILD are not
     const CAP_KEYS = Object.keys(CAPS);
@@ -967,15 +970,11 @@
     // idolCrossed), and WIGGLY has no wall to sway, only you.
     // PORTAL never drops for a paddle that has it on already (CHELL): it
     // would be a capsule that does nothing.
-    // Episode 1's capsules are in it only as an active Brand puts them there
-    // (brandPool, episode.js).
-    // ISOMETRIC likewise never drops for Q, who has it on already. It is taken out
-    // after the Brands have swapped it in, so WILD's cycle and the pity counts,
-    // which are made from this pool, never hold it either.
+    // The RARE ones are never in it, so they never drop on their own and the
+    // pity counts never hold them.
     function capsulePool() {
-        return brandPool((LEVELS[stage].boss ? CAP_KEYS.filter(k => !CAPS[k].noBoss) : CAP_KEYS)
-            .filter(k => k !== 'T' || !labPadPortal()))
-            .filter(k => k !== 'I' || !labPadIso());
+        return (LEVELS[stage].boss ? CAP_KEYS.filter(k => !CAPS[k].noBoss) : CAP_KEYS)
+            .filter(k => !CAPS[k].rare && (k !== 'T' || !labPadPortal()));
     }
     const CALLOUT_SECS = 1.15;
     const CALLOUT_FIT  = 0.9;     // the most of the field's width a pickup shout may take
@@ -1358,7 +1357,7 @@
     // where his middle may go: inside the field, or as far through a wall
     // as PORTAL lets him (ptReach)
     function padLimit(x) {
-        const hs = halfSpan(), r = ptReach();
+        const hs = halfSpan() - slNarrow(), r = ptReach();
         return Math.max(hs - r, Math.min(LW - hs + r, x));
     }
 
@@ -3350,6 +3349,7 @@
     // he ever turns
     function reachBelow() {
         const hw = padW() / 2, halfH = bodyHalfH(padW());
+        if (labPadSL()) return halfH;                      // SELF-LEVELING stands on his feet
         if (labPadBlur()) return Math.hypot(hw, halfH);    // BLUR turns all the way round
         const a = Math.min(Math.max(DIP_MAX, DIP_LIMIT), Math.atan2(hw, halfH));
         return hw * Math.sin(a) + halfH * Math.cos(a);
@@ -3465,7 +3465,9 @@
         const py = padY();
         // BLUR spins all the way round, so a head can meet any side of
         // him going any way, and none of what follows holds: he has his own
+        // SELF-LEVELING can be at any angle up to upright, and has his own too
         if (labPadBlur()) padBlurHit(b, s);
+        else if (labPadSL()) padStandHit(b, s);
         else if (b.vy > 0) {
             for (const sg of segs()) {
                 const a = paddle.dip[sg.i];
@@ -3720,7 +3722,7 @@
 
         for (const b of balls) if (b.stuck) {
             b.x = paddle.x + b.off;
-            b.y = padY() - padH() / 2 - bRY() - 2;
+            b.y = padCY() - padH() / 2 - bRY() - 2;
         }
 
         // each end of him dips toward a head that is getting past it (see
@@ -3743,6 +3745,7 @@
             if (!balls.some(b => !b.stuck && turnBites(b, sg, was, next))) paddle.dip[sg.i] = next;
         }
         padBlurTurn(dt);         // BLUR: he is turned round instead, whatever the above wanted
+        padStandTurn(rdt);       // ...and SELF-LEVELING stood up
 
         // Nothing crosses more than SUBSTEP_PX between checks, and his own
         // travel counts toward that as much as a head's does. He used to be set
@@ -3755,18 +3758,21 @@
             const fast = Math.max(...balls.map(b => Math.hypot(b.vx, b.vy)), effSpeed());
             const slid = Math.abs(paddle.x - padFrom);
             const steps = Math.max(1, Math.min(SUBSTEP_CAP,
-                          Math.ceil(Math.max(fast * dt, slid, padBlurSweep()) / SUBSTEP_PX)));
+                          Math.ceil(Math.max(fast * dt, slid, padBlurSweep(), padStandSweep()) / SUBSTEP_PX)));
             const padTo = paddle.x;
             for (let i = 0; i < steps && phase === 'play'; i++) {
-                paddle.x = padFrom + (padTo - padFrom) * ((i + 1) / steps);
+                paddle.x = padFrom + (padTo - padFrom) * ((i + 1) / steps) + slShove;
                 padBlurAt((i + 1) / steps);
+                padStandAt((i + 1) / steps);
                 for (let j = balls.length - 1; j >= 0; j--) {
                     if (balls[j].stuck || caught(balls[j])) continue;
                     if (!stepBall(balls[j], dt / steps)) balls.splice(j, 1);
                 }
                 if (balls.length === 0) { loseLife(); break; }
             }
-            paddle.x = padTo;      // however it went, he ends where the hand put him
+            // however it went, he ends where the hand put him, unless a head against
+            // a wall is in the way of that (padStandHit)
+            paddle.x = padTo + slShove;
         }
 
         for (const b of balls) {
@@ -4822,9 +4828,9 @@
     // ...and so does he
     function drawPaddle() {
         wigOwn++;
-        const sx = strainX();
-        if (sx) { ctx.save(); ctx.translate(sx, 0); }
-        try { drawPaddle0(); } finally { wigOwn--; if (sx) ctx.restore(); }
+        const sx = strainX(), up = slLift();     // SELF-LEVELING's middle rises as he stands
+        if (sx || up) { ctx.save(); ctx.translate(sx, -up); }
+        try { drawPaddle0(); } finally { wigOwn--; if (sx || up) ctx.restore(); }
     }
     function drawPaddle0() {
         if (menuPadHidden()) return;          // going into a building: the town draws him

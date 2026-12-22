@@ -248,6 +248,7 @@
 
         if (!KAT_PAD || b.vy <= 0) return;
         for (const sg of segs()) {
+            if (labPadSL()) { if (padStandLump(b, sg)) break; continue; }
             const d = katDeepest(b, sg);
             if (!d) continue;
             katPadHit(b, sg, d.lx, d.depth);
@@ -402,7 +403,7 @@
             const hw = sg.w / 2, lx = side * hw * LZ_REACH, e = outlineAt(lx, hw);
             const ly = e ? e.top : -padH() * 0.4;
             const o = paddle.jt[sg.i] > 0 ? wobble(paddle.jt[sg.i]) * JIG_PADDLE : 0;
-            return { x: sg.cx + lx * ca - ly * sa, y: padY() + lx * sa + ly * ca + o, a, side };
+            return { x: sg.cx + lx * ca - ly * sa, y: padCY() + lx * sa + ly * ca + o, a, side };
         };
         return [at(l, -1), at(r, 1)];
     }
@@ -974,14 +975,23 @@
     //   each of the others in turn, WD_RATE a second, and is whichever one it
     //   is showing when he catches it. It changes its own kind, so the engine
     //   draws and pays it as that capsule with nothing else to know.
+    //   With Episode 1 on, WD_RARE of them are rare ones, decided as each
+    //   appears: it turns through the RARE capsules only, so what it shows
+    //   says which sort it is.
     let WD_RATE = 3;        // changes a second
-    LAB_KNOBS.push('WD_RATE');
+    let WD_RARE = 1 / 3;    // the chance a WILD is a rare one (Episode 1 only)
+    LAB_KNOBS.push('WD_RATE', 'WD_RARE');
 
     function wdUpdate() {
         if (!capsule) return;
-        if (capsule.kind === '?') { capsule.wild = true; capsule.wildAt = Math.random() * 100; }
+        if (capsule.kind === '?') {
+            capsule.wild = true;
+            capsule.wildAt = Math.random() * 100;
+            capsule.wildRare = epOn() && Math.random() < WD_RARE;
+        }
         if (!capsule.wild) return;
-        const pool = capsulePool().filter(k => k !== '?');
+        const pool = capsule.wildRare ? CAP_KEYS.filter(k => CAPS[k].rare)
+                                      : capsulePool().filter(k => k !== '?');
         if (!pool.length) return;
         capsule.kind = pool[Math.floor(capsule.wildAt + clock * WD_RATE) % pool.length];
     }

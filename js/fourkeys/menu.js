@@ -133,7 +133,7 @@
             wipe() {
                 menuLoad();
                 menu.keys = {}; menu.pads = { standard: true }; menu.best = {}; menu.seen = {}; menu.mems = {};
-                menu.memFrom = {}; menu.slain = 0; menu.padNext = null; menu.brands = {};
+                menu.memFrom = {}; menu.slain = 0; menu.padNext = null;
                 menuSave();
                 LAB.usePad('standard');
                 return true;
@@ -148,12 +148,15 @@
         menu = { keys: (saved && saved.keys) || {}, pads: padsRenamed((saved && saved.pads) || { standard: true }),
                  best: (saved && saved.best) || {}, seen: (saved && saved.seen) || {},
                  mems: (saved && saved.mems) || {}, memFrom: (saved && saved.memFrom) || {},
-                 slain: (saved && saved.slain) || 0, brands: (saved && saved.brands) || {},
+                 slain: (saved && saved.slain) || 0,
                  dusting: null, sel: 1, say: null, sayT: 0,
                  cards: [], run: null, side: 0, hold: 0, spent: 0, gate: { '-1': 1, '1': 1 }, gateTo: {}, gateQuick: {}, sw: null,
                  march: false, lift: 0, lastX: 0, into: null, walk: 0, gait: 0, arriveT: -1,
                  going: null, screen: null, press: null,
                  shows: [], showT: 0, a0: 1, padNext: null, postQ: [] };
+        // Q is no longer a paddle: a browser that was given it forgets it, or
+        // it would be counted as owned and warned about at every export
+        delete menu.pads.q;
         let kept = null;
         try { kept = localStorage.getItem(MENU_PAD_KEY); } catch (e) { /* a private window */ }
         kept = padNow(kept);
@@ -180,7 +183,7 @@
             const m = menu.main || menu;
             localStorage.setItem(MENU_KEY, JSON.stringify({ keys: m.keys, pads: m.pads, best: menu.best,
                                                             seen: m.seen, mems: m.mems,
-                                                            memFrom: m.memFrom, slain: m.slain, brands: menu.brands }));
+                                                            memFrom: m.memFrom, slain: m.slain }));
         } catch (e) { /* a private window just will not remember */ }
     }
 
@@ -3678,15 +3681,13 @@
     // Some keep the token of the name they had when they shipped.
     const M_SAVE_PADS = { gilded: 'GILT', statue: 'STATUE', crystalline: 'FROST', magma: 'EMBER', pair: 'PAIR',
                           classic: 'CLASSIC', multi: 'MULTI', prince: 'PRINCE', chell: 'CHELL',
-                          blur: 'BLUE BLUR', q: 'Q', chu: 'CHU' };
+                          blur: 'BLUE BLUR', chu: 'CHU', leveling: 'LEVELING' };
     const M_SAVE_MEMS = { exhortation: 'EXHORTATION', reckoning: 'RECKONING', cycle: 'CYCLE',
                           counsel: 'COUNSEL', fall: 'FALL', consolidation: 'CONSOLIDATION' };
-    // Episode 1's Brands (episode.js BRANDS), by id. A Brand is written only while it is on.
-    const M_SAVE_BRANDS = { time: 'TIME AND SPACE' };
     // each kind of line, and which of `menu`'s tables it fills from which tokens
     const M_SAVE_SETS = [['KEY', 'keys', M_SAVE_STAGES], ['PADDLE', 'pads', M_SAVE_PADS],
                          ['MEMORY', 'mems', M_SAVE_MEMS], ['GAVE', 'memFrom', M_SAVE_STAGES],
-                         ['VISITED', 'seen', M_SAVE_STAGES], ['BRAND', 'brands', M_SAVE_BRANDS]];
+                         ['VISITED', 'seen', M_SAVE_STAGES]];
 
     // FNV-1a over the salt and the lines, as eight hex digits
     function menuSeal(body) {
@@ -3731,7 +3732,7 @@
         const last = lines.pop();
         if (last !== 'SEAL ' + menuSeal(lines.join('\n'))) return 'THAT SAVE WILL NOT LOAD';
         if (Number(head[2]) > M_SAVE_VER) return 'THAT SAVE IS FROM A NEWER GAME';
-        const got = { keys: {}, pads: { standard: true }, mems: {}, memFrom: {}, seen: {}, best: {}, slain: 0, brands: {} };
+        const got = { keys: {}, pads: { standard: true }, mems: {}, memFrom: {}, seen: {}, best: {}, slain: 0 };
         for (const line of lines.slice(1)) {
             const sp = line.indexOf(' '), word = line.slice(0, sp), rest = line.slice(sp + 1);
             const set = M_SAVE_SETS.find(s => s[0] === word);

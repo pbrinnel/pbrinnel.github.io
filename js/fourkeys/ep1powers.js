@@ -1,10 +1,10 @@
 'use strict';
 
     // ==== EPISODE 1: the capsules ===================================================
-    // What Episode 1 adds to the capsules, behind epOn() (episode.js): each letter
-    // is in EP_CAP_KEYS, so none drops while the episode is dark. Loaded before the
-    // engine like every module, reading nothing of its at load time; CAPS in
-    // engine.js carries each one's name, colour, letter and seconds, and the engine
+    // What Episode 1 adds to the capsules: the RARE ones, which only WILD hands
+    // out, and only while epOn() (episode.js). Loaded before the engine like every
+    // module, reading nothing of its at load time; CAPS in engine.js carries each
+    // one's name, color, letter and seconds and marks it `rare`, and the engine
     // reaches in through the hooks named below.
     //
     // H  SUPERHOT BRANDON: time moves when he does. The whole world runs on a
@@ -29,8 +29,8 @@
     //    seen), the paddle's is a fixed thick slab, and a head is a dome: slices
     //    that shrink to a cap. The pointer is mapped back through the inverse of the
     //    matrix (isoPointer) so he goes where the hand is. It eases in and out
-    //    over IS_EASE seconds (IS_INTRO when a screen opens, always from flat): a
-    //    slow change, never a cut, since the whole screen moves.
+    //    over IS_EASE seconds: a slow change, never a cut, since the whole screen
+    //    moves.
 
     // N  TENET BRANDON: every TN_EVERY seconds, time turns round for everything but
     //    him. Not by replaying anything: each head's speed swings from full forward
@@ -40,8 +40,6 @@
     //    not undone: what a head broke stays broken. Only the heads and the falling
     //    capsule run back; the bosses' own clocks cannot go backward without
     //    breaking, so they go on as they were.
-
-    EP_CAP_KEYS.push('H', 'I', 'N');
 
     let SH_FULL    = 220;   // px/s he moves at for the world to run at full speed
     let SH_TRICKLE = 0;     // the share of full speed the world keeps while he is still
@@ -75,7 +73,6 @@
     let IS_TILT     = 0.5;   // how much of its depth is left, tipped back (1: straight on)
     let IS_SLAB     = 14;    // px of thickness of the floor
     let IS_EASE     = 0.8;   // seconds to swing in or out
-    let IS_INTRO    = 1.2;   // seconds the turn-in takes when a screen opens, from flat (smoothstep: slow, fast, slow)
     let ISO_SLICE_GROUP = 1; // a head's dome slices that share one outline: 1 gives every slice its own size (smooth), more reads chunky
     let IS_MAXSCALE = 1.6;   // most the field is enlarged, on screen, to fill the window
     let IS_STEP     = 2;     // px between slices of a thing's height
@@ -85,7 +82,7 @@
     let IS_PAD_H    = 18;    // the paddle's thickness
     let IS_BALL_H   = 22;    // how high a head's dome rises
     let IS_THING_H  = 9;     // a capsule or a mini-boss
-    LAB_KNOBS.push('IS_ROT', 'IS_TILT', 'IS_SLAB', 'IS_EASE', 'IS_INTRO', 'ISO_SLICE_GROUP', 'IS_MAXSCALE', 'IS_STEP', 'IS_SHADE',
+    LAB_KNOBS.push('IS_ROT', 'IS_TILT', 'IS_SLAB', 'IS_EASE', 'ISO_SLICE_GROUP', 'IS_MAXSCALE', 'IS_STEP', 'IS_SHADE',
                    'IS_BRICK_LO', 'IS_BRICK_HI', 'IS_PAD_H', 'IS_BALL_H', 'IS_THING_H');
 
     // the layers: four of bricks, by height, then the rest. A layer is drawn once a
@@ -93,8 +90,6 @@
     const ISO_PAD_ROW = 0.9;   // how far down the field a finger on the thumb pad is taken to be
     const ISO_BRICKS = 4, ISO_THINGS = ISO_BRICKS, ISO_PADDLE = ISO_BRICKS + 1, ISO_BALLS = ISO_BRICKS + 2;
 
-    let isoScreen = null;    // which screen the view was last laid out for (isoUpdate)
-    let isoIntro = false;    // the turn-in of a screen that has just opened is under way
     let isoP = 0;            // progress 0..1, moved toward the capsule being on or off
     let isoGeo = null;       // the view now in force, or null when upright
     let isoLay = null;       // where the stage canvas sits in the page, measured upright
@@ -111,21 +106,9 @@
     const isoSmooth = () => isoP * isoP * (3 - 2 * isoP);
 
     function isoUpdate(dt) {
-        // Q's own view is held. It stays out of the town, which is upright wherever he stands.
-        const town = LAB.mini === 'menu';
-        const held = labPadIso() && !town;
-        const want = fx.I > 0 || held ? 1 : 0;
-        // A screen opening (the town to a level, or one wall to the next) always starts
-        // flat and turns in over IS_INTRO, whether the view comes from Q or the capsule.
-        // A lost head keeps the view as it is.
-        const screen = town ? 'town' : stage;
-        if (screen !== isoScreen) {
-            isoScreen = screen;
-            if (want === 1 && isoP > 0) { isoP = 0; isoApply(0); }
-            isoIntro = want === 1;
-        }
-        if (isoP === want && (want === 1 || !isoGeo)) { isoIntro = false; return; }      // settled
-        const step = dt / Math.max(0.05, isoIntro && want === 1 ? IS_INTRO : IS_EASE);
+        const want = fx.I > 0 ? 1 : 0;
+        if (isoP === want && (want === 1 || !isoGeo)) return;      // settled
+        const step = dt / Math.max(0.05, IS_EASE);
         isoP = want > isoP ? Math.min(1, isoP + step) : Math.max(0, isoP - step);
         isoApply(isoSmooth());
     }

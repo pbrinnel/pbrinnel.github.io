@@ -78,6 +78,12 @@
     let MULTI_LEN  = 0.7;    // MULTI: shorter, since every other capsule is a spare head
     let MULTI_SLIP = 4;      // MULTI: px each of his two misprints is out of register, at the game's size...
     let MULTI_PRINT = 0.45;  // ...and how strongly each shows
+    let SL_LEN     = 1.2;    // SELF-LEVELING: longer, since he is a nuisance to handle
+    let SL_RISE    = 4;      // ...seconds left still to go from flat to upright
+    let SL_STILL   = 40;     // ...px/s of movement at or above which he stops rising, and past which he lies down
+    let SL_TRAVEL  = 250;    // ...px of movement past that which takes him from upright to flat
+    let SL_DOWN    = 0.25;   // ...the least seconds that takes, however hard he is flicked
+    let SL_REHIT   = 0.12;   // ...seconds after a hit before a head can count as hitting him again
     let BLUR_LEN   = 0.75;   // BLUR: shorter, so there is less of him to whack with
     let BLUR_SPIN  = 4;      // ...turns a second he spins through, all the way round, at full speed
     let BLUR_SPIN_X = 3;     // ...times the spin a hit off him puts on a head, off his ends and his travel both
@@ -113,6 +119,7 @@
     LAB_KNOBS.push('CHU_LEN', 'CHU_BUMP', 'CHU_FILL', 'CHU_JOLT', 'CHU_LIN', 'CHU_SPIN', 'CHU_SLOW', 'CHU_CURVE',
                    'CHU_MIN', 'CHU_BURST', 'CHU_KEEP', 'CHU_LO', 'CHU_HI', 'CHU_REACH', 'CHU_HOP', 'CHU_RATE', 'CHU_BITE',
                    'CHU_BOLT', 'CHU_JAG', 'CHU_CRACKLE');
+    LAB_KNOBS.push('SL_LEN', 'SL_RISE', 'SL_STILL', 'SL_TRAVEL', 'SL_DOWN', 'SL_REHIT');
     LAB_KNOBS.push('PAD_FAVOUR', 'MULTI_LEN', 'MULTI_SLIP', 'MULTI_PRINT',
                    'BLUR_LEN', 'BLUR_SPIN', 'BLUR_SPIN_X', 'BLUR_TRAIL', 'BLUR_GAP', 'BLUR_KICK', 'BLUR_UP', 'BLUR_RAMP', 'BLUR_SETTLE', 'BLUR_BAND', 'BLUR_FLIP');
     LAB_KNOBS.push('GILDED_LEN', 'GILDED_CAPS', 'GILDED_SHINE', 'STAT_LEN', 'STAT_ANGLE', 'STAT_SPIN',
@@ -131,10 +138,9 @@
     // for his shirt and one for his jeans, after who each is named for
     const PRINCE_TOP = '#a8c64e', PRINCE_LEGS = '#8a4fb0', PRINCE_RIM = '#d7ee8c';
     const CHELL_TOP = '#f4f1ea', CHELL_LEGS = '#e0692c', CHELL_RIM = '#ff9a3c';
-    // Q is dressed like them, as Q*bert's cubes: a bright orange top over a deeper
-    // orange side, split where the others' shirts and jeans are
-    const Q_TOP = '#ff8a1f', Q_SIDE = '#b8400e', Q_RIM = '#ffc457';
     const BLUR_INK = '#3a6fe0', BLUR_RIM = '#a9c8ff';
+    // SELF-LEVELING is dressed in a spirit level's greens
+    const SL_TOP = '#2fc4a8', SL_LEGS = '#14705f', SL_RIM = '#9ff0dc';
     const CHU_INK = '#ffd21f', CHU_RIM = '#fff19a', CHU_BOOT = '#9a6418', CHU_CHEEK = '#e8231f', CHU_CORE = '#fffbe0';
     // BLUR is dressed as Sonic (blurLook): his blue, his peach and his shoes' red
     const BLUR_BLUE = '#2b7cf5', BLUR_PEACH = '#f6c99b', BLUR_RED = '#e3242b';
@@ -146,6 +152,7 @@
         deckAtW = -1;                 // his flat may be a different width now
         padBits = [];
         chuClear();
+        padStandReset();
     }
     // The same, but over `secs`: the one in hand fades as the new one comes in,
     // and his length goes from one to the other. What he does is the new one's
@@ -180,9 +187,8 @@
                  ink: t ? t[0] : null, wash: t ? (t[1] !== undefined ? t[1] : labP.dressA) : 0 };
     };
     const labPadPortal = () => !!(labP && labP.portal);
-    // ISOMETRIC always on (Q, Episode 1): the capsule's own view, held while he is in hand
-    const labPadIso = () => !!(labP && labP.iso) && typeof epOn === 'function' && epOn();
     const labPadBlur = () => !!(labP && labP.blur);
+    const labPadSL   = () => !!(labP && labP.selfLevel);
     const labPadChu  = () => !!(labP && labP.chu);
     const labPadBump = () => labP && labP.bump ? labP.bump() : 1;
     const labPadHeavy = () => labP && labP.heavy ? labP.heavy() : 1;
@@ -203,9 +209,9 @@
         if (labPadSplit()) say.push('two of him');
         if (labPadFavour()) say.push(Math.round(PAD_FAVOUR * 100) + '% ' + labPadFavour());
         if (labPadPortal()) say.push('PORTAL always');
-        if (labPadIso()) say.push('ISOMETRIC always');
         if (labPadBlur()) say.push('spinning ' + BLUR_SPIN + '/s');
         if (labPadChu()) say.push('heads charge up');
+        if (labPadSL()) say.push('stands up when still');
         if (labPadHeavy() > 1) say.push('×' + labPadHeavy() + ' on silver and gold');
         return { name: (labP && labP.name) || LAB_PAD.standard.name, line: say.join(' · ') || 'as the game has him' };
     }
@@ -415,7 +421,7 @@
     // as he was when each of them tested a flat box of their own.
     function padNear(x, y, rx, ry) {
         if (ry === undefined) ry = rx;
-        const py = padY();
+        const py = padCY();
         for (const sg of segs()) {
             const hw = sg.w / 2, a = paddle.dip[sg.i] || 0, ca = Math.cos(a), sa = Math.sin(a);
             const dx = x - sg.cx, dy = y - py;
@@ -1365,20 +1371,190 @@
         skin(sg, o) { padLay(sg, o, this.dress(), this.dressA); }
     };
 
-    // Q: orange over deeper orange, the cubes he is named for, with ISOMETRIC's
-    // view held for as long as he is in hand. Episode 1's; the town shows him
-    // only while epOn() (menuPadList), and ISOMETRIC stops dropping (capsulePool).
-    LAB_PAD.q = {
-        name: 'Q',
-        ink: Q_TOP, rim: Q_RIM, tint: [Q_TOP],
-        iso: true,
-        dress: () => padDress('padQ', Q_TOP, Q_SIDE, false),
-        dressA: 0.85,
-        blurb: 'ISOMETRIC always on',
-        lore: 'Always sees it from the corner.',
-        under() { padRim('padRimQ', Q_RIM, 2.5, 0.5); },
-        skin(sg, o) { padLay(sg, o, this.dress(), this.dressA); }
-    };
+    // ---- SELF-LEVELING: standing up -----------------------------------------------
+    // Left alone he slowly stands on end, head up; moving him lays him flat.
+    // slU is how far up he is, 0 flat to 1 upright, and it turns into the same
+    // paddle.dip everything that draws him already turns him by. He stands on
+    // his feet: his middle rises as he turns (slLift), so his lowest point
+    // stays where it is when he is flat. Only his own body is raised. padY()
+    // is left alone, since bosses aim at it as the floor he walks on, so what
+    // measures or draws HIM uses padCY().
+    //
+    // What moves him is real time (rdt), so under SUPERHOT, where the world
+    // stops while he does, he still stands up. Outside play -- waiting to
+    // serve, the town -- he lies flat, so a serve leaves a level top.
+    let slU = 0, slA = 0;              // share upright, and the angle now
+    let slFrom = 0, slD = 0;           // this frame's turn, spread over the substeps
+    let slRate = 0, slRise = 0;        // ...as rad/s, and his middle's climb in px/s
+    let slShove = 0;                   // px a head with a wall behind it has pushed him, this frame
+    let slOwed = 0;                    // lying down earned by movement and not yet done
+
+    const slLiftAt = a => a === 0 ? 0
+        : padW() / 2 * Math.abs(Math.sin(a)) + bodyHalfH(padW()) * (Math.abs(Math.cos(a)) - 1);
+    const slLift = () => slLiftAt(slA);
+    const padCY = () => padY() - slLift();
+    // how much nearer a wall his middle may go for being turned
+    function slNarrow() {
+        if (slA === 0) return 0;
+        const hw = segW() / 2;
+        return Math.max(0, hw - hw * Math.abs(Math.cos(slA)) - bodyHalfH(segW()) * Math.abs(Math.sin(slA)));
+    }
+
+    function padStandReset() { slU = slA = slFrom = slD = slRate = slRise = slShove = slOwed = 0; }
+
+    function padStandTurn(rdt) {
+        slShove = 0;
+        if (!labPadSL()) { if (slU || slA) padStandReset(); return; }
+        slFrom = slA;
+        const down = rdt / Math.max(0.01, SL_DOWN);
+        if (phase === 'play' && LAB.mini !== 'menu' && !ascendPose) {
+            const v = Math.abs(paddle.vx);
+            const up = rdt / Math.max(0.1, SL_RISE) * Math.max(0, 1 - v / Math.max(1, SL_STILL));
+            const back = Math.max(0, v - SL_STILL) * rdt / Math.max(1, SL_TRAVEL);
+            // a flick covers its ground in a frame or two, faster than he can
+            // lie down, so what it earned is kept and paid out over the next few
+            slOwed = Math.min(slU, slOwed + back);
+            const lay = Math.min(slOwed, down);
+            slOwed -= lay;
+            slU = Math.max(0, Math.min(1, slU + (slOwed > 0 ? 0 : up) - lay));
+        } else { slOwed = 0; slU = Math.max(0, slU - down); }
+        const to = slU === 0 ? 0 : -slU * Math.PI / 2;      // negative: his right end, the head, up
+        slD = to - slFrom;
+        slRate = slD / Math.max(1e-4, rdt);
+        slRise = (slLiftAt(to) - slLiftAt(slFrom)) / Math.max(1e-4, rdt);
+        slA = to;
+        for (const sg of segs()) paddle.dip[sg.i] = slA;
+        // laid down against a wall, he is moved in off it, which is no swipe
+        const x = padLimit(paddle.x);
+        if (x !== paddle.x) paddle.x = paddle.prevX = x;
+    }
+    // how far his ends travel this frame, in px
+    const padStandSweep = () => Math.abs(slD) * padW();
+    function padStandAt(k) {
+        if (!slD) return;
+        slA = slFrom + slD * k;
+        for (const sg of segs()) paddle.dip[sg.i] = slA;
+    }
+
+    // A head against him at any angle. The usual catch takes heads coming down
+    // onto a top that is near enough level, and upright he is a wall. So the
+    // head is pushed out of whichever part of his outline it is in, out the
+    // side it was on when last clear of him (b.slSide), and then:
+    //
+    //   off his top face or an end, where that is turned up: a paddle hit, the
+    //     same as any, aimed by where on him it landed and how he is turned
+    //   off anything else: a plain bounce off the surface as it moves, which
+    //     can leave it still falling
+    //
+    // It never sticks: it keeps at least a little speed up or down. And with a
+    // wall behind it, HE gives way, so it is not squeezed into either.
+    function padStandHit(b, s) {
+        const rmax = Math.max(bRX(), bRY());
+        const py = padCY();
+        for (const sg of segs()) {
+            const hw = sg.w / 2, a = paddle.dip[sg.i] || 0, ca = Math.cos(a), sa = Math.sin(a);
+            const dx = b.x - sg.cx, dy = b.y - py;
+            const lx = dx * ca + dy * sa, ly = dy * ca - dx * sa;
+            if (Math.abs(lx) > hw + rmax || Math.abs(ly) > hw + rmax) continue;
+            // the nearest of his outline to the head's middle, in his own frame,
+            // d below zero when the middle is inside him. Inside is judged where
+            // the middle is, never off a column beside it
+            const here = bodyAt(lx, hw), inside = !!here && ly > here.top && ly < here.bot;
+            let best = null;
+            for (let x = lx - rmax; x <= lx + rmax; x += 1.5) {
+                const e = bodyAt(x, hw);
+                if (!e) continue;
+                const y = inside ? (ly - e.top < e.bot - ly ? e.top : e.bot) : Math.max(e.top, Math.min(e.bot, ly));
+                const d = Math.hypot(lx - x, ly - y);
+                if (!best || d < Math.abs(best.d)) best = { x, y, d: inside ? -d : d };
+            }
+            const ex = Math.max(-hw + 1, Math.min(hw - 1, lx)), e0 = bodyAt(ex, hw);
+            const side = e0 && ly < (e0.top + e0.bot) / 2 ? -1 : 1;
+            if (!best || best.d >= rmax) { b.slSide = { i: sg.i, s: side }; continue; }
+            const was = b.slSide && b.slSide.i === sg.i ? b.slSide.s : side;
+            let nx, ny;
+            if (e0 && Math.abs(lx) < hw - 1 && (best.d < 0 || side !== was)) {
+                best = { x: ex, y: was < 0 ? e0.top : e0.bot, d: -1 };
+                nx = 0; ny = was;
+            } else if (best.d > 1e-3) { nx = (lx - best.x) / best.d; ny = (ly - best.y) / best.d; }
+            else { nx = 0; ny = was; }
+            const wx = nx * ca - ny * sa, wy = nx * sa + ny * ca;
+            // how far the head reaches that way, turned as it is
+            const cb = Math.cos(b.angle), sb = Math.sin(b.angle);
+            const nu = wx * cb + wy * sb, nv = wy * cb - wx * sb;
+            const r = Math.hypot(bRX() * nu, bRY() * nv);
+            if (best.d >= r) { b.slSide = { i: sg.i, s: side }; continue; }
+            const ox = best.x + nx * r, oy = best.y + ny * r;
+            b.x = sg.cx + ox * ca - oy * sa;
+            b.y = py + ox * sa + oy * ca;
+            // pushed into a wall: the head stays inside it and he moves instead
+            if (!powWrap(b)) {
+                const rx = extX(b), x = Math.max(rx, Math.min(LW - rx, b.x));
+                if (x !== b.x) { slShove += x - b.x; paddle.x += x - b.x; b.x = x; }
+            }
+            // the surface where it struck, moving with him, his turn and his rise
+            const qx = best.x * ca - best.y * sa, qy = best.x * sa + best.y * ca;
+            const ux = paddle.vx - slRate * qy, uy = slRate * qx - slRise;
+            const dot = (b.vx - ux) * wx + (b.vy - uy) * wy;
+            if (dot >= 0) return;                       // already leaving him
+            const face = ny < -0.7;
+            const fresh = !(b.slT && clock < b.slT);
+            if (wy < -(face ? 0.35 : 0.5) && fresh) {
+                const half = hw * Math.abs(ca) + bodyHalfH(sg.w) * Math.abs(sa);
+                const off = Math.max(-1, Math.min(1, face ? lx / hw : (b.x - sg.cx) / half));
+                const dipped = DIP_MAX > 0 ? Math.min(1, Math.abs(a) / DIP_MAX) : 0;
+                aim(b, off * MAX_ANGLE * labPadAngle() * (face ? 1 - dipped : 1)
+                       + (face ? a : 0) + segWig(sg.i));
+                const kick = Math.max(-SPIN_KICK, Math.min(SPIN_KICK,
+                                      off * SPIN_EDGE * labPadEdge() + paddle.vx * SPIN_SWIPE * labPadSwipe()));
+                b.spin = Math.max(-SPIN_MAX, Math.min(SPIN_MAX, b.spin + kick / SPIN_INERTIA));
+                if (kick) b.kickDir = Math.sign(kick);
+                b.slT = clock + SL_REHIT;
+                paddle.jt[sg.i] = 1;
+                paddle.tilt[sg.i] = off;
+                labPadHit(b);
+                combo = 0;
+                b.pierced.clear();
+                b.boost = 1;
+                if (++hits === 4 || hits === 12) bumpSpeed(1.12);
+                return;
+            }
+            const rvx = b.vx - 2 * dot * wx, rvy = b.vy - 2 * dot * wy;
+            const len = Math.hypot(rvx, rvy) || 1;
+            let vx = rvx / len * s, vy = rvy / len * s;
+            if (Math.abs(vy) < s * 0.16) {
+                vy = (vy < 0 ? -1 : 1) * s * 0.16;
+                vx = (vx < 0 ? -1 : 1) * Math.sqrt(s * s - vy * vy);
+            }
+            b.vx = vx; b.vy = vy;
+            return;
+        }
+    }
+
+    // KATAMARI's lump against him: lifted out of whichever face the deepest of
+    // it is nearest, since turned over the usual lift off his top would carry
+    // the lump clean across him.
+    function padStandLump(b, sg) {
+        const hw = sg.w / 2, a = paddle.dip[sg.i] || 0, ca = Math.cos(a), sa = Math.sin(a), py = padCY();
+        let best = null;
+        katEach(b, (x, y) => {
+            const dx = x - sg.cx, dy = y - py;
+            const lx = dx * ca + dy * sa, ly = dy * ca - dx * sa;
+            const e = Math.abs(lx) <= hw && bodyAt(lx, hw);
+            if (!e || ly < e.top || ly > e.bot) return;
+            const top = ly - e.top < e.bot - ly, depth = top ? ly - e.top : e.bot - ly;
+            if (!best || depth > best.depth) best = { lx, depth, top };
+        });
+        if (!best) return false;
+        const nx = best.top ? sa : -sa, ny = best.top ? -ca : ca;
+        b.x += nx * best.depth; b.y += ny * best.depth;
+        const dot = b.vx * nx + b.vy * ny;
+        if (dot < 0) {
+            if (best.top && ny < -0.35) katPadHit(b, sg, best.lx, 0);
+            else { b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny; }
+        }
+        return true;
+    }
 
     // ---- BLUR: spinning ---------------------------------------------------------
     // A hit off him puts BLUR_SPIN_X times the usual spin on a head, and he
@@ -1830,6 +2006,21 @@
         }
         return chuLook;
     }
+
+    // SELF-LEVELING: Episode 1's; the town shows him only while epOn() (menuPadList).
+    // How he stands up is padStandTurn, and what meets him, padStandHit.
+    LAB_PAD.leveling = {
+        name: 'SELF-LEVELING',
+        ink: SL_TOP, rim: SL_RIM, tint: [SL_TOP],
+        selfLevel: true,
+        len: () => SL_LEN,
+        dress: () => padDress('padLevel', SL_TOP, SL_LEGS, true),
+        dressA: 0.85,
+        blurb: '20% longer \u00b7 stands up when still \u00b7 move to lay him flat',
+        lore: '...',
+        under() { padRim('padRimSL', SL_RIM, 2.5, 0.5); },
+        skin(sg, o) { padLay(sg, o, this.dress(), this.dressA); }
+    };
 
     // CHU: Episode 1's; the town shows him only while epOn() (menuPadList).
     LAB_PAD.chu = {
